@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リール9「もし空きコマのたびに、教室を探して歩いたら？」（18.0秒）。2026-11-29 運営が見せた流行の動画（「もし○○しなかったら？」を、
+     早送りの時計と積み上がる数字で見せるシミュレーション）の型を借りた。借りたのは型だけ：上に試算の条件・大きな時計と数字・早送り・最後に問いかけ。
+     絵・人物・文言・数字は自前（人物は出さない。3D の廊下 frames1/＝reel7 v3 のコマを早送りで流す）。
+     試算（仮定であることを画面に出す）：1回5分・週3回・年30週・4年。5分×3＝15分／週、15×30＝450分＝7時間30分／年、×4＝30時間＝100分の授業18コマ分。
+     「探す5分」は運営の合言葉「探す五分、過ごす五分。」の5分で、測った数字ではない。音は music.py r9（-22 LUFS）。作り方は題材にしない（make-video の手順書）。 -->
+<link rel="stylesheet" href="common.css">
+<style>
+@font-face{font-family:'Min';font-weight:700;src:url(fonts/NotoSerifCJKjp-Bold.otf)}
+body{background:#000}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;will-change:filter}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,14,.82),rgba(3,6,14,.25) 42%,rgba(3,6,14,.2) 60%,rgba(3,6,14,.75))}
+#sim{position:absolute;left:40px;top:150px;font-size:25px;font-weight:700;color:#e6e9f0;background:rgba(0,0,0,.55);padding:6px 16px;border-radius:8px;opacity:0}
+#ttl{position:absolute;left:0;right:0;text-align:center;font-family:'Min';font-weight:700;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8);white-space:nowrap}
+#ttl b{color:#ffb35c}
+#hud{position:absolute;left:40px;top:300px;opacity:0;text-shadow:0 3px 16px rgba(0,0,0,.85)}
+#hud .l{font-weight:900;font-size:30px;color:#fff;display:flex;align-items:center;gap:16px}
+#spd{font-size:26px;font-weight:900;color:#1b1400;background:#ffcf4a;padding:3px 14px;border-radius:8px;text-shadow:none}
+#tm{font-family:'Min';font-weight:700;font-size:112px;line-height:1.1;color:#fff;border-bottom:4px solid #ffcf4a;display:inline-block;padding-right:30px;min-width:520px}
+#pin{margin-top:14px;font-weight:900;font-size:28px;color:#fff}
+#hud .k{margin-top:22px;font-weight:900;font-size:30px;color:#fff}
+#cnt{font-weight:900;font-size:108px;line-height:1.05;color:#ff5a4d;-webkit-text-stroke:2px rgba(0,0,0,.25);border-bottom:6px solid #ff5a4d;display:inline-block;padding-right:24px}
+#cnt small{font-size:44px;color:#fff;-webkit-text-stroke:0;margin:0 6px}
+#chip{margin-top:14px;font-weight:900;font-size:28px;color:#fff;display:flex;gap:14px;align-items:center;opacity:0}
+#chip i{font-style:normal;background:#2f6bff;padding:3px 14px;border-radius:8px;text-shadow:none}
+.mid{position:absolute;left:40px;right:40px;top:1010px;text-align:center;opacity:0;text-shadow:0 4px 22px rgba(0,0,0,.9)}
+.mid b{display:block;font-weight:900;font-size:86px;line-height:1.2;color:#fff;-webkit-text-stroke:1.5px rgba(0,0,0,.3)}
+.mid b em{font-style:normal;color:#ffcf4a}
+.mid span{display:block;margin-top:14px;font-weight:900;font-size:38px;line-height:1.5;color:#fff}
+#dark{position:absolute;inset:0;background:rgba(2,4,10,.82);opacity:0}
+#ask{position:absolute;left:60px;right:60px;top:660px;text-align:center;opacity:0}
+#ask b{display:block;font-family:'Min';font-weight:700;font-size:80px;line-height:1.4;color:#fff}
+#ask span{display:block;margin-top:26px;font-weight:900;font-size:42px;color:#dbe6fb}
+#ask small{display:block;margin-top:60px;font-weight:500;font-size:27px;line-height:1.65;color:#aab6d0}
+</style></head>
+<body>
+<img id="bg" src="frames1/f0000.png" alt="">
+<div id="shade"></div>
+<div id="sim">※シミュレーション（1回5分・週3回・年30週と仮定して試算）</div>
+<div id="ttl">もし空きコマのたびに、<br><b>教室を探して</b>歩いたら？</div>
+<div id="hud">
+  <div class="l">探しはじめて <span id="spd">▶▶ ×1</span></div>
+  <div id="tm">0:00</div>
+  <div id="pin">📍 校舎の廊下（1年の春）</div>
+  <div class="k">教室を探して歩いた時間</div>
+  <div id="cnt">0<small>分</small></div>
+  <div id="chip">授業にすると <i id="chipv">0コマ分</i></div>
+</div>
+<div class="mid" id="m0"><span>「探すのは5分くらい」。積もると——</span></div>
+<div class="mid" id="m1"><b>1回で<em>5分</em></b><span>開けたら授業中。また次の教室へ</span></div>
+<div class="mid" id="m2"><b>1週間で<em>15分</em></b><span>空きコマが週3回あるとして</span></div>
+<div class="mid" id="m3"><b>1年で<em>7時間半</em></b><span>映画なら、3〜4本ぶん</span></div>
+<div class="mid" id="m4"><b>4年で<em>30時間</em></b><span>100分の授業、18コマ分</span></div>
+<div id="dark"></div>
+<div id="ask"><b>あなたの空きコマ、<br>週に何回？</b><span>コメントで教えてください</span>
+  <small>※1回5分・週3回・年30週・4年で試算した目安です。<br>探す時間は、人や時間帯によって違います。</small></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true }); window.TL = tl; window.DURATION = 18.0;
+const bg = document.getElementById('bg'), $ = id => document.getElementById(id);
+// 場面：[始まり, 終わり, 数字の始まり(分), 終わり(分), 時計の文字を作る関数, 早送りの倍率, 場所]
+const lerp = (a, b, k) => a + (b - a) * k, cl = k => Math.min(1, Math.max(0, k));
+const ST = [
+  { a: 2.4, z: 5.0, m0: 0, m1: 5, sp: '×120', pin: '校舎の廊下（1年の春）', tm: k => { const s = Math.round(300 * k); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; } },
+  { a: 5.0, z: 7.6, m0: 5, m1: 15, sp: '×23万', pin: '校舎の廊下（1週間後）', tm: k => `${Math.max(1, Math.round(7 * k))}日` },
+  { a: 7.6, z: 10.6, m0: 15, m1: 450, sp: '×1,050万', pin: '校舎の廊下（1年後）', tm: k => { const d = Math.round(365 * k); return d >= 365 ? '1年' : `${d}日`; } },
+  { a: 10.6, z: 13.2, m0: 450, m1: 1800, sp: '×4,200万', pin: '校舎の廊下（卒業の春）', tm: k => { const d = Math.round(lerp(365, 1460, k)); return d >= 1460 ? '4年' : `${Math.floor(d / 365)}年 ${d % 365}日`; } },
+];
+const fmt = m => m < 60 ? `${Math.round(m)}<small>分</small>` : `${Math.floor(m / 60)}<small>時間</small>${Math.round(m % 60) ? Math.round(m % 60) + '<small>分</small>' : ''}`;
+let pos = 0;
+window.BG3D = async t => {
+  // 廊下を歩く絵：場面が進むほど速く流す（行って戻るをくり返す）
+  const speed = t < 2.4 ? 20 : t < 5 ? 42 : t < 7.6 ? 80 : t < 10.6 ? 150 : t < 13.2 ? 240 : 0;
+  const dist = t < 2.4 ? 20 * t : t < 5 ? 48 + 42 * (t - 2.4) : t < 7.6 ? 157 + 80 * (t - 5) : t < 10.6 ? 365 + 150 * (t - 7.6) : t < 13.2 ? 815 + 240 * (t - 10.6) : 1439;
+  const c = dist % 432, f = Math.round(c < 216 ? c : 432 - c), src = `frames1/f${String(f).padStart(4, '0')}.png`;
+  if (!bg.src.endsWith(src)) { bg.src = src; await bg.decode(); }
+  const s = ST.find(x => t >= x.a && t < x.z) || (t >= 13.2 ? ST[3] : null);
+  if (!s) { $('tm').textContent = '0:00'; $('cnt').innerHTML = fmt(0); return; }
+  const k = t >= 13.2 ? 1 : cl((t - s.a) / (s.z - s.a - 0.7)), e = 1 - Math.pow(1 - k, 2), m = lerp(s.m0, s.m1, e);
+  $('tm').textContent = s.tm(e); $('cnt').innerHTML = fmt(m); $('pin').textContent = '📍 ' + s.pin;
+  $('spd').textContent = t >= 13.2 ? '一時停止' : '▶▶ ' + s.sp; $('spd').style.background = t >= 13.2 ? '#e6e9f0' : '#ffcf4a';
+  $('chipv').textContent = `${Math.floor(m / 100)}コマ分`;
+};
+// 0. 題（0〜2.4秒）→ 上へ小さくたたむ
+tl.to('#sim', { opacity: 1, duration: 0.3 }, 0.1)
+  .fromTo('#ttl', { top: 520, fontSize: 84, opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.1)
+  .to('#m0', { opacity: 1, duration: 0.3 }, 0.9).to('#m0', { opacity: 0, duration: 0.2 }, 2.2)
+  .to('#ttl', { top: 196, fontSize: 44, duration: 0.45, ease: 'power3.inOut' }, 2.15)
+  .set('#ttl', { innerHTML: 'もし空きコマのたびに、<b>教室を探して</b>歩いたら？' }, 2.36)
+  .to('#hud', { opacity: 1, duration: 0.3 }, 2.4);
+// 1〜4. 場面ごとの大きな字
+[['#m1', 2.6, 4.9], ['#m2', 5.2, 7.5], ['#m3', 7.9, 10.5], ['#m4', 11.0, 14.5]].forEach(([id, a, z]) =>
+  tl.fromTo(id, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.28, ease: 'back.out(2)' }, a).to(id, { opacity: 0, duration: 0.2 }, z));
+tl.to('#chip', { opacity: 1, duration: 0.3 }, 8.2)
+  .fromTo('#cnt', { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, transformOrigin: '0 60%' }, 13.2)
+  .to('#bg', { filter: 'brightness(0.55) saturate(0.6)', duration: 0.4 }, 13.2);
+// 5. 問いかけ（14.6〜）→ 終わりの札
+tl.to('#dark', { opacity: 1, duration: 0.4 }, 14.5).to(['#hud', '#ttl', '#sim'], { opacity: 0, duration: 0.3 }, 14.5)
+  .to('#ask', { opacity: 1, duration: 0.4 }, 14.7).to('#ask', { opacity: 0, duration: 0.25 }, 16.15);
+addEnd(tl, 16.3, '探す5分を、<span class="o">過ごす5分に。</span>');
+tl.to({}, { duration: 0.01 }, window.DURATION);
+</script>
+</body></html>
