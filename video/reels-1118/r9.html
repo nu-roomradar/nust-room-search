@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
-<!-- リール9「もし空きコマのたびに、教室を探して歩いたら？」（18.0秒）。2026-11-29 運営が見せた流行の動画（「もし○○しなかったら？」を、
+<!-- リール9「もし空きコマのたびに、教室を探して歩いたら？」（v2：23.0秒。題のあとに「どのくらいになると思う？」と 5〜1 の数字を5秒）。2026-11-29 運営が見せた流行の動画（「もし○○しなかったら？」を、
      早送りの時計と積み上がる数字で見せるシミュレーション）の型を借りた。借りたのは型だけ：上に試算の条件・大きな時計と数字・早送り・最後に問いかけ。
      絵・人物・文言・数字は自前（人物は出さない。3D の廊下 frames1/＝reel7 v3 のコマを早送りで流す）。
      試算（仮定であることを画面に出す）：1回5分・週3回・年30週・4年。5分×3＝15分／週、15×30＝450分＝7時間30分／年、×4＝30時間＝100分の授業18コマ分。
@@ -47,6 +47,8 @@ body{background:#000}
   <div id="cnt">0<small>分</small></div>
   <div id="chip">授業にすると <i id="chipv">0コマ分</i></div>
 </div>
+<div class="mid" id="guess" style="top:900px"><b style="font-size:74px">どのくらいに<br>なると思う？</b></div>
+<div id="num" style="position:absolute;left:0;right:0;top:1150px;text-align:center;font-family:'Min';font-weight:700;font-size:330px;line-height:1;color:#ffcf4a;opacity:0;text-shadow:0 6px 40px rgba(0,0,0,.85)">5</div>
 <div class="mid" id="m0"><span>「探すのは5分くらい」。積もると——</span></div>
 <div class="mid" id="m1"><b>1回で<em>5分</em></b><span>開けたら授業中。また次の教室へ</span></div>
 <div class="mid" id="m2"><b>1週間で<em>15分</em></b><span>空きコマが週3回あるとして</span></div>
@@ -59,7 +61,10 @@ body{background:#000}
 <script src="vendor/gsap.min.js"></script>
 <script src="common.js"></script>
 <script>
-const tl = gsap.timeline({ paused: true }); window.TL = tl; window.DURATION = 18.0;
+// v2（運営「最初のシーンで『どのくらいになると思う？』5・4・3・2・1 を5秒くらい」）：題のあとに5秒の間を入れる。
+// もとの流れ（tl、18秒）は変えず、外側の時間で 2.15 秒のところを CD 秒だけ止めて、その間に問いと数字を出す
+const CD = 5.0, HOLD = 2.15, inner = t => t < HOLD ? t : t < HOLD + CD ? HOLD : t - CD;
+const tl = gsap.timeline({ paused: true }); const INNER = 18.0; window.DURATION = INNER + CD;
 const bg = document.getElementById('bg'), $ = id => document.getElementById(id);
 // 場面：[始まり, 終わり, 数字の始まり(分), 終わり(分), 時計の文字を作る関数, 早送りの倍率, 場所]
 const lerp = (a, b, k) => a + (b - a) * k, cl = k => Math.min(1, Math.max(0, k));
@@ -71,11 +76,13 @@ const ST = [
 ];
 const fmt = m => m < 60 ? `${Math.round(m)}<small>分</small>` : `${Math.floor(m / 60)}<small>時間</small>${Math.round(m % 60) ? Math.round(m % 60) + '<small>分</small>' : ''}`;
 let pos = 0;
-window.BG3D = async t => {
+window.BG3D = async T => {
+  const t = inner(T);
   // 廊下を歩く絵：場面が進むほど速く流す（行って戻るをくり返す）
+  const walk = Math.max(0, Math.min(CD, T - HOLD)) * 14;                  // 止めている間も、廊下はゆっくり進む
   const speed = t < 2.4 ? 20 : t < 5 ? 42 : t < 7.6 ? 80 : t < 10.6 ? 150 : t < 13.2 ? 240 : 0;
   const dist = t < 2.4 ? 20 * t : t < 5 ? 48 + 42 * (t - 2.4) : t < 7.6 ? 157 + 80 * (t - 5) : t < 10.6 ? 365 + 150 * (t - 7.6) : t < 13.2 ? 815 + 240 * (t - 10.6) : 1439;
-  const c = dist % 432, f = Math.round(c < 216 ? c : 432 - c), src = `frames1/f${String(f).padStart(4, '0')}.png`;
+  const c = (dist + walk) % 432, f = Math.round(c < 216 ? c : 432 - c), src = `frames1/f${String(f).padStart(4, '0')}.png`;
   if (!bg.src.endsWith(src)) { bg.src = src; await bg.decode(); }
   const s = ST.find(x => t >= x.a && t < x.z) || (t >= 13.2 ? ST[3] : null);
   if (!s) { $('tm').textContent = '0:00'; $('cnt').innerHTML = fmt(0); return; }
@@ -87,7 +94,7 @@ window.BG3D = async t => {
 // 0. 題（0〜2.4秒）→ 上へ小さくたたむ
 tl.to('#sim', { opacity: 1, duration: 0.3 }, 0.1)
   .fromTo('#ttl', { top: 520, fontSize: 84, opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 0.1)
-  .to('#m0', { opacity: 1, duration: 0.3 }, 0.9).to('#m0', { opacity: 0, duration: 0.2 }, 2.2)
+  .to('#m0', { opacity: 1, duration: 0.3 }, 0.9).to('#m0', { opacity: 0, duration: 0.2 }, 1.9)
   .to('#ttl', { top: 196, fontSize: 44, duration: 0.45, ease: 'power3.inOut' }, 2.15)
   .set('#ttl', { innerHTML: 'もし空きコマのたびに、<b>教室を探して</b>歩いたら？' }, 2.36)
   .to('#hud', { opacity: 1, duration: 0.3 }, 2.4);
@@ -101,6 +108,15 @@ tl.to('#chip', { opacity: 1, duration: 0.3 }, 8.2)
 tl.to('#dark', { opacity: 1, duration: 0.4 }, 14.5).to(['#hud', '#ttl', '#sim'], { opacity: 0, duration: 0.3 }, 14.5)
   .to('#ask', { opacity: 1, duration: 0.4 }, 14.7).to('#ask', { opacity: 0, duration: 0.25 }, 16.15);
 addEnd(tl, 16.3, '探す5分を、<span class="o">過ごす5分に。</span>');
-tl.to({}, { duration: 0.01 }, window.DURATION);
+tl.to({}, { duration: 0.01 }, INNER);
+const master = gsap.timeline({ paused: true }); window.TL = master;
+master.add(tl.tweenFromTo(0, HOLD), 0);
+master.fromTo('#guess', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, HOLD);
+[5, 4, 3, 2, 1].forEach((n, i) => { const at = HOLD + 0.15 + i * 0.95;
+  master.set('#num', { textContent: n }, at)
+        .fromTo('#num', { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'power3.out', immediateRender: false }, at)
+        .to('#num', { opacity: 0.25, duration: 0.5, ease: 'power1.in' }, at + 0.4); });
+master.to(['#guess', '#num'], { opacity: 0, duration: 0.2 }, HOLD + CD - 0.2);
+master.add(tl.tweenFromTo(HOLD, INNER), HOLD + CD);
 </script>
 </body></html>
