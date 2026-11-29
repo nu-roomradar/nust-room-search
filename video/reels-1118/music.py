@@ -593,7 +593,7 @@ def r9():
     t, gap = 2.4 + D, 0.34
     while t < 13.1 + D:                                                 # 時計：だんだん速く
         k = (t - D) / 13
-        m.add(tick(1700 if int(t * 10) % 2 else 2100), t, 0.2 + 0.25 * k, (-0.3, 0.3)[int(t * 7) % 2]); gap = max(0.14, gap * 0.97); t += gap                # v3：時計の音も、細かくなりすぎないように
+        m.add(tick(1700 if int(t * 10) % 2 else 2100), t, 0.2 + 0.25 * k, (-0.3, 0.3)[int(t * 7) % 2]); gap = max(0.09, gap * 0.962); t += gap               # v4：v2 と v3 の間
     for at, g in ((2.4, 0.35), (5.0, 0.4), (7.6, 0.45), (10.6, 0.55)): m.add(impact(), at + D, g); m.add(whoosh(0.5), at + D - 0.35, 0.2)
     for at, n in ((2.6, "D5"), (5.2, "F5"), (7.9, "A5"), (11.0, "D6")): m.add(bell(note(n)), at + D, 0.14)
     m.add(impact(), 13.2 + D, 0.8)                                      # 一時停止
