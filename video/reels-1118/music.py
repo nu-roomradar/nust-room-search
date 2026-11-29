@@ -566,5 +566,21 @@ def r7():
     master(m, "r7", fade_out=1.8)
 
 
+def r8():
+    """クイズ「5限の駿河台、空き教室は何割？」（16.0秒）。軽いリズムと和音の分散（D の明るい進行）。問いは静かに → 3択でリズム → 考える間は時計の音 → 正解で「ぽん」と鈴 → 実画面 → 終わりの和音"""
+    m = Mix(16.0)
+    groove(m, 0.0, 2.5, drums=False, arp=True)
+    for i in range(4): m.add(pop(660 + 110 * i), 0.1 + i * 0.5, 0.22)                 # 単語が出るたびに
+    groove(m, 2.5, 3.5, drums=True, arp=True, start_bar=2)
+    for i in range(5): m.add(tick(), 3.8 + i * 0.44, 0.3 + 0.05 * i)                   # 考える時間
+    m.add(pad([note("A3"), note("C#4"), note("E4")], 2.3), 3.7, 0.12)
+    m.add(pop(880), 6.05, 0.45); m.add(bell(note("A5")), 6.05, 0.18); m.add(bell(note("D6")), 6.2, 0.14)
+    groove(m, 6.0, 12.5, drums=True, arp=True)
+    m.add(whoosh(0.5), 9.1, 0.25)
+    for n, d in (("D3", 0), ("A3", 0.05), ("D4", 0.1), ("F#4", 0.15), ("A4", 0.2)): m.add(soft(note(n), 3.0, 1.8), 12.8 + d, 0.22)
+    m.add(bell(note("D6")), 12.85, 0.1)
+    master(m, "r8", fade_out=1.4)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8}[sys.argv[1]]()

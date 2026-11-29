@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リール8「5限の駿河台、空き教室は何割？」（16.0秒）。2026-11-29 運営「流行の動画の型をまねて」。
+     借りたのは型だけ：最初の3秒に問い・単語ごとに出る大きな字幕（音を消しても分かる）・図形ではなくアプリの実画面・16秒以内。
+     作り方（何で作ったか）は題材にしない・書かない（make-video の手順書）。
+     数字：schedule_final.db の 2026年度・後期、駿河台キャンパス72室（タワー・スコラ38＋駿河台校舎34）で、月〜金の5限に時間割上の授業が入っていない教室の数。
+       月59・火59・水55・木58・金60 → 平均58.2室＝81%（約8割）。3限は 月47・火36・水30・木48・金39 → 平均40室＝56%。
+     画面は実物（火曜5限・駿河台校舎。video/xmas-1124 の fakeapp＋撮影。船橋は映さない）。音は music.py r8（-22 LUFS）。 -->
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#060b18}
+.bg{background:radial-gradient(900px 800px at 50% 30%,#12244d,#060b18 72%)}
+.cap{position:absolute;left:70px;right:70px;text-align:center;font-weight:900;line-height:1.22;letter-spacing:.01em}
+.cap span{display:inline-block;opacity:0;will-change:transform,opacity}
+.cap .hl{color:#ffcf4a}
+#h{top:560px;font-size:132px}
+#opts{position:absolute;left:120px;right:120px;top:640px}
+.opt{display:flex;align-items:center;gap:34px;height:190px;margin-bottom:34px;padding:0 46px;border-radius:38px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.16);font-weight:900;font-size:86px;opacity:0}
+.opt i{font-style:normal;font-family:Syne;font-weight:800;color:#ffcf4a;width:90px}
+.opt small{margin-left:auto;font-size:44px;font-weight:700;color:#9fb2d8;opacity:0}
+#qs{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:900;font-size:64px;color:#dbe6fb;opacity:0}
+#bar{position:absolute;left:120px;right:120px;top:1340px;height:14px;border-radius:7px;background:rgba(255,255,255,.14);opacity:0;overflow:hidden}
+#bar b{display:block;height:100%;width:100%;background:#ffcf4a;transform-origin:0 50%}
+#ans{top:300px;font-size:150px}
+#ans2{top:1380px;font-size:60px;font-weight:700;color:#dbe6fb}
+#src{position:absolute;left:90px;right:90px;top:1540px;text-align:center;font-weight:500;font-size:28px;line-height:1.6;color:#8fa3c8;opacity:0}
+#stage{position:absolute;inset:0;perspective:2400px;opacity:0}
+#ph{position:absolute;left:230px;top:470px;width:620px;height:1312px;border-radius:88px;background:linear-gradient(145deg,#3a3f48,#14161b 40%,#2a2e36);box-shadow:0 0 0 2px #50555f,0 40px 120px rgba(0,0,0,.6)}
+#scr{position:absolute;left:13px;top:13px;width:594px;height:1286px;border-radius:76px;overflow:hidden;background:#000}
+#scr img{position:absolute;left:0;top:0;width:594px}
+#scr .isl{position:absolute;left:207px;top:17px;width:180px;height:50px;border-radius:25px;background:#000;z-index:3}
+#c1{top:170px;font-size:90px;white-space:nowrap}
+#c2{top:310px;font-size:56px;font-weight:700;color:#dbe6fb;white-space:nowrap}
+</style></head>
+<body>
+<div class="bg"></div>
+<div class="cap" id="h"><span>5限の</span><br><span>駿河台、</span><br><span>空き教室は</span><br><span class="hl">何割？</span></div>
+<div id="qs">5限の駿河台、空き教室は？</div>
+<div id="opts">
+  <div class="opt" id="oa"><i>A</i>約3割</div>
+  <div class="opt" id="ob"><i>B</i>約5割</div>
+  <div class="opt" id="oc"><i>C</i>約8割<small>平均58室／72室</small></div>
+</div>
+<div id="bar"><b></b></div>
+<div class="cap" id="ans"><span>正解は</span><br><span class="hl">約8割。</span></div>
+<div class="cap" id="ans2"><span>ちなみに</span> <span>3限は、</span><span>約5割。</span></div>
+<div id="src">2026年度後期の時間割（駿河台キャンパス72室・月〜金の平均）で、<br>授業が入っていない教室の数。時間割にない授業もあります。</div>
+<div id="stage"><div id="ph"><div id="scr"><img id="app" src="assets/xs_p5long_x.png" alt=""><div class="isl"></div></div></div></div>
+<div class="cap" id="c1"><span>5限は、</span><span class="hl">ほぼ</span><span class="hl">空いてる。</span></div>
+<div class="cap" id="c2"><span>どの教室かは、</span><span>ここで分かる。</span></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+const tl = gsap.timeline({ paused: true }); window.TL = tl; window.DURATION = 16.0;
+// 単語ごとに、ぽんと出す（1拍 0.5 秒の曲に合わせる）
+const words = (sel, at, step = 0.25) => document.querySelectorAll(sel + ' span').forEach((e, i) =>
+  tl.fromTo(e, { opacity: 0, scale: 0.6, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: 'back.out(2.2)' }, at + i * step));
+// 1. 問い（0〜2.5秒）
+words('#h', 0.1, 0.5);
+tl.to('#h', { opacity: 0, y: -40, duration: 0.25 }, 2.45);
+// 2. 3択と、考える時間の棒（2.6〜6.0秒）
+tl.to('#qs', { opacity: 1, duration: 0.25 }, 2.6);
+['#oa', '#ob', '#oc'].forEach((id, i) => tl.fromTo(id, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.28, ease: 'power3.out' }, 2.75 + i * 0.3));
+tl.to('#bar', { opacity: 1, duration: 0.2 }, 3.7).fromTo('#bar b', { scaleX: 1 }, { scaleX: 0, duration: 2.2, ease: 'none' }, 3.8);
+// 3. 正解（6.0〜9.0秒）
+tl.to('#bar', { opacity: 0, duration: 0.15 }, 6.0)
+  .to(['#oa', '#ob'], { opacity: 0.22, duration: 0.25 }, 6.05)
+  .to('#oc', { borderColor: '#ffcf4a', backgroundColor: 'rgba(255,207,74,.18)', scale: 1.06, duration: 0.3, ease: 'back.out(2)' }, 6.05)
+  .to('#oc small', { opacity: 1, duration: 0.3 }, 6.4)
+  .to('#qs', { opacity: 0, duration: 0.2 }, 6.0);
+words('#ans', 6.05, 0.3); words('#ans2', 7.2, 0.3);
+tl.to('#src', { opacity: 1, duration: 0.4 }, 7.4)
+  .to(['#opts', '#ans', '#ans2', '#src'], { opacity: 0, duration: 0.3 }, 9.05);
+// 4. アプリの実画面（9.3〜12.6秒）
+tl.to('#stage', { opacity: 1, duration: 0.3 }, 9.25)
+  .fromTo('#ph', { y: 500, rotationX: 14 }, { y: 0, rotationX: 0, duration: 0.7, ease: 'power3.out' }, 9.25)
+  .to('#app', { y: -640, duration: 2.4, ease: 'power1.inOut' }, 10.0);
+words('#c1', 9.5, 0.3); words('#c2', 10.6, 0.4);
+tl.to(['#stage', '#c1', '#c2'], { opacity: 0, duration: 0.3 }, 12.55);
+// 5. 終わりの札
+addEnd(tl, 12.8, '次の空きコマは、<span class="o">RoomRadar で。</span>');
+tl.to({}, { duration: 0.01 }, window.DURATION);
+</script>
+</body></html>
