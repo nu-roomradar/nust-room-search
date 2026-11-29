@@ -8,14 +8,21 @@
      画面は実物（火曜5限・駿河台校舎。video/xmas-1124 の fakeapp＋撮影。船橋は映さない）。音は music.py r8（-22 LUFS）。 -->
 <link rel="stylesheet" href="common.css">
 <style>
-body{background:#060b18}
-.bg{background:radial-gradient(900px 800px at 50% 30%,#12244d,#060b18 72%)}
+body{background:#000}
+.bg{background:#000}
+#room{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;transform-origin:60% 55%;will-change:transform,filter}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,20,.5),rgba(4,8,20,.12) 45%,rgba(4,8,20,.5))}
+#desk{position:absolute;inset:0;opacity:0}
+#sn{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#scrc{position:absolute;left:0;top:0;transform-origin:0 0}
+#dshade{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(0,0,0,.78),rgba(0,0,0,0))}
+.cap{text-shadow:0 4px 30px rgba(0,0,0,.75)}
 .cap{position:absolute;left:70px;right:70px;text-align:center;font-weight:900;line-height:1.22;letter-spacing:.01em}
 .cap span{display:inline-block;opacity:0;will-change:transform,opacity}
 .cap .hl{color:#ffcf4a}
 #h{top:560px;font-size:132px}
 #opts{position:absolute;left:120px;right:120px;top:640px}
-.opt{display:flex;align-items:center;gap:34px;height:190px;margin-bottom:34px;padding:0 46px;border-radius:38px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.16);font-weight:900;font-size:86px;opacity:0}
+.opt{display:flex;align-items:center;gap:34px;height:190px;margin-bottom:34px;padding:0 46px;border-radius:38px;background:rgba(8,14,30,.62);border:3px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);font-weight:900;font-size:86px;opacity:0}
 .opt i{font-style:normal;font-family:Syne;font-weight:800;color:#ffcf4a;width:90px}
 .opt small{margin-left:auto;font-size:44px;font-weight:700;color:#9fb2d8;opacity:0}
 #qs{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:900;font-size:64px;color:#dbe6fb;opacity:0}
@@ -34,6 +41,9 @@ body{background:#060b18}
 </style></head>
 <body>
 <div class="bg"></div>
+<img id="room" src="assets/ad_room.png" alt="">
+<div id="shade"></div>
+<div id="desk"><img id="sn" src="assets/xm_night/f0165.png" alt=""><canvas id="scrc" width="3120" height="6620"></canvas><div id="dshade"></div></div>
 <div class="cap" id="h"><span>5限の</span><br><span>駿河台、</span><br><span>空き教室は</span><br><span class="hl">何割？</span></div>
 <div id="qs">5限の駿河台、空き教室は？</div>
 <div id="opts">
@@ -45,7 +55,6 @@ body{background:#060b18}
 <div class="cap" id="ans"><span>正解は</span><br><span class="hl">約8割。</span></div>
 <div class="cap" id="ans2"><span>ちなみに</span> <span>3限は、</span><span>約5割。</span></div>
 <div id="src">2026年度後期の時間割（駿河台キャンパス72室・月〜金の平均）で、<br>授業が入っていない教室の数。時間割にない授業もあります。</div>
-<div id="stage"><div id="ph"><div id="scr"><img id="app" src="assets/xs_p5long_x.png" alt=""><div class="isl"></div></div></div></div>
 <div class="cap" id="c1"><span>5限は、</span><span class="hl">ほぼ</span><span class="hl">空いてる。</span></div>
 <div class="cap" id="c2"><span>どの教室かは、</span><span>ここで分かる。</span></div>
 
@@ -53,6 +62,35 @@ body{background:#060b18}
 <script src="common.js"></script>
 <script>
 const tl = gsap.timeline({ paused: true }); window.TL = tl; window.DURATION = 16.0;
+// v2（運営「もうちょっと雰囲気リアルっぽい映像で」）：背景を 3D の絵に。前半は夕方の空いた教室（assets/ad_room.png）にゆっくり寄る。
+// 後半は夜の教室の机のスマホへ寄る（video/xmas-1124/teaser.py night のコマ 165→112）。画面は実物をくっきり重ね、中で一覧が流れる（r5.html と同じ作り）
+const SW = 3120, SH = 6620, RAD = 362, DESK = 9.25;
+const scrEl = document.getElementById('scrc'), sx = scrEl.getContext('2d'), sn = document.getElementById('sn');
+const app = new Image(); app.src = 'assets/xs_p5long_x.png';
+let QUAD = null; window.READY = false;
+Promise.all([fetch('assets/xm_night/screen.json').then(r => r.json()).then(j => { QUAD = j; }), app.decode()]).then(() => { window.READY = true; });
+function adj(m) { return [m[4]*m[8]-m[5]*m[7], m[2]*m[7]-m[1]*m[8], m[1]*m[5]-m[2]*m[4], m[5]*m[6]-m[3]*m[8], m[0]*m[8]-m[2]*m[6], m[2]*m[3]-m[0]*m[5], m[3]*m[7]-m[4]*m[6], m[1]*m[6]-m[0]*m[7], m[0]*m[4]-m[1]*m[3]]; }
+function mm(a, b) { const c = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { let v = 0; for (let k = 0; k < 3; k++) v += a[3*i+k] * b[3*k+j]; c.push(v); } return c; }
+function mv(m, v) { return [m[0]*v[0]+m[1]*v[1]+m[2]*v[2], m[3]*v[0]+m[4]*v[1]+m[5]*v[2], m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]; }
+function basis(p) { const m = [p[0][0], p[1][0], p[2][0], p[0][1], p[1][1], p[2][1], 1, 1, 1]; const v = mv(adj(m), [p[3][0], p[3][1], 1]); return mm(m, [v[0], 0, 0, 0, v[1], 0, 0, 0, v[2]]); }
+function quadMatrix(dst) { const a = basis([[0, 0], [SW, 0], [0, SH], [SW, SH]]), d = basis(dst), h0 = mm(d, adj(a)), h = h0.map(x => x / h0[8]);
+  return `matrix3d(${h[0]},${h[3]},0,${h[6]},${h[1]},${h[4]},0,${h[7]},0,0,1,0,${h[2]},${h[5]},0,${h[8]})`; }
+const ease = k => k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+window.BG3D = async t => {
+  if (t < DESK - 0.2) return;
+  const k = Math.min(1, Math.max(0, (t - DESK) / 1.5)), f = Math.round(165 - ease(k) * 26);
+  const src = `assets/xm_night/f${String(f).padStart(4, '0')}.png`;
+  if (!sn.src.endsWith(src)) { sn.src = src; await sn.decode(); }
+  const sc = Math.min(1, Math.max(0, (t - DESK - 1.3) / 1.9)), off = ease(sc) * 1750, K = SW / app.naturalWidth;   // 画面の中で一覧が流れる
+  sx.clearRect(0, 0, SW, SH); sx.save(); sx.beginPath(); sx.roundRect(0, 0, SW, SH, RAD); sx.clip();
+  sx.drawImage(app, 0, off, app.naturalWidth, SH / K, 0, 0, SW, SH);
+  const iw = SW * 0.30, ih = SH * 0.042; sx.fillStyle = '#000'; sx.beginPath(); sx.roundRect((SW - iw) / 2, SH * 0.013, iw, ih, ih / 2); sx.fill();
+  sx.strokeStyle = 'rgba(0,0,0,.35)'; sx.lineWidth = 18; sx.beginPath(); sx.roundRect(9, 9, SW - 18, SH - 18, RAD - 9); sx.stroke(); sx.restore();
+  const q = QUAD[f], c = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2], g = p => [c[0] + (p[0] - c[0]) * 1.004, c[1] + (p[1] - c[1]) * 1.004];
+  scrEl.style.transform = quadMatrix([g(q[0]), g(q[1]), g(q[3]), g(q[2])]);
+};
+tl.fromTo('#room', { scale: 1.0 }, { scale: 1.12, duration: DESK, ease: 'none' }, 0)
+  .to('#room', { filter: 'blur(8px) brightness(0.7)', duration: 0.5 }, 2.4);
 // 単語ごとに、ぽんと出す（1拍 0.5 秒の曲に合わせる）
 const words = (sel, at, step = 0.25) => document.querySelectorAll(sel + ' span').forEach((e, i) =>
   tl.fromTo(e, { opacity: 0, scale: 0.6, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: 0.22, ease: 'back.out(2.2)' }, at + i * step));
@@ -73,11 +111,10 @@ words('#ans', 6.05, 0.3); words('#ans2', 7.2, 0.3);
 tl.to('#src', { opacity: 1, duration: 0.4 }, 7.4)
   .to(['#opts', '#ans', '#ans2', '#src'], { opacity: 0, duration: 0.3 }, 9.05);
 // 4. アプリの実画面（9.3〜12.6秒）
-tl.to('#stage', { opacity: 1, duration: 0.3 }, 9.25)
-  .fromTo('#ph', { y: 500, rotationX: 14 }, { y: 0, rotationX: 0, duration: 0.7, ease: 'power3.out' }, 9.25)
-  .to('#app', { y: -640, duration: 2.4, ease: 'power1.inOut' }, 10.0);
+tl.to('#desk', { opacity: 1, duration: 0.35 }, DESK - 0.1);
 words('#c1', 9.5, 0.3); words('#c2', 10.6, 0.4);
-tl.to(['#stage', '#c1', '#c2'], { opacity: 0, duration: 0.3 }, 12.55);
+tl.to(['#c1', '#c2'], { opacity: 0, duration: 0.3 }, 12.55)
+  .to('#desk', { filter: 'blur(14px) brightness(0.3)', duration: 0.4 }, 12.5).set('#room', { opacity: 0 }, 12.0);
 // 5. 終わりの札
 addEnd(tl, 12.8, '次の空きコマは、<span class="o">RoomRadar で。</span>');
 tl.to({}, { duration: 0.01 }, window.DURATION);
