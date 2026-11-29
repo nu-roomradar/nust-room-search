@@ -4,6 +4,12 @@ name: Instagram の予約投稿
 # チャットを開いていなくても動く。中身は scripts/post_scheduled.py（投稿は post_to_instagram.py に任せる）。
 # 予約の一覧の状態（posting・posted など）は、post_scheduled.py が main に git push して残す。
 on:
+  # GitHub の schedule は混むと間引かれる（10分ごとの指定でも、数時間に1回しか動かないことがある。2026-11-30 確認）。
+  # そのため、予約の時刻に Claude の予定が data/instagram_queue.json の "kick" を書き換えて main に push し、その push でも動くようにした。
+  # （このワークフロー自身のコミットは GITHUB_TOKEN なので、push で自分をもう一度動かすことはない）
+  push:
+    branches: [main]
+    paths: [data/instagram_queue.json]
   schedule:
     - cron: "2,12,22,32,42,52 * * * *"     # 10分ごと（ちょうどの時刻は混むので2分ずらす）。GitHub の都合で数分〜十数分遅れることがある
   workflow_dispatch:
