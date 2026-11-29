@@ -36,6 +36,7 @@ body{background:#000}
 </style></head>
 <body>
 <img id="bg" src="frames1/f0000.png" alt="">
+<img id="bg2" src="frames1/f0001.png" alt="" style="position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0">
 <div id="shade"></div>
 <div id="sim">※シミュレーション（1回5分・週3回・年30週と仮定して試算）</div>
 <div id="ttl">もし空きコマのたびに、<br><b>教室を探して</b>歩いたら？</div>
@@ -65,7 +66,7 @@ body{background:#000}
 // もとの流れ（tl、18秒）は変えず、外側の時間で 2.15 秒のところを CD 秒だけ止めて、その間に問いと数字を出す
 const CD = 5.0, HOLD = 2.15, inner = t => t < HOLD ? t : t < HOLD + CD ? HOLD : t - CD;
 const tl = gsap.timeline({ paused: true }); const INNER = 18.0; window.DURATION = INNER + CD;
-const bg = document.getElementById('bg'), $ = id => document.getElementById(id);
+const bg = document.getElementById('bg'), bg2 = document.getElementById('bg2'), $ = id => document.getElementById(id);
 // 場面：[始まり, 終わり, 数字の始まり(分), 終わり(分), 時計の文字を作る関数, 早送りの倍率, 場所]
 const lerp = (a, b, k) => a + (b - a) * k, cl = k => Math.min(1, Math.max(0, k));
 const ST = [
@@ -79,14 +80,18 @@ let pos = 0;
 window.BG3D = async T => {
   const t = inner(T);
   // 廊下を歩く絵：場面が進むほど速く流す（行って戻るをくり返す）
-  const walk = Math.max(0, Math.min(CD, T - HOLD)) * 14;                  // 止めている間も、廊下はゆっくり進む
-  const speed = t < 2.4 ? 20 : t < 5 ? 42 : t < 7.6 ? 80 : t < 10.6 ? 150 : t < 13.2 ? 240 : 0;
-  const dist = t < 2.4 ? 20 * t : t < 5 ? 48 + 42 * (t - 2.4) : t < 7.6 ? 157 + 80 * (t - 5) : t < 10.6 ? 365 + 150 * (t - 7.6) : t < 13.2 ? 815 + 240 * (t - 10.6) : 1439;
-  const c = (dist + walk) % 432, f = Math.round(c < 216 ? c : 432 - c), src = `frames1/f${String(f).padStart(4, '0')}.png`;
+  // v3（運営「ちょっとチカチカしすぎかも」）：廊下の早送りをやめる。歩く速さはほぼ一定（少しずつ速くなるだけ）にして、
+  // 2枚のコマを重ねてなめらかにつなぐ。早送りの感じは、時計と数字の動きだけで出す
+  const Tn = T, dist = Tn < 7.15 ? 16 * Tn : 114.4 + 16 * (Tn - 7.15) + 0.9 * Math.pow(Math.min(Tn, 18.2) - 7.15, 2);
+  const c = (t >= 13.2 ? 16 * 7.15 + 16 * 11.05 + 0.9 * 11.05 * 11.05 : dist) % 432, x = c < 216 ? c : 432 - c, f = Math.floor(x), fr = x - f;
+  const src = `frames1/f${String(f).padStart(4, '0')}.png`, src2 = `frames1/f${String(Math.min(216, f + 1)).padStart(4, '0')}.png`;
   if (!bg.src.endsWith(src)) { bg.src = src; await bg.decode(); }
+  if (!bg2.src.endsWith(src2)) { bg2.src = src2; await bg2.decode(); }
+  bg2.style.opacity = fr.toFixed(3);
   const s = ST.find(x => t >= x.a && t < x.z) || (t >= 13.2 ? ST[3] : null);
   if (!s) { $('tm').textContent = '0:00'; $('cnt').innerHTML = fmt(0); return; }
-  const k = t >= 13.2 ? 1 : cl((t - s.a) / (s.z - s.a - 0.7)), e = 1 - Math.pow(1 - k, 2), m = lerp(s.m0, s.m1, e);
+  const tq = Math.floor(t * 5) / 5;                                        // 数字は 0.2 秒ごとに変える（毎コマ変えると、ちらつく）
+  const k = t >= 13.2 ? 1 : cl((tq - s.a) / (s.z - s.a - 0.7)), e = 1 - Math.pow(1 - k, 2), m = lerp(s.m0, s.m1, e);
   $('tm').textContent = s.tm(e); $('cnt').innerHTML = fmt(m); $('pin').textContent = '📍 ' + s.pin;
   $('spd').textContent = t >= 13.2 ? '一時停止' : '▶▶ ' + s.sp; $('spd').style.background = t >= 13.2 ? '#e6e9f0' : '#ffcf4a';
   $('chipv').textContent = `${Math.floor(m / 100)}コマ分`;
@@ -100,10 +105,10 @@ tl.to('#sim', { opacity: 1, duration: 0.3 }, 0.1)
   .to('#hud', { opacity: 1, duration: 0.3 }, 2.4);
 // 1〜4. 場面ごとの大きな字
 [['#m1', 2.6, 4.9], ['#m2', 5.2, 7.5], ['#m3', 7.9, 10.5], ['#m4', 11.0, 14.5]].forEach(([id, a, z]) =>
-  tl.fromTo(id, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.28, ease: 'back.out(2)' }, a).to(id, { opacity: 0, duration: 0.2 }, z));
+  tl.fromTo(id, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }, a).to(id, { opacity: 0, duration: 0.2 }, z));
 tl.to('#chip', { opacity: 1, duration: 0.3 }, 8.2)
-  .fromTo('#cnt', { scale: 1 }, { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1, transformOrigin: '0 60%' }, 13.2)
-  .to('#bg', { filter: 'brightness(0.55) saturate(0.6)', duration: 0.4 }, 13.2);
+  .fromTo('#cnt', { scale: 1 }, { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, transformOrigin: '0 60%' }, 13.2)
+  .to(['#bg', '#bg2'], { filter: 'brightness(0.55) saturate(0.6)', duration: 0.4 }, 13.2);
 // 5. 問いかけ（14.6〜）→ 終わりの札
 tl.to('#dark', { opacity: 1, duration: 0.4 }, 14.5).to(['#hud', '#ttl', '#sim'], { opacity: 0, duration: 0.3 }, 14.5)
   .to('#ask', { opacity: 1, duration: 0.4 }, 14.7).to('#ask', { opacity: 0, duration: 0.25 }, 16.15);
@@ -114,8 +119,8 @@ master.add(tl.tweenFromTo(0, HOLD), 0);
 master.fromTo('#guess', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, HOLD);
 [5, 4, 3, 2, 1].forEach((n, i) => { const at = HOLD + 0.15 + i * 0.95;
   master.set('#num', { textContent: n }, at)
-        .fromTo('#num', { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'power3.out', immediateRender: false }, at)
-        .to('#num', { opacity: 0.25, duration: 0.5, ease: 'power1.in' }, at + 0.4); });
+        .fromTo('#num', { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power2.out', immediateRender: false }, at)
+        .to('#num', { opacity: 0, duration: 0.25 }, at + 0.68); });
 master.to(['#guess', '#num'], { opacity: 0, duration: 0.2 }, HOLD + CD - 0.2);
 master.add(tl.tweenFromTo(HOLD, INNER), HOLD + CD);
 </script>
