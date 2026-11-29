@@ -1,5 +1,5 @@
 {
-  "_説明": "予約しておく Instagram の投稿。運営者が動画・表紙・キャプション・日時の一式に OK を出したものだけを入れる（入っていること＝OK 済み）。instagram-scheduled.yml が10分ごとに見て、時刻を過ぎた pending を1件ずつ出す。status は pending → posting → posted / failed / stale。取りやめるときは status を canceled にする。手順は .claude/skills/instagram-post/SKILL.md の手順F。",
+  "_説明": "予約しておく Instagram の投稿。運営者が動画・表紙・キャプション・日時の一式にまとめて「ALLOK」を出したものだけを入れる（入っていること＝ALLOK 済み。2026-11-29 より前の2件は、合言葉を決める前の OK で入れた）。instagram-scheduled.yml が10分ごとに見て、時刻を過ぎた pending を1件ずつ出す。status は pending → posting → posted / failed / stale。取りやめるときは status を canceled にする。手順は .claude/skills/instagram-post/SKILL.md の手順F。",
   "posts": [
     {
       "id": "reel11-xmas-v10",

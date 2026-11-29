@@ -1,8 +1,8 @@
 """予約しておいた Instagram の投稿を、時刻が来たら出す（.github/workflows/instagram-scheduled.yml から 10 分ごとに呼ぶ）。
 2026-11-29 運営「OK を出しておけば、予約の時間にチャットを開かなくても勝手に投稿されるようにしたい」。
 
-予約の一覧は data/instagram_queue.json。運営者が動画・表紙・キャプション・日時の一式に OK を出したものだけを、
-作業のときに Claude が書き足して main に入れる（一覧に入っていること＝OK 済み、という決まり。docs は instagram-post の手順書 手順F）。
+予約の一覧は data/instagram_queue.json。運営者が動画・表紙・キャプション・日時の一式にまとめて「ALLOK」を出したものだけを、
+作業のときに Claude が書き足して main に入れる（一覧に入っていること＝ALLOK 済み、という決まり。docs は instagram-post の手順書 手順F）。
 
   python scripts/post_scheduled.py [--queue data/instagram_queue.json] [--now 2026-12-01T15:41:00+09:00] [--dry-run]
 
