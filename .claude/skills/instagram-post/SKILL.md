@@ -88,3 +88,14 @@ argument-hint: "[feed|story|condolence|token] 投稿内容や相談の要点"
 
 **自動更新が入っている（2026-09〜）**: `.github/workflows/ig-token-refresh.yml` が毎月1日に `refresh_access_token` で60日先まで延長し、Secret を書き換える（`scripts/refresh_ig_token.py`）。**通常は人がやることは無い。** 上の手動再発行が要るのは、自動更新が止まっていて**失効まで至った**ときだけ（`code=190`／`既に失効しています`）。
 自動更新には `IG_REFRESH_PAT`（Secrets への書き込み権限を持つ PAT）が要る。作り方と失敗時の切り分けは `docs/OPERATIONS.md` の 4.5。
+
+## 手順F: 予約投稿（2026-11-29〜。チャットを開いていなくても、時刻が来たら出る）
+運営者の希望（「OK を出しておけば、予約の時間にチャットを開かなくても勝手に投稿されるようにしたい」）で作った。日時を決めて出す投稿は、原則これを使う。
+1. **OK は1投稿につき1回**：動画（または画像）・表紙・キャプション全文・日時を**必ず一度にまとめて**見せ、「OK」をもらう。分けて何度も聞かない。直しが入ったら、直した一式をもう一度まとめて見せる。
+2. OK をもらったら、動画・表紙・キャプションのファイルを main に置く（リールは Pages の URL、表紙は SHA 固定の raw URL。md5 で突き合わせる）。
+3. `data/instagram_queue.json` の `posts` に1件足して main に push する。項目：`id`・`at`（`2026-12-04T15:40:00+09:00` の形）・`post_type`・`video_url`・`image_url`・`caption_file`（main にあるキャプションのファイル）・`approved`（いつ何に OK をもらったか）・`status: "pending"`。**一覧に入れてよいのは OK 済みのものだけ**（入っていること＝OK 済み、という決まり）。
+4. `.github/workflows/instagram-scheduled.yml` が 10 分ごとに一覧を見て、時刻を過ぎた `pending` を1件ずつ出す（`scripts/post_scheduled.py`）。GitHub の都合で数分〜十数分遅れることがある。時刻から6時間以上たったものは出さずに `stale` にする。
+5. 結果は一覧の `status` に残る（`posted` ならメディアID、`failed` なら理由）。`failed` は自動でやり直さない。原因を見て運営者に伝え、出し直すならもう一度 OK をもらう。
+6. 取りやめるときは `status` を `canceled` にして push する。中身や時刻を変えるときは、変えた一式に OK をもらってから書き換える。
+7. 投稿のあとは、README（`assets/instagram/cm/README.md`）に投稿日時とメディアIDを書き足す（次にこのチャットで作業するときでよい）。
+8. いきなり出すとき（予約しない）は、これまでどおり手順D（instagram-post.yml を起動。起動の前に確認が出る）。
