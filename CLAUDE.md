@@ -48,5 +48,6 @@
 
 ## 運用の自動化
 
+- `.github/workflows/instagram-scheduled.yml` が10分ごとに `data/instagram_queue.json` を見て、運営者が OK を出した予約の投稿を時刻が来たら出す（2026-11-29〜。チャットを開かなくても出る。一覧に入れてよいのは OK 済みのものだけ。手順は `/instagram-post` の手順F）。
 - `.github/workflows/ops-healthcheck.yml` が毎週月曜に本番URLの応答と必須表記・Actions の失敗・トークンの有効性を検査し、異常なら Issue を開く（復旧で自動クローズ）。`ci.yml` が push/PR で構文チェックと `tests/` を回す。
 - public リポジトリは60日間コミットが無いと GitHub が schedule 実行（ヘルスチェック含む）を止める。止まると自分では検知できない。

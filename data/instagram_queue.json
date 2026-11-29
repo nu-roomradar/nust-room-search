@@ -1,0 +1,25 @@
+{
+  "_説明": "予約しておく Instagram の投稿。運営者が動画・表紙・キャプション・日時の一式に OK を出したものだけを入れる（入っていること＝OK 済み）。instagram-scheduled.yml が10分ごとに見て、時刻を過ぎた pending を1件ずつ出す。status は pending → posting → posted / failed / stale。取りやめるときは status を canceled にする。手順は .claude/skills/instagram-post/SKILL.md の手順F。",
+  "posts": [
+    {
+      "id": "reel11-xmas-v10",
+      "at": "2026-12-01T15:40:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel11-xmas-v10.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/1ce2e81280a1d9483a0fd321f896fbac05dab716/assets/instagram/cm/reel11-xmas-v10-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel11-xmas-v10-caption.txt",
+      "approved": "2026-11-26 運営者 OK（動画・日時）、キャプションは同日に直した文に OK",
+      "status": "pending"
+    },
+    {
+      "id": "reel14-whatif-v4",
+      "at": "2026-12-04T15:40:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel14-whatif-v4.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/82e993a6a0d857ec1b870ffa50944c611e3d1512/assets/instagram/cm/reel14-whatif-v4-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel14-whatif-v4-caption.txt",
+      "approved": "2026-11-29 運営者 OK（動画・日時・「！」を入れたキャプション）",
+      "status": "pending"
+    }
+  ]
+}
