@@ -7,6 +7,12 @@ name: Instagram 週次の記録
 on:
   schedule:
     - cron: "17 21 * * 0"   # 日曜 21:17 UTC = 月曜 6:17 JST（GA4 の記録の10分あと）
+    - cron: "17 22 * * 0"   # 予備：月曜 7:17 JST（GitHub が混んで 6:17 の回が動かないことがある。2026-11-30）
+    - cron: "17 23 * * 0"   # 予備：月曜 8:17 JST
+  # それでも動かなかったとき：Claude の月曜の見張りが data/weekly_kick.txt を書き換えて main に push すると、その push で動く
+  push:
+    branches: [main]
+    paths: [data/weekly_kick.txt]
   workflow_dispatch:
 
 permissions:
