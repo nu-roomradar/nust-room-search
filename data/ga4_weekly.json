@@ -253,5 +253,32 @@
    "purpose_other": 0,
    "purpose_skip": 6
   }
+ },
+ {
+  "week_start": "2026-11-23",
+  "week_end": "2026-11-29",
+  "app": {
+   "users": 198,
+   "sessions": 412,
+   "page_views": 908
+  },
+  "lp": {
+   "users": 152,
+   "sessions": 198,
+   "page_views": 218
+  },
+  "events": {
+   "search": 72,
+   "report_room": 15,
+   "report_cancel": 1,
+   "reserve_room": 0,
+   "feedback_submit": 0,
+   "purpose_study": 28,
+   "purpose_group": 6,
+   "purpose_meeting": 4,
+   "purpose_break": 13,
+   "purpose_other": 0,
+   "purpose_skip": 2
+  }
  }
 ]
