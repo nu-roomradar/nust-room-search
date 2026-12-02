@@ -186,3 +186,4 @@ RoomRadar を開けば、いま空いている教室がすぐ見つかります�
 | ノートと鉛筆 | CC0 | Thought Catalog | https://commons.wikimedia.org/wiki/File:Taking_notes_with_a_pencil_(Unsplash).jpg |
 | ノートとPC | CC0 | JESHOOTS.COM | https://commons.wikimedia.org/wiki/File:Businessman_working_and_writing_notes_in_office_(Unsplash).jpg |
 | 窓の外 | CC0 | Raichin | https://commons.wikimedia.org/wiki/File:Window_12.jpg |
+- **クリスマスモードの画像の投稿（3枚組）**：`assets/instagram/xmas/xmas-post-1〜3.jpg`、キャプションは `xmas-post-caption.txt`（作り方は `video/xmas-1124/carousel.py`）。**2026-12-02 16:02 に投稿した**（12/8 の予約を、運営者の「今出しちゃって」で前倒し。予約投稿の仕組みで自動。メディアID 17931459189428362）。ハロウィーンと同じ組み立ての1枚版（`xmas-single.png`）は使わずに残してある。
