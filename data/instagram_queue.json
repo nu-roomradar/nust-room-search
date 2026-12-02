@@ -31,8 +31,10 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/54ca25fff1bbc362a5bc972a42a1f2ae3134b9a9/assets/instagram/xmas/xmas-post-1.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/54ca25fff1bbc362a5bc972a42a1f2ae3134b9a9/assets/instagram/xmas/xmas-post-2.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/54ca25fff1bbc362a5bc972a42a1f2ae3134b9a9/assets/instagram/xmas/xmas-post-3.jpg",
       "caption_file": "assets/instagram/xmas/xmas-post-caption.txt",
       "approved": "2026-12-02 運営者が一式（画像3枚・キャプション・日時）に「ALLOK」。12/02 16:01 運営者「画像の方は今出しちゃって」で日時を今に変えた",
-      "status": "posting",
-      "started_at": "2026-12-02T16:01+09:00"
+      "status": "posted",
+      "started_at": "2026-12-02T16:01+09:00",
+      "media_id": "17931459189428362",
+      "posted_at": "2026-12-02T16:02+09:00"
     }
   ],
   "kick": "2026-12-02T16:01:29+09:00"
