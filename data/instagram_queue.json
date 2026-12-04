@@ -22,7 +22,10 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/82e993a6a0d857ec1b870ffa50944c611e3d1512/assets/instagram/cm/reel14-whatif-v4-cover.jpg",
       "caption_file": "assets/instagram/cm/reel14-whatif-v4-caption.txt",
       "approved": "2026-11-29 運営者 OK（動画・日時・「！」を入れたキャプション）。2026-11-29 運営者が一式（動画・表紙・キャプション・日時）に「ALLOK」。2026-12-02 運営者の指示でキャプションから「※映像は3DCGで作ったイメージです」の1行を外した（ALLOK）",
-      "status": "pending"
+      "status": "posted",
+      "started_at": "2026-12-04T15:44+09:00",
+      "media_id": "18100515659128730",
+      "posted_at": "2026-12-04T15:45+09:00"
     },
     {
       "id": "xmas-post-carousel",
@@ -37,5 +40,5 @@
       "posted_at": "2026-12-02T16:02+09:00"
     }
   ],
-  "kick": "2026-12-02T16:01:29+09:00"
+  "kick": "2026-12-04T15:44:10+09:00"
 }
