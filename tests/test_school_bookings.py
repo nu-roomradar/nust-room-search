@@ -422,3 +422,73 @@ class SearchIntegrationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _site_row(room, cells):
+    """教室の使用予定のサイトの1行（作りものの名前・内容。本物の中身はテストに入れない）"""
+    out = ['<div class="schedule-row scheduleContents"><div class="schedule-cell location sticky_row" >'
+           f'<h5 class="innerBox" >{room}</h5><div class="hoverView minwidth" ><a href="/x/1/2026-12-07" >'
+           f'<h5 class="innerBox" >{room}</h5><p class="btn_link" > 施設毎情報へ</p></a></div></div>']
+    for kind, times in cells:
+        if kind == "free":
+            out.append('<div class="schedule-cell active available" style="width: calc(10 * var(--minute-width))">'
+                       '<h5 class="innerBox">空き</h5><div class="hoverView"><h5>空き</h5></div></div>')
+        else:
+            t = f'<p class="innerBox">{times}</p>' if times else ""
+            out.append(f'<div class="schedule-cell active {kind}" style="width: calc(100 * var(--minute-width))">'
+                       f'<h5 class="innerBox">なにかの使用</h5>{t}<div class="hoverView"><a href="#">'
+                       f'<h5>なにかの使用</h5><p class="name" >だれか</p><p>{times}</p></a></div></div>')
+    return "".join(out) + "</div>"
+
+
+class SiteReadingTests(unittest.TestCase):
+    """教室の使用予定のサイトから読む形（2026-12-06〜）"""
+    DAY = datetime.date(2026, 12, 7)
+
+    def test_room_name_drops_equipment_and_capacity(self):
+        self.assertEqual(sb.site_room_name("１３１_W(180/120)"), "131")
+        self.assertEqual(sb.site_room_name("CSTホール(204/128)"), "CSTホール")
+        self.assertEqual(sb.site_room_name("S204_W(240/150)"), "S204")
+
+    def test_day_table_becomes_rows_without_names_or_contents(self):
+        html = ('<div class="schedule-row headerH01"><div class="schedule-cell sticky_cross">場所</div></div>'
+                + _site_row("１３１_W(180/120)", [("cp01-1", "09:00am - 10:40am"), ("free", None), ("cp03", "13:20pm - 16:50pm")])
+                + _site_row("S303(128/80)", [("free", None)])
+                + _site_row("S101(270/180)", [("cp04", "")]))
+        rows, rooms = sb.parse_site_day(html, self.DAY)
+        self.assertEqual(rooms, 3)
+        self.assertEqual(rows, [
+            {"日付": "2026-12-07", "教室": "131", "開始": "09:00", "終了": "10:40"},
+            {"日付": "2026-12-07", "教室": "131", "開始": "13:20", "終了": "16:50"},
+            {"日付": "2026-12-07", "教室": "S101", "開始": "終日", "終了": "終日"}])   # 時刻が読めない枠は終日
+        self.assertNotIn("だれか", repr(rows))
+        self.assertNotIn("なにかの使用", repr(rows))
+        data, counts = sb.parse_rows(rows, PERIODS)
+        self.assertEqual(data[self.DAY][1], {"131", "s101"})
+        self.assertEqual(data[self.DAY][3], {"131", "s101"})
+        self.assertEqual(data[self.DAY][4], {"131", "s101"})
+        self.assertEqual(data[self.DAY][2], {"s101"})
+        self.assertEqual(counts["bad"], 0)
+
+    def test_login_page_is_not_taken_as_an_empty_day(self):
+        rows, rooms = sb.parse_site_day("<html><form class='form_login'></form></html>", self.DAY)
+        self.assertEqual((rows, rooms), ([], 0))
+        self.assertLess(rooms, sb.SITE_MIN_ROOMS)       # _read_site はこれを失敗として扱い、前回の内容を使い続ける
+
+    def test_reads_only_at_six_fixed_times_a_day(self):
+        self.assertEqual(len(sb.SITE_READ_TIMES), 6)
+        at = lambda h, m: datetime.datetime(2026, 12, 7, h, m, tzinfo=sb.JST)
+        self.assertEqual(sb.seconds_until_next_site_read(at(8, 0)), 40 * 60)
+        self.assertEqual(sb.seconds_until_next_site_read(at(8, 40)), 110 * 60)          # ちょうどの時刻なら次の回まで
+        self.assertEqual(sb.seconds_until_next_site_read(at(18, 30)), (14 * 60 + 10) * 60)   # 夜は翌朝 8:40 まで読まない
+        env = {sb.URL_ENV: "https://example.invalid/x", sb.SITE_ID_ENV: "a", sb.SITE_PASSWORD_ENV: "b"}
+        with mock.patch.dict(os.environ, env):
+            self.assertTrue(sb.site_mode())
+            self.assertGreater(sb.next_delay(True, 0), 60)                       # 読めたら次の時刻まで
+            self.assertEqual(sb.next_delay(False, 1), sb.RETRY_SECONDS)          # 失敗は少し待ってやり直す
+            self.assertGreater(sb.next_delay(False, sb.SITE_MAX_RETRIES + 1), sb.RETRY_SECONDS * 4)   # やり直しが尽きたら次の時刻まで待つ
+            self.assertGreaterEqual(sb.next_delay(False, sb.SITE_MAX_RETRIES + 1), 1)
+            self.assertEqual(sb.max_stale(), sb.SITE_MAX_STALE)
+        with mock.patch.dict(os.environ, {sb.URL_ENV: "https://example.invalid/x"}):
+            os.environ.pop(sb.SITE_ID_ENV, None)
+            self.assertFalse(sb.site_mode())                                     # ID が無ければ、これまでの形のまま

@@ -33,6 +33,8 @@ import re
 import threading
 import time
 import unicodedata
+import http.cookiejar
+import urllib.parse
 import urllib.request
 
 URL_ENV = "SCHOOL_BOOKINGS_URL"        # 教務課のシステムの読み取り先（https。決まったら Render の環境変数に入れる）
@@ -47,6 +49,20 @@ FIRST_LOAD_WAIT = 1.0                  # 起動直後、最初の読み取りを
 RETRY_SECONDS = 60                     # 失敗したら、まずこの間隔で読み直し、続けば倍にしていく
 MAX_BACKOFF = 1800                     # 失敗が続いたときの読み直し間隔の上限（秒。通常の間隔より長ければそちら）
 SYNC = False                           # True なら検索の中で読み直す（テスト用）
+
+# --- 教室の使用予定のサイトから読む形（2026-12-06〜。学生課から閲覧用の ID をもらった） ---
+# SCHOOL_BOOKINGS_URL（ログイン画面の場所）に加えて、下の ID とパスワードが環境変数にあれば、この形で読む。
+# サイトは一般の学生が見られないもの。場所・ID・中身（使用の内容・氏名）は、コード・ログ・リポジトリに出さない。
+# 読むのは「どの教室が、どの時間帯に使われているか」だけ（授業・試験・そのほかの使用を区別せず、空きでない枠をすべて使う）。
+SITE_ID_ENV = "SCHOOL_BOOKINGS_ID"
+SITE_PASSWORD_ENV = "SCHOOL_BOOKINGS_PASSWORD"
+SITE_CAMPUS_ENV = "SCHOOL_BOOKINGS_CAMPUS"      # 既定は "1"（駿河台）
+SITE_READ_TIMES = ("08:40", "10:30", "13:00", "14:50", "16:40", "18:30")   # 日本時間。各時限の始まる20分前＝1日6回
+SITE_DAYS = 2                          # 1回に読む日数（当日と翌日）
+SITE_MAX_STALE = 16 * 3600             # 夜の 18:30 から翌朝 8:40 までをまたげる長さ
+SITE_MAX_RETRIES = 3                   # 1回の読み取りに失敗したときのやり直しの上限（相手に負荷をかけない）
+SITE_MIN_ROOMS = 10                    # 1日ぶんの表に、少なくともこれだけ教室の行があること（ログイン画面などと見分ける）
+JST = datetime.timezone(datetime.timedelta(hours=9))
 
 
 def _interval_from_env(default=300, lo=60, hi=MAX_STALE // 2):
@@ -126,6 +142,15 @@ def room_keys(text):
 
 def enabled():
     return bool(os.environ.get(URL_ENV) or os.environ.get(FILE_ENV))
+
+
+def site_mode():
+    """教室の使用予定のサイトから読む形か（読み取り先に加えて ID とパスワードがある）"""
+    return bool(os.environ.get(URL_ENV) and os.environ.get(SITE_ID_ENV) and os.environ.get(SITE_PASSWORD_ENV))
+
+
+def max_stale():
+    return SITE_MAX_STALE if site_mode() else MAX_STALE
 
 
 def _norm(text):
@@ -328,6 +353,113 @@ def _read_source():
     return _decode(raw)
 
 
+_SITE_ROW = re.compile(r'<div class="schedule-row scheduleContents">')
+_SITE_ROOM = re.compile(r'schedule-cell location[^>]*>\s*<h5[^>]*>(.*?)</h5>', re.S)
+_SITE_CELL = re.compile(r'<div class="schedule-cell ([^"]*)" style="[^"]*">(.*?)(?=<div class="schedule-cell |\Z)', re.S)
+_SITE_TIME = re.compile(r'<p class="innerBox">\s*(\d{1,2}:\d{2})\s*(?:am|pm)?\s*-\s*(\d{1,2}:\d{2})\s*(?:am|pm)?\s*</p>')
+
+
+def site_room_name(text):
+    """表の教室名（「131_W(180/120)」のように設備・定員が付く）から、教室の名前だけを取る"""
+    name = re.sub(r"<[^>]+>", "", unicodedata.normalize("NFKC", str(text or ""))).strip()
+    return re.split(r"[_(]", name, maxsplit=1)[0].strip()
+
+
+def parse_site_day(html, date):
+    """1日ぶんの表（HTML）から、使われている枠を 日付・開始・終了・教室 の行にする。
+    使用の内容・氏名はここで捨てる（正規表現で時刻と教室名だけを取り出し、ほかは見ない）。
+    返すのは (行のリスト, 表にあった教室の行数)"""
+    rows, rooms = [], 0
+    for chunk in _SITE_ROW.split(html)[1:]:
+        m = _SITE_ROOM.search(chunk)
+        room = site_room_name(m.group(1)) if m else ""
+        if not room:
+            continue
+        rooms += 1
+        for cls, body in _SITE_CELL.findall(chunk):
+            if "available" in cls.split() or "location" in cls.split():
+                continue                              # 空きの枠・教室名の欄
+            t = _SITE_TIME.search(body)
+            # 時刻が読めない枠は、その日は終日使えないとみなす（「空き」に出さない側に倒す）
+            rows.append({"日付": date.isoformat(), "教室": room,
+                         "開始": t.group(1) if t else "終日", "終了": t.group(2) if t else "終日"})
+    return rows, rooms
+
+
+class _SameHostRedirect(urllib.request.HTTPRedirectHandler):
+    """同じホストの https への転送だけ追う（ログインのあとの画面の切り替え）。ほかへは追わない"""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new, old = urllib.parse.urlsplit(newurl), urllib.parse.urlsplit(req.full_url)
+        if new.scheme != "https" or new.netloc != old.netloc:
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _multipart(fields):
+    boundary = "----roomradar" + os.urandom(8).hex()
+    parts = []
+    for k, v in fields.items():
+        parts.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n')
+    parts.append(f"--{boundary}--\r\n")
+    return "".join(parts).encode("utf-8"), f"multipart/form-data; boundary={boundary}"
+
+
+def _read_site(today=None):
+    """サイトにログインして、当日から SITE_DAYS 日ぶんの表を読み、行のリストにして返す。
+    通信は ログイン画面・ログイン・1日につき1回 だけ。読んだ HTML は行にしたらすぐ捨てる"""
+    url = os.environ[URL_ENV].rstrip("/")
+    if not url.startswith("https://"):
+        raise ValueError("読み取り先は https に限る")
+    today = today or datetime.datetime.now(JST).date()
+    deadline = time.monotonic() + READ_DEADLINE * (SITE_DAYS + 1)
+    opener = urllib.request.build_opener(_SameHostRedirect, urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    ua = {"User-Agent": "RoomRadar-school-bookings"}
+    with opener.open(urllib.request.Request(url + "/", headers=ua), timeout=TIMEOUT) as resp:
+        _read_all(resp, deadline)
+    body, ctype = _multipart({"Login_ID": os.environ[SITE_ID_ENV], "Login_Password": os.environ[SITE_PASSWORD_ENV],
+                              "GuestLogin": "ログインする"})
+    with opener.open(urllib.request.Request(url, data=body, headers={**ua, "Content-Type": ctype}), timeout=TIMEOUT) as resp:
+        _read_all(resp, deadline)
+    rows = []
+    for i in range(SITE_DAYS):
+        date = today + datetime.timedelta(days=i)
+        query = json.dumps({"Type_User": "Guest", "Type_List": 1,
+                            "Search_Type_Campus": os.environ.get(SITE_CAMPUS_ENV, "1"), "Search_Type_Building": "",
+                            "Search_Date_From_1": f"{date.year}-{date.month}-{date.day}"}).encode("utf-8")
+        req = urllib.request.Request(url + "/a_1/", data=query, headers={
+            **ua, "Content-Type": "application/json", "X-Requested-With": "XMLHttpRequest"})
+        with opener.open(req, timeout=TIMEOUT) as resp:
+            answer = json.loads(_decode(_read_all(resp, deadline)))
+        html = "".join(str(x.get("Html") or "") for x in ((answer or {}).get("retArray") or []) if isinstance(x, dict))
+        day_rows, rooms = parse_site_day(html, date)
+        if rooms < SITE_MIN_ROOMS:
+            raise ValueError("表が読めない（ログインできていないか、画面の形が変わった）")
+        rows.extend(day_rows)
+    return rows
+
+
+def _load(periods):
+    """読み取り先から読んで {日付: {時限: {教室の鍵}}} と件数を返す"""
+    if site_mode():
+        data, counts = parse_rows(_read_site(), periods)
+        if counts["rows"] - counts["ignored"] > 0 and counts["used"] == 0:
+            raise ValueError("使える行が1行も無い")
+        return data, counts
+    return parse_text(_read_source(), periods)
+
+
+def seconds_until_next_site_read(now=None):
+    """次の読み取りの時刻（SITE_READ_TIMES、日本時間）までの秒数"""
+    now = now or datetime.datetime.now(JST)
+    slots = []
+    for d in (0, 1):
+        for hm in SITE_READ_TIMES:
+            h, m = map(int, hm.split(":"))
+            slots.append((now + datetime.timedelta(days=d)).replace(hour=h, minute=m, second=0, microsecond=0))
+    return max(1.0, min((t - now).total_seconds() for t in slots if t > now))
+
+
 def refresh(periods, known_keys=None, force=False, gen=None):
     """読み直しの時期なら読み直す。読めたら True、失敗したら False。読み直さなかったら None"""
     if not enabled():
@@ -340,7 +472,7 @@ def refresh(periods, known_keys=None, force=False, gen=None):
         return None
     try:
         _state["checked_at"] = now
-        data, counts = parse_text(_read_source(), periods)
+        data, counts = _load(periods)
         if gen is not None and gen != _worker["gen"]:
             return None                          # 止められた古いスレッドの結果は使わない
         unmatched = 0
@@ -365,6 +497,11 @@ def refresh(periods, known_keys=None, force=False, gen=None):
 
 def next_delay(ok, failures):
     """次に読み直すまでの秒数。失敗したら短い間隔から倍にしていく"""
+    if site_mode():
+        # 決まった時刻（1日6回）にだけ読む。失敗したら少し待って数回だけやり直し、それでもだめなら次の時刻まで待つ
+        if ok or failures > SITE_MAX_RETRIES:
+            return seconds_until_next_site_read()
+        return min(RETRY_SECONDS * 2 ** max(failures - 1, 0), seconds_until_next_site_read())
     if ok:
         return REFRESH_SECONDS
     return min(RETRY_SECONDS * 2 ** max(failures - 1, 0), max(REFRESH_SECONDS, MAX_BACKOFF))
@@ -376,7 +513,10 @@ def _loop(periods, known_keys, ready, gen):
         ok = refresh(periods, known_keys, force=True, gen=gen) is True
         ready.set()
         failures = 0 if ok else failures + 1
-        time.sleep(next_delay(ok, failures))
+        delay = next_delay(ok, failures)
+        if site_mode() and failures > SITE_MAX_RETRIES:
+            failures = 0                         # 次の時刻からは、また数え直す
+        time.sleep(delay)
 
 
 def _ensure_worker(periods, known_keys):
@@ -407,7 +547,7 @@ def booked_rooms(date, periods, known_keys=None):
             if remaining > 0:
                 _worker["ready"].wait(remaining)
     loaded = _state["loaded_at"]
-    if loaded is None or time.time() - loaded > MAX_STALE:
+    if loaded is None or time.time() - loaded > max_stale():
         return {}
     return {p: frozenset(keys) for p, keys in _state["data"].get(date, {}).items()}
 
