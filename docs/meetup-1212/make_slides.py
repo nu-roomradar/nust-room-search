@@ -4,7 +4,9 @@
   → 理工学部_二川航大_RoomRadar説明資料.pdf（16:9・6枚。提出はこれ）・同 .pptx（同じ絵を貼ったもの）・s1〜s6.png
 決まりは make_overview.py と同じ：必須の表記（ルール1）を全部のスライドに、「予約」「確保」と書かない、船橋を出さない、
 利用の数字は公開済みのもの（検索数1,000回）だけ、12/19 のあとも続けるとは書かない（学生課と協議中）、
-運営は複数人のチーム（6名・3学部）、教室数は 2026-12-06 からの45室。"""
+運営は複数人のチーム（6名・3学部）、教室数は 2026-12-06 からの45室。
+授業以外の使用予定の反映（v2.11.0）は「授業以外の教室の使用予定も反映・1日6回更新」とだけ書く。「公式」「リアルタイム」と書かない、
+どこの情報かを言わない（一般の学生が見られないサイト。言い方は学生課に確認中。返事で直す）。"""
 import base64, io, os, sys
 import qrcode
 from PIL import Image
@@ -45,7 +47,7 @@ body{{font-family:'S';color:#14213d;background:#888}}
 h1{{position:absolute;left:64px;top:128px;font-weight:900;font-size:60px;line-height:1.25;color:#0b1b3f;letter-spacing:.5px}} h1 em{{font-style:normal;color:#1d4ed8}}
 .lead{{position:absolute;left:66px;top:214px;font-size:27px;color:#3a455c;font-weight:500}}
 .dark{{background:linear-gradient(120deg,#0b1b3f 0%,#13306e 68%,#1d4ed8 100%);color:#fff}}
-.cards{{position:absolute;left:64px;right:64px;top:290px;display:flex;gap:28px}}
+.cards{{position:absolute;left:64px;right:64px;top:290px;display:flex;gap:28px}} #s4 .card{{padding:24px 34px 26px}} #s4 .card p{{margin-top:6px;font-size:23px}}
 .card{{flex:1;background:#f2f6ff;border-radius:26px;padding:34px 34px 36px}}
 .card .e{{font-size:64px;line-height:1}} .card b{{display:block;margin-top:18px;font-weight:900;font-size:36px;line-height:1.3;color:#0b1b3f}}
 .card p{{margin-top:12px;font-size:25px;line-height:1.55;color:#3a455c}}
@@ -89,14 +91,15 @@ S.append(f"""<div class="s" id="s3">{head(3)}
 S.append(f"""<div class="s" id="s4">{head(4)}
 <h1>いまは、<em>駿河台キャンパスで試験運用中</em></h1>
 <div class="lead">2026年10月13日〜12月19日　理工学部学生課と協議のうえ実施</div>
-<div class="cards" style="top:300px">
+<div class="cards" style="top:282px">
  <div class="card"><div class="big">45<small>室</small></div><p>対象の教室<br>（タワー・スコラ／駿河台校舎）</p></div>
  <div class="card"><div class="big">1,000<small>回を突破</small></div><p>検索された回数<br>（11月上旬）</div>
  <div class="card"><div class="big">6<small>名・3学部</small></div><p>統括・開発・会計・広報・CM<br>理工／商／生産工</p></div>
 </div>
-<ul class="pt" style="position:absolute;left:64px;right:64px;top:600px">
- <li style="margin-bottom:14px;font-size:28px"><i>✓</i>企画・開発・周知・運営まで、<b>すべて学生</b>が行っています</li>
- <li style="margin-bottom:0;font-size:28px"><i>✓</i>校内のポスター掲示と Instagram で周知。学生課と相談しながら、表示や対象を直しています</li>
+<div style="position:absolute;left:64px;right:64px;top:574px;background:#fff4e6;border-left:8px solid #ffb866;border-radius:12px;padding:16px 26px;font-size:27px;line-height:1.5;color:#3a2f25"><b style="color:#b45309;font-family:Syne;letter-spacing:1px;margin-right:12px">NEW</b><b>12月から、授業以外の教室の使用予定も反映。</b>各時限の前に1日6回更新し、表示が実際により近くなりました。</div>
+<ul class="pt" style="position:absolute;left:64px;right:64px;top:700px">
+ <li style="margin-bottom:10px;font-size:26px"><i>✓</i>企画・開発・周知・運営まで、<b>すべて学生</b>。学生課と相談しながら、表示や対象を直しています</li>
+ <li style="margin-bottom:0;font-size:26px"><i>✓</i>校内のポスター掲示と Instagram で周知しています</li>
 </ul>
 {foot()}</div>""")
 S.append(f"""<div class="s" id="s5">{head(5)}
