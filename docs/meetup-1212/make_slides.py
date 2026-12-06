@@ -5,8 +5,9 @@
 決まりは make_overview.py と同じ：必須の表記（ルール1）を全部のスライドに、「予約」「確保」と書かない、船橋を出さない、
 利用の数字は公開済みのもの（検索数1,000回）だけ、12/19 のあとも続けるとは書かない（学生課と協議中）、
 運営は複数人のチーム（6名・3学部）、教室数は 2026-12-06 からの45室。
-授業以外の使用予定の反映（v2.11.0）は「授業以外の教室の使用予定も反映・1日6回更新」とだけ書く。「公式」「リアルタイム」と書かない、
-どこの情報かを言わない（一般の学生が見られないサイト。言い方は学生課に確認中。返事で直す）。"""
+授業以外の使用予定の反映（v2.11.0）は「授業以外の教室の使用予定も反映・1日6回更新」と書く。もとの情報は
+「教員や団体が教室を使うときの大学のデータベース。一般の学生は見られない」とだけ言う（2026-12-06 運営者の判断）。
+「公式」「リアルタイム」「予約」と書かない。サイトの名前・場所・画面・中身は出さない（言い方は学生課にも確認中。返事で直す）。"""
 import base64, io, os, sys
 import qrcode
 from PIL import Image
@@ -96,8 +97,8 @@ S.append(f"""<div class="s" id="s4">{head(4)}
  <div class="card"><div class="big">1,000<small>回を突破</small></div><p>検索された回数<br>（11月上旬）</div>
  <div class="card"><div class="big">6<small>名・3学部</small></div><p>統括・開発・会計・広報・CM<br>理工／商／生産工</p></div>
 </div>
-<div style="position:absolute;left:64px;right:64px;top:574px;background:#fff4e6;border-left:8px solid #ffb866;border-radius:12px;padding:16px 26px;font-size:27px;line-height:1.5;color:#3a2f25"><b style="color:#b45309;font-family:Syne;letter-spacing:1px;margin-right:12px">NEW</b><b>12月から、授業以外の教室の使用予定も反映。</b>各時限の前に、1日6回更新しています。</div>
-<ul class="pt" style="position:absolute;left:64px;right:64px;top:700px">
+<div style="position:absolute;left:64px;right:64px;top:556px;background:#fff4e6;border-left:8px solid #ffb866;border-radius:12px;padding:16px 26px;font-size:27px;line-height:1.5;color:#3a2f25"><b style="color:#b45309;font-family:Syne;letter-spacing:1px;margin-right:12px">NEW</b><b>12月から、授業以外の教室の使用予定も反映。</b>各時限の前に、1日6回更新しています。<br><span style="font-size:23px;color:#5b4c40">教員や団体が教室を使うときの大学のデータベースをもとにしています（一般の学生は見られない情報で、空きの判定にだけ使っています）。</span></div>
+<ul class="pt" style="position:absolute;left:64px;right:64px;top:716px">
  <li style="margin-bottom:10px;font-size:26px"><i>✓</i>企画・開発・周知・運営まで、<b>すべて学生</b>。学生課と相談しながら、表示や対象を直しています</li>
  <li style="margin-bottom:0;font-size:26px"><i>✓</i>校内のポスター掲示と Instagram で周知しています</li>
 </ul>
