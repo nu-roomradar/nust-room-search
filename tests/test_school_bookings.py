@@ -482,7 +482,8 @@ class SiteReadingTests(unittest.TestCase):
         self.assertEqual(sb.seconds_until_next_site_read(at(8, 40)), 110 * 60)          # ちょうどの時刻なら次の回まで
         self.assertEqual(sb.seconds_until_next_site_read(at(18, 30)), (14 * 60 + 10) * 60)   # 夜は翌朝 8:40 まで読まない
         env = {sb.URL_ENV: "https://example.invalid/x", sb.SITE_ID_ENV: "a", sb.SITE_PASSWORD_ENV: "b"}
-        with mock.patch.dict(os.environ, env):
+        # 実行した時刻で結果が変わらないよう、「次の時刻まで」を1時間に固定して確かめる
+        with mock.patch.dict(os.environ, env), mock.patch.object(sb, "seconds_until_next_site_read", return_value=3600.0):
             self.assertTrue(sb.site_mode())
             self.assertGreater(sb.next_delay(True, 0), 60)                       # 読めたら次の時刻まで
             self.assertEqual(sb.next_delay(False, 1), sb.RETRY_SECONDS)          # 失敗は少し待ってやり直す
