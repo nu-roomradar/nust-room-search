@@ -637,7 +637,7 @@ class RoomWeekTests(unittest.TestCase):
         conn = sqlite3.connect(rr.DB_NAME)
         room, day, period = conn.execute(
             "SELECT 教室, 曜日, 時限 FROM schedules s WHERE 年度=2026 AND 履修期名='前期' AND 曜日 IN ('月','火','水','木','金','土') "
-            "AND EXISTS (SELECT 1 FROM classrooms c WHERE c.name=s.教室 AND c.年度=2026 AND c.building='駿河台校舎') LIMIT 1").fetchone()
+            "AND EXISTS (SELECT 1 FROM classrooms c WHERE c.name=s.教室 AND c.年度=2026 AND c.building='駿河台校舎' AND c.name IN ('131','141','151','831','841')) LIMIT 1").fetchone()
         busy = {(d, int(p)) for d, p in conn.execute(
             "SELECT 曜日, 時限 FROM schedules WHERE 年度=2026 AND 履修期名='前期' AND 教室=?", (room,))}
         conn.close()
