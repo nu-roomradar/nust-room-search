@@ -132,7 +132,6 @@
                                 <option value="all">すべての校舎</option>
                                 <option value="tower"     {% if selected_building == 'tower'     %}selected{% endif %}>🏢 タワースコラ</option>
                                 <option value="main"      {% if selected_building == 'main'      %}selected{% endif %}>🏫 駿河台校舎</option>
-                                <option value="funabashi" {% if selected_building == 'funabashi' %}selected{% endif %}>🏛 船橋校舎</option>
                             </select>
                         </div>
                         <div>
@@ -209,7 +208,6 @@
             {% if empty_rooms %}
                 {% set tower_rooms     = empty_rooms | selectattr('building', 'equalto', 'タワースコラ') | list %}
                 {% set surugadai_rooms = empty_rooms | selectattr('building', 'equalto', '駿河台校舎') | list %}
-                {% set funabashi_rooms = empty_rooms | selectattr('building', 'equalto', '船橋校舎') | list %}
 
                 {% if tower_rooms %}
                 <div class="building-section">
@@ -234,20 +232,6 @@
                     <div class="room-grid">
                     {% for room in surugadai_rooms %}
                         {{ room_card(room, 'surugadai', '駿河台校舎') }}
-                    {% endfor %}
-                    </div>
-                </div>
-                {% endif %}
-
-                {% if funabashi_rooms %}
-                <div class="building-section">
-                    <div class="building-label">
-                        <span class="badge badge-funabashi">船橋校舎</span>
-                        {{ funabashi_rooms|length }}室
-                    </div>
-                    <div class="room-grid">
-                    {% for room in funabashi_rooms %}
-                        {{ room_card(room, 'funabashi', '船橋校舎') }}
                     {% endfor %}
                     </div>
                 </div>
@@ -325,7 +309,6 @@
                     <div class="help-text-desc">
                         <span style="color:var(--tower-color)">■ 青：タワースコラ</span>　
                         <span style="color:var(--surugadai-color)">■ 緑：駿河台校舎</span>　
-                        <span style="color:var(--funabashi-color)">■ オレンジ：船橋校舎</span>
                     </div>
                 </div>
             </div>

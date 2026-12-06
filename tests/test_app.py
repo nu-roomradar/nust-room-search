@@ -20,6 +20,9 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import room_scope  # noqa: E402  検索に出す教室の範囲
+
 rr = None          # setUpModule で import する app モジュール
 _tmp = None
 _cwd = None
@@ -114,7 +117,7 @@ class ApiTests(unittest.TestCase):
     def test_reservation_feature_is_gone(self):
         """仮予約は 2026-10 に学生課との協議を受けて廃止した。API も画面も残っていないこと"""
         for path in ("/api/reserve", "/api/reserve/cancel"):
-            self.assertEqual(self.c.post(path, json={"room": "1041", "day": "月", "period": 2, "name": "x"}).status_code, 404, path)
+            self.assertEqual(self.c.post(path, json={"room": "131", "day": "月", "period": 2, "name": "x"}).status_code, 404, path)
         self.assertEqual(self.c.get("/api/reserve/list?day=月&period=2").status_code, 404)
         html = self.c.post("/", data={"day": "月", "period": "2", "building": "all"}).get_data(as_text=True)
         self.assertNotIn("仮予約", html)
@@ -126,23 +129,23 @@ class ApiTests(unittest.TestCase):
         with mock.patch.object(rr, "RATE_LIMIT", 2):
             codes = [self.c.post("/api/report", json={"room": room, "day": "月", "period": 2},
                                  headers=as_ip("203.0.113.9")).status_code
-                     for room in ("1041", "1042", "1043")]
+                     for room in ("131", "132", "133")]
         self.assertEqual(codes, [200, 200, 429])
 
     def test_report_counts_and_cancel(self):
-        body = {"room": "1041", "day": "月", "period": 2}
+        body = {"room": "131", "day": "月", "period": 2}
         # 報告は「人数」で数えるので、別々の人（接続元IP）から出す
         first = self.c.post("/api/report", json=body, headers=as_ip("10.0.0.1")).get_json()
         second = self.c.post("/api/report", json=body, headers=as_ip("10.0.0.2")).get_json()
         self.assertEqual((first["count"], second["count"]), (1, 2))
-        self.assertEqual(rr.get_report_counts("月", 2), {"1041": 2})
+        self.assertEqual(rr.get_report_counts("月", 2), {"131": 2})
         self.assertEqual(rr.get_report_counts("火", 2), {})
 
         r = self.c.post("/api/report/cancel", json={**body, "cancel_code": first["cancel_code"]})
         self.assertTrue(r.get_json()["ok"])
-        self.assertEqual(rr.get_report_counts("月", 2), {"1041": 1})
+        self.assertEqual(rr.get_report_counts("月", 2), {"131": 1})
         self.assertEqual(self.c.post("/api/report", json={"room": "", "day": "月", "period": 2}).status_code, 400)
-        self.assertEqual(self.c.post("/api/report/cancel", json={"room": "1041"}).status_code, 400)
+        self.assertEqual(self.c.post("/api/report/cancel", json={"room": "131"}).status_code, 400)
 
 
 class PageTests(unittest.TestCase):
@@ -168,9 +171,30 @@ class PageTests(unittest.TestCase):
         rooms = [html_lib.unescape(r) for r in re.findall(r'data-room="([^"]+)"', html)]
         self.assertGreater(len(rooms), 10)         # 時間割DBから空き教室が引けている
 
-        only_f = self.c.post("/", data={"day": "月", "period": "2", "building": "funabashi"}).get_data(as_text=True)
-        self.assertIn("船橋校舎", only_f)
-        self.assertNotIn("room-card tower", only_f)
+
+    def test_hidden_rooms_never_appear(self):
+        """船橋校舎・タワー・スコラ7階以上・製図室は、検索にも教室の一覧にも出さない（2026-12-06、学生課の依頼。room_scope.py）"""
+        self.assertFalse(room_scope.is_shown("S701", "タワースコラ"))
+        self.assertFalse(room_scope.is_shown("S1201", "タワースコラ"))
+        self.assertFalse(room_scope.is_shown("まち製図室1～5", "タワースコラ"))
+        self.assertFalse(room_scope.is_shown("1021", "船橋校舎"))
+        self.assertTrue(room_scope.is_shown("S604", "タワースコラ"))
+        self.assertTrue(room_scope.is_shown("131", "駿河台校舎"))
+        for day in ("月", "土"):
+            for period in ("1", "6"):
+                html = self.c.post("/", data={"day": day, "period": period, "building": "all"}).get_data(as_text=True)
+                self.assertNotIn("船橋", html)
+                for room in (html_lib.unescape(x) for x in re.findall(r'data-room="([^"]+)"', html)):
+                    self.assertNotIn("製図", room)
+                    self.assertFalse(re.match(r"S(7|12|17)\d\d", room), room)
+        # 校舎に船橋を指定しても、船橋は出ない（「すべて」の扱いになる）
+        old = self.c.post("/", data={"day": "月", "period": "2", "building": "funabashi"}).get_data(as_text=True)
+        self.assertNotIn("船橋", old)
+        for path in ("/room", "/room/S701", "/room/S101"):
+            page = self.c.get(path).get_data(as_text=True)
+            self.assertNotIn("船橋", page, path)
+            self.assertNotIn("S1201", page, path)
+            self.assertNotIn("製図", page, path)
 
     def test_reported_room_is_greyed_out_after_threshold(self):
         html = self.c.post("/", data={"day": "月", "period": "2", "building": "all"}).get_data(as_text=True)
@@ -246,35 +270,35 @@ class AbuseResistanceTests(unittest.TestCase):
         codes = []
         with mock.patch.object(rr, "RATE_LIMIT", 3):
             for i in range(5):
-                r = self.c.post("/api/report", json={"room": ("1041", "1042", "1043", "S303", "S101")[i], "day": "月", "period": 2},
+                r = self.c.post("/api/report", json={"room": ("131", "132", "133", "S303", "S101")[i], "day": "月", "period": 2},
                                 headers={"X-Forwarded-For": f"6.6.6.{i}, 203.0.113.9"})
                 codes.append(r.status_code)
         self.assertEqual(codes, [200, 200, 200, 429, 429])
 
     def test_one_person_cannot_report_twice(self):
-        body = {"room": "1041", "day": "月", "period": 2}
+        body = {"room": "131", "day": "月", "period": 2}
         first = self.c.post("/api/report", json=body, headers=as_ip("203.0.113.9"))
         again = self.c.post("/api/report", json=body, headers=as_ip("203.0.113.9"))
         self.assertEqual(first.status_code, 200)
         self.assertEqual(again.status_code, 409)
         self.assertEqual(again.get_json()["error"], "already_reported")
-        self.assertEqual(rr.get_report_counts("月", 2), {"1041": 1})
+        self.assertEqual(rr.get_report_counts("月", 2), {"131": 1})
 
     def test_one_person_alone_cannot_grey_out_a_room(self):
         """しきい値は人数。1人がどれだけ押しても「使用中の可能性」にならない"""
         for _ in range(rr.REPORT_THRESHOLD + 2):
-            self.c.post("/api/report", json={"room": "1041", "day": "月", "period": 2},
+            self.c.post("/api/report", json={"room": "131", "day": "月", "period": 2},
                         headers=as_ip("203.0.113.9"))
-        self.assertLess(rr.get_report_counts("月", 2).get("1041", 0), rr.REPORT_THRESHOLD)
+        self.assertLess(rr.get_report_counts("月", 2).get("131", 0), rr.REPORT_THRESHOLD)
 
     def test_same_person_can_report_different_rooms(self):
-        for room in ("1041", "1042"):
+        for room in ("131", "132"):
             r = self.c.post("/api/report", json={"room": room, "day": "月", "period": 2},
                             headers=as_ip("203.0.113.9"))
             self.assertEqual(r.status_code, 200, room)
 
     def test_raw_ip_is_not_stored(self):
-        self.c.post("/api/report", json={"room": "1041", "day": "月", "period": 2},
+        self.c.post("/api/report", json={"room": "131", "day": "月", "period": 2},
                     headers=as_ip("203.0.113.9"))
         conn = sqlite3.connect(rr.REPORTS_DB)
         try:
@@ -291,13 +315,13 @@ class AbuseResistanceTests(unittest.TestCase):
                      "day TEXT NOT NULL, period INTEGER NOT NULL, cancel_code TEXT NOT NULL, expires_at TEXT NOT NULL)")
         far = (datetime.datetime.now(rr.JST) + datetime.timedelta(days=3)).isoformat()
         conn.executemany("INSERT INTO reports (room, day, period, cancel_code, expires_at) VALUES (?,?,?,?,?)",
-                         [("1041", "月", 2, "AAAAAA", far), ("1041", "月", 2, "BBBBBB", far)])
+                         [("131", "月", 2, "AAAAAA", far), ("131", "月", 2, "BBBBBB", far)])
         conn.commit(); conn.close()
         with mock.patch.object(rr, "REPORTS_DB", path):
             rr.init_reports_db()
             cols = {r[1] for r in sqlite3.connect(path).execute("PRAGMA table_info(reports)")}
             self.assertIn("reporter", cols)
-            self.assertEqual(rr.get_report_counts("月", 2), {"1041": 2})   # 古い行は1行1人
+            self.assertEqual(rr.get_report_counts("月", 2), {"131": 2})   # 古い行は1行1人
 
     def test_cancel_endpoints_are_rate_limited(self):
         """キャンセルコードの総当たりを防ぐ"""
@@ -306,7 +330,7 @@ class AbuseResistanceTests(unittest.TestCase):
             codes = []
             with mock.patch.object(rr, "RATE_LIMIT", 2):
                 for i in range(4):
-                    r = self.c.post(path, json={"room": "1041", "day": "月", "period": 2,
+                    r = self.c.post(path, json={"room": "131", "day": "月", "period": 2,
                                                 "cancel_code": f"ZZZZ{i:02d}"},
                                     headers=as_ip("203.0.113.9"))
                     codes.append(r.status_code)
@@ -322,19 +346,19 @@ class MalformedInputTests(unittest.TestCase):
         conn = sqlite3.connect(rr.REPORTS_DB); conn.execute("DELETE FROM reports"); conn.commit(); conn.close()
 
     def test_oversized_body_is_rejected_with_413(self):
-        big = '{"room": "1041", "day": "月", "period": 2, "pad": "' + "x" * 100_000 + '"}'
+        big = '{"room": "131", "day": "月", "period": 2, "pad": "' + "x" * 100_000 + '"}'
         for path in ("/api/report", "/api/report/cancel"):
             r = self.c.post(path, data=big, content_type="application/json")
             self.assertEqual(r.status_code, 413, path)
             self.assertEqual(r.get_json(), {"ok": False, "error": "too_large"})
 
     def test_wrong_json_shapes_are_400_not_500(self):
-        bodies = [[], ["1041"], "1041", 5, None,
-                  {"room": "1041", "day": ["月"], "period": 2},
-                  {"room": "1041", "day": "月", "period": [2]},
-                  {"room": "1041", "day": "月", "period": {"a": 1}},
-                  {"room": "1041", "day": "月", "period": True},
-                  {"room": "1041", "day": "月", "period": "2"}]
+        bodies = [[], ["131"], "131", 5, None,
+                  {"room": "131", "day": ["月"], "period": 2},
+                  {"room": "131", "day": "月", "period": [2]},
+                  {"room": "131", "day": "月", "period": {"a": 1}},
+                  {"room": "131", "day": "月", "period": True},
+                  {"room": "131", "day": "月", "period": "2"}]
         for path in ("/api/report", "/api/report/cancel"):
             for body in bodies:
                 payload = {**body, "cancel_code": "ABCDEF"} if isinstance(body, dict) and path.endswith("cancel") else body
@@ -342,10 +366,10 @@ class MalformedInputTests(unittest.TestCase):
                 self.assertEqual(r.status_code, 400, (path, body))
 
     def test_normal_report_still_works(self):
-        r = self.c.post("/api/report", json={"room": "1041", "day": "月", "period": 2}, headers=as_ip("203.0.113.51"))
+        r = self.c.post("/api/report", json={"room": "131", "day": "月", "period": 2}, headers=as_ip("203.0.113.51"))
         self.assertEqual(r.status_code, 200)
         code = r.get_json()["cancel_code"]
-        r = self.c.post("/api/report/cancel", json={"room": "1041", "day": "月", "period": 2, "cancel_code": code},
+        r = self.c.post("/api/report/cancel", json={"room": "131", "day": "月", "period": 2, "cancel_code": code},
                         headers=as_ip("203.0.113.51"))
         self.assertEqual(r.get_json(), {"ok": True})
 
@@ -449,7 +473,8 @@ class ConsecutiveFreeTests(unittest.TestCase):
         try:
             occ = {(p, r) for p, r in conn.execute(
                 "SELECT 時限, 教室 FROM schedules WHERE 年度=? AND 履修期名='前期' AND 曜日='水'", (year,))}
-            master = {r for (r,) in conn.execute("SELECT name FROM classrooms WHERE 年度=?", (year,))}
+            master = {r for r, bl in conn.execute("SELECT name, building FROM classrooms WHERE 年度=?", (year,))
+                      if room_scope.is_shown(r, bl)}       # 検索に出す教室だけ（room_scope.py）
         finally:
             conn.close()
         for span in (1, 2, 3):
@@ -557,7 +582,7 @@ class YearAndTermSelectionTests(unittest.TestCase):
                 "SELECT DISTINCT 教室 FROM schedules WHERE 年度=? AND 曜日='月' AND 時限=2 AND 履修期名='前期'",
                 (year,))}
             master = {r[0] for r in conn.execute(
-                "SELECT name FROM classrooms WHERE 年度=?", (year,))}
+                "SELECT name, building FROM classrooms WHERE 年度=?", (year,)) if room_scope.is_shown(r[0], r[1])}
         finally:
             conn.close()
         shown = self.rooms(self.search(term="前期", year=str(year)))
@@ -612,7 +637,7 @@ class RoomWeekTests(unittest.TestCase):
         conn = sqlite3.connect(rr.DB_NAME)
         room, day, period = conn.execute(
             "SELECT 教室, 曜日, 時限 FROM schedules s WHERE 年度=2026 AND 履修期名='前期' AND 曜日 IN ('月','火','水','木','金','土') "
-            "AND EXISTS (SELECT 1 FROM classrooms c WHERE c.name=s.教室 AND c.年度=2026) LIMIT 1").fetchone()
+            "AND EXISTS (SELECT 1 FROM classrooms c WHERE c.name=s.教室 AND c.年度=2026 AND c.building='駿河台校舎') LIMIT 1").fetchone()
         busy = {(d, int(p)) for d, p in conn.execute(
             "SELECT 曜日, 時限 FROM schedules WHERE 年度=2026 AND 履修期名='前期' AND 教室=?", (room,))}
         conn.close()
@@ -700,23 +725,37 @@ class RoomSearchTests(unittest.TestCase):
 
     def test_old_width_variant_urls_redirect(self):
         """DB の教室名を NFKC に揃える前のリンク（全角カッコ・半角カナ）も開ける"""
-        for old, new in (("階段教室（大）", "階段教室(大)"), ("CSTﾎｰﾙ", "CSTホール")):
+        for old, new in (("CSTﾎｰﾙ", "CSTホール"),):
             r = self.c.get("/room/" + old, query_string={"year": "2026", "term": "前期"})
             self.assertEqual(r.status_code, 302, old)
             self.assertIn("/room/" + new + "?", urllib.parse.unquote(r.headers["Location"]))
 
     def test_joint_rooms_are_listed_individually(self):
         """「1456/7/8」のような合同教室の略記は、1456・1457・1458 として別々の教室になる"""
-        names = {r["name"] for r in rr.list_rooms(2026)}
+        conn = sqlite3.connect(f"file:{rr.DB_NAME}?mode=ro", uri=True)
+        try:
+            names = {str(n) for (n,) in conn.execute("SELECT name FROM classrooms WHERE 年度=2026")}
+        finally:
+            conn.close()
         self.assertTrue({"1456", "1457", "1458", "S1704", "S1707", "S1713", "S1716"} <= names)
         self.assertFalse(any("/" in n for n in names))
         self.assertFalse({"階段教室（大）", "階段教室（小）", "CSTﾎｰﾙ"} & names)
+        # 画面に出す一覧には、船橋（1456 など）とタワー・スコラ7階以上（S1704 など）は入らない（room_scope.py）
+        shown = {r["name"] for r in rr.list_rooms(2026)}
+        self.assertFalse({"1456", "1457", "1458", "S1704", "S1707", "S1713", "S1716"} & shown)
+        self.assertTrue({"S101", "S604", "131", "CSTホール"} <= shown)
 
     def test_joint_room_class_marks_each_room_busy(self):
-        """2026年度前期 月3限の「1456/7/8」の授業で、1457 の1週間の月3限が埋まる"""
-        html = self.c.get("/room/1457?year=2026&term=前期").get_data(as_text=True)
-        m = re.search(r'<td class="(\w+)[^"]*"[^>]*data-slot="月3限"', html)
-        self.assertEqual(m.group(1), "busy")
+        """2026年度前期 月3限の「1456/7/8」の授業で、1456・1457・1458 のどれも月3限が埋まる。
+        船橋校舎は 2026-12-06 から画面に出さないので、時間割DBの行で確かめる（短大の判定にも使う行）"""
+        conn = sqlite3.connect(f"file:{rr.DB_NAME}?mode=ro", uri=True)
+        try:
+            busy = {str(r) for (r,) in conn.execute(
+                "SELECT DISTINCT 教室 FROM schedules WHERE 年度=2026 AND 履修期名='前期' AND 曜日='月' AND 時限=3")}
+        finally:
+            conn.close()
+        self.assertTrue({"1456", "1457", "1458"} <= busy)
+        self.assertEqual(self.c.get("/room/1457?year=2026&term=前期").status_code, 404)   # 船橋の教室の1週間は開かない
 
     def test_search_page_links_to_room_search_without_changing_layout(self):
         html = self.c.get("/").get_data(as_text=True)
@@ -799,14 +838,14 @@ class SecurityHardeningTests(unittest.TestCase):
         conn = sqlite3.connect(rr.REPORTS_DB); conn.execute("DELETE FROM reports"); conn.commit(); conn.close()
 
     def test_report_rejects_rooms_that_do_not_exist(self):
-        for room in ("<b>x</b>", "ZZZ999", "1041; DROP TABLE reports"):
+        for room in ("<b>x</b>", "ZZZ999", "131; DROP TABLE reports"):
             r = self.c.post("/api/report", json={"room": room, "day": "月", "period": 2}, headers=as_ip("203.0.113.9"))
             self.assertEqual(r.status_code, 400, room)
         self.assertEqual(rr.get_report_counts("月", 2), {})
 
     def test_one_person_can_report_only_a_few_rooms_per_period(self):
         """回線を2つ使うだけで全教室を「使用中の可能性」にできないよう、1人あたりの教室数に上限がある"""
-        rooms = ["1041", "1042", "1043", "S303", "S101"]
+        rooms = ["131", "132", "133", "S303", "S101"]
         codes = [self.c.post("/api/report", json={"room": r, "day": "月", "period": 2},
                              headers=as_ip("203.0.113.9")).status_code for r in rooms]
         n = rr.REPORT_MAX_ROOMS_PER_PERIOD
