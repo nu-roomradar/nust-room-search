@@ -12,6 +12,8 @@ import logging
 import unicodedata
 from flask import Flask, render_template, request, jsonify, redirect, url_for, make_response
 
+import room_scope
+
 app = Flask(__name__)
 # 送られてくる本文の上限。報告の JSON は数百バイトしかない。上限が無いと、巨大な本文を
 # 何本か送るだけでメモリを使い切らせて落とせる（2026-10-22 セキュリティ点検）
@@ -97,7 +99,7 @@ init_reports_db()
 # セキュリティ設定
 VALID_DAYS      = {'月','火','水','木','金','土'}
 VALID_PERIODS   = {1,2,3,4,5,6}
-VALID_BUILDINGS = {'all','tower','main','funabashi'}
+VALID_BUILDINGS = {'all','tower','main'}      # 船橋校舎は 2026-12-06 から出さない（room_scope.py。学生課の依頼）
 VALID_TERMS     = ('前期','後期')
 _rate_store = collections.defaultdict(list)
 RATE_LIMIT, RATE_WINDOW = 30, 60
@@ -591,8 +593,7 @@ def index():
                 subjects_here[str(room_)].add(subj or "")
         occupied = occupied_at[period]
 
-        building_name = {"tower": "タワースコラ", "main": "駿河台校舎",
-                         "funabashi": "船橋校舎"}.get(building)
+        building_name = {"tower": "タワースコラ", "main": "駿河台校舎"}.get(building)
         if building_name:
             room_where.append("building = ?"); room_params.append(building_name)
         q_all = "SELECT name, building FROM classrooms"
@@ -600,7 +601,7 @@ def index():
             q_all += " WHERE " + " AND ".join(room_where)
 
         cur.execute(q_all, room_params)
-        all_rooms = cur.fetchall()
+        all_rooms = [r for r in cur.fetchall() if room_scope.is_shown(r[0], r[1])]     # 出す範囲の教室だけ（船橋・タワー7階以上・製図室は出さない）
         conn.close()
 
         empty_rooms = sorted(
@@ -666,7 +667,7 @@ def index():
             slots.append(("明日" if now.weekday() < 5 else "月曜", nd, 1))
         slot_chips = [{"tag": t, "label": f"{d}曜{p}限", "href": slot_url(d, p), "on": (d, p) == (day, period)} for t, d, p in slots]
         building_tabs = [{"label": lb, "href": slot_url(day, period, code), "on": building == code, "code": code}
-                         for code, lb in (("all", "すべて"), ("tower", "タワースコラ"), ("main", "駿河台校舎"), ("funabashi", "船橋校舎"))]
+                         for code, lb in (("all", "すべて"), ("tower", "タワースコラ"), ("main", "駿河台校舎"))]
 
     resp = make_response(render_template(
         'index.html',
@@ -727,7 +728,7 @@ def list_rooms(year):
     except sqlite3.Error as e:
         logging.error(f"RoomRadar list_rooms error: {e}")
         return []
-    return sorted(({"name": str(n), "building": b} for n, b in rows), key=room_sort_key)
+    return sorted(({"name": str(n), "building": b} for n, b in rows if room_scope.is_shown(n, b)), key=room_sort_key)
 
 
 @functools.lru_cache(maxsize=1)
