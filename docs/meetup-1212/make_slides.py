@@ -96,7 +96,7 @@ S.append(f"""<div class="s" id="s4">{head(4)}
  <div class="card"><div class="big">1,000<small>回を突破</small></div><p>検索された回数<br>（11月上旬）</div>
  <div class="card"><div class="big">6<small>名・3学部</small></div><p>統括・開発・会計・広報・CM<br>理工／商／生産工</p></div>
 </div>
-<div style="position:absolute;left:64px;right:64px;top:574px;background:#fff4e6;border-left:8px solid #ffb866;border-radius:12px;padding:16px 26px;font-size:27px;line-height:1.5;color:#3a2f25"><b style="color:#b45309;font-family:Syne;letter-spacing:1px;margin-right:12px">NEW</b><b>12月から、授業以外の教室の使用予定も反映。</b>各時限の前に1日6回更新し、表示が実際により近くなりました。</div>
+<div style="position:absolute;left:64px;right:64px;top:574px;background:#fff4e6;border-left:8px solid #ffb866;border-radius:12px;padding:16px 26px;font-size:27px;line-height:1.5;color:#3a2f25"><b style="color:#b45309;font-family:Syne;letter-spacing:1px;margin-right:12px">NEW</b><b>12月から、授業以外の教室の使用予定も反映。</b>各時限の前に、1日6回更新しています。</div>
 <ul class="pt" style="position:absolute;left:64px;right:64px;top:700px">
  <li style="margin-bottom:10px;font-size:26px"><i>✓</i>企画・開発・周知・運営まで、<b>すべて学生</b>。学生課と相談しながら、表示や対象を直しています</li>
  <li style="margin-bottom:0;font-size:26px"><i>✓</i>校内のポスター掲示と Instagram で周知しています</li>
