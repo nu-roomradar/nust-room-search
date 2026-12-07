@@ -151,17 +151,29 @@ def ball(name, scale, loc, m, parent=None):
     if parent: o.parent = parent
     return o
 def person(i, x, y, seat_z, rnd, standing=False):
-    cloth = mat(f"cl{i}", srgb(rnd.choice(["#2b2f3a", "#c7ccd6", "#3a4a6b", "#8b2f39", "#2f5d4a", "#d8b26a", "#e9e4d8", "#5b6b8c"])), rough=0.85)
-    skin = mat(f"sk{i}", srgb(rnd.choice(["#e9c9a8", "#dfb994", "#f0d5b8"])), rough=0.6)
-    hair = mat(f"hr{i}", srgb(rnd.choice(["#1a1a1f", "#2a211c", "#3a2c22", "#15161c"])), rough=0.55)
+    # かわいい寄りのデフォルメ：頭を大きく（2頭身くらい）、体は丸く、色はやわらかく。顔は点の目とほっぺだけ
+    cloth = mat(f"cl{i}", srgb(rnd.choice(["#ffb3a7", "#a9d4ff", "#b9e6c9", "#ffe08a", "#d6c2ff", "#ffc9de", "#9fdcd6", "#ffd1a6"])), rough=0.9)
+    skin = mat(f"sk{i}", srgb(rnd.choice(["#ffe1c8", "#fbd6b8", "#ffe8d6"])), rough=0.7)
+    hair = mat(f"hr{i}", srgb(rnd.choice(["#3a2c26", "#4a3428", "#2b2630", "#6b4a35", "#8a5a3c"])), rough=0.6)
+    eye = mat(f"ey{i}", srgb("#2a2330"), rough=0.3); cheek = mat(f"ck{i}", srgb("#ff9fa8"), rough=0.9)
     bpy.ops.object.empty_add(location=(x, y, seat_z)); root = bpy.context.object
-    th = 0.44 if standing else 0.30
-    if standing: ball(f"leg{i}", (0.15, 0.13, 0.45), (0, 0, -0.42), mat(f"lg{i}", srgb("#262a35"), rough=0.8), root)
-    ball(f"torso{i}", (0.21, 0.145, th), (0, 0, th - 0.04), cloth, root)
-    bpy.ops.object.empty_add(location=(0, 0, th * 2 + 0.07)); head = bpy.context.object; head.parent = root
-    ball(f"head{i}", (0.115, 0.12, 0.125), (0, 0, 0), skin, head)
-    long = rnd.random() < 0.4
-    ball(f"hair{i}", (0.124, 0.122, 0.118 if not long else 0.16), (0, -0.022, 0.022 if not long else -0.01), hair, head)
+    th = 0.30 if standing else 0.21
+    if standing: ball(f"leg{i}", (0.16, 0.14, 0.36), (0, 0, -0.34), mat(f"lg{i}", srgb("#5b6b8c"), rough=0.8), root)
+    ball(f"torso{i}", (0.2, 0.17, th), (0, 0, th - 0.05), cloth, root)
+    bpy.ops.object.empty_add(location=(0, 0, th * 2 + 0.1)); head = bpy.context.object; head.parent = root
+    R = 0.2
+    ball(f"head{i}", (R, R * 0.96, R * 0.92), (0, 0, 0), skin, head)
+    ball(f"hair{i}", (R * 1.05, R * 1.0, R * 0.95), (0, -0.035, 0.035), hair, head)
+    style = rnd.random()
+    if style < 0.3:                                          # おだんご
+        ball(f"bun{i}", (0.075, 0.075, 0.075), (0, -0.05, R + 0.05), hair, head)
+    elif style < 0.55:                                       # ふたつ結び
+        for sx in (-1, 1): ball(f"tw{i}{sx}", (0.065, 0.065, 0.085), (sx * (R + 0.02), -0.06, -0.06), hair, head)
+    elif style < 0.75:                                       # ぴょんと立った毛
+        ball(f"ah{i}", (0.022, 0.022, 0.07), (0.02, 0.0, R + 0.06), hair, head)
+    for sx in (-1, 1):                                       # 点の目とほっぺ（前＝+y 側）
+        ball(f"eye{i}{sx}", (0.022, 0.012, 0.03), (sx * 0.075, R * 0.93, -0.015), eye, head)
+        ball(f"chk{i}{sx}", (0.035, 0.01, 0.022), (sx * 0.115, R * 0.86, -0.065), cheek, head)
     return root, head
 if BUSY:
     prnd = random.Random(42); people = []
@@ -185,11 +197,11 @@ if BUSY:
                 root.rotation_euler = (0, 0, ang * 0.28 * k)
             head.keyframe_insert("rotation_euler", frame=f); root.keyframe_insert("rotation_euler", frame=f)
     # 前で話している人（立っている。スクリーンのほうを指して、少し歩く）
-    root, head = person(99, cx + 1.3, RD - 1.3, 0.86, prnd, standing=True)
-    arm = ball("arm99", (0.05, 0.05, 0.3), (0, 0, 0.3), root.children[1].data.materials[0])
-    bpy.ops.object.empty_add(location=(-0.2, 0, 0.72)); sh = bpy.context.object; sh.parent = root; arm.parent = sh
+    root, head = person(99, cx + 1.3, RD - 1.3, 0.7, prnd, standing=True)
+    arm = ball("arm99", (0.055, 0.055, 0.2), (0, 0, 0.2), root.children[1].data.materials[0])
+    bpy.ops.object.empty_add(location=(-0.2, 0, 0.5)); sh = bpy.context.object; sh.parent = root; arm.parent = sh
     for f in range(0, F1 + 1, 6):
-        root.location = (cx + 1.3 + 0.25 * math.sin(f * 0.035), RD - 1.3, 0.86); root.keyframe_insert("location", frame=f)
+        root.location = (cx + 1.3 + 0.25 * math.sin(f * 0.035), RD - 1.3, 0.7); root.keyframe_insert("location", frame=f)
         k = min(1.0, max(0.0, (f - 100) / 12.0))
         root.rotation_euler = (0, 0, math.radians(200) * (1 - k) + math.radians(165) * k + 0.1 * math.sin(f * 0.05)); root.keyframe_insert("rotation_euler", frame=f)
         sh.rotation_euler = (0, math.radians(-95 - 18 * math.sin(f * 0.16)) * (1 - 0.8 * k), 0); sh.keyframe_insert("rotation_euler", frame=f)
