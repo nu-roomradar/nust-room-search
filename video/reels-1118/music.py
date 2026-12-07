@@ -602,5 +602,25 @@ def r9():
     master(m, "r9", fade_out=1.2)
 
 
+def r10():
+    """「空いてるはずの教室が使われてたこと、ある？」（16.0秒）。問いは単語ごとに「ぽん」→ ドアで「どん」（はんこ）→ ボタンを押す音 →
+    軽いリズムで前と後 → 静かな和音で終わり。r8 と同じ D の明るい進行"""
+    m = Mix(16.0)
+    groove(m, 0.0, 2.3, drums=False, arp=True)
+    for i in range(6): m.add(pop(620 + 70 * i), 0.08 + i * 0.27, 0.22)                  # 単語が出るたびに
+    m.add(whoosh(0.5), 2.7, 0.22); m.add(thud(), 3.4, 0.7)                              # ドアに「使用中」
+    m.add(whoosh(0.4), 4.3, 0.2)
+    m.add(pad([note("D3"), note("A3"), note("F#4")], 2.8), 4.5, 0.11)
+    m.add(tick(1500), 5.6, 0.45); m.add(bell(note("A5")), 5.66, 0.16); m.add(bell(note("D6")), 6.15, 0.12)
+    groove(m, 7.5, 11.3, drums=True, arp=True)
+    for i in range(5): m.add(pop(520 - 30 * i), 9.15 + i * 0.1, 0.2)                    # 教室が「使用中」に変わる
+    m.add(whoosh(0.5), 11.0, 0.22)
+    for n, d in (("D3", 0), ("A3", 0.06), ("D4", 0.12), ("F#4", 0.18)): m.add(soft(note(n), 3.0, 1.9), 11.4 + d, 0.2)
+    m.add(pop(880), 13.3, 0.3)
+    for n, d in (("D3", 0), ("A3", 0.05), ("D4", 0.1), ("F#4", 0.15), ("A4", 0.2)): m.add(soft(note(n), 2.2, 1.6), 14.45 + d, 0.2)
+    m.add(bell(note("D6")), 14.5, 0.1)
+    master(m, "r10", fade_out=1.2)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10}[sys.argv[1]]()

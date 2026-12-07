@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リール10「空いてるはずの教室が使われてたこと、ある？」（16.0秒）。2026-12-07 運営「インスタで似た投稿を調べて、伸びている要素を入れて動画で」。
+     入れた要素：① 最初の2秒に問いかけ（単語ごとに出す）② あるある（開けたら使われていた。自分たちのリールで閲覧がいちばん多かった reel7 の廊下とドア＝frames1）
+     ③ 前と後を並べて見せる（時間割だけ → 授業以外の使用も反映）④ 15秒前後 ⑤ 最後にコメントを誘う問い ⑥ 自作の音。
+     決まり：何の情報をもとにしたかは言わない（一般の学生が見られないもの。言い方は学生課に確認中）。「公式」「リアルタイム」「予約」と書かない。
+     教室の並びの絵は見せ方の例（実際の空きの数ではない）。件数などの利用の数字は出さない。音は music.py r10（-22 LUFS）。 -->
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#000}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,14,.62),rgba(3,6,14,.18) 38%,rgba(3,6,14,.25) 62%,rgba(3,6,14,.8))}
+#hook{position:absolute;left:60px;right:60px;top:520px;font-weight:900;font-size:112px;line-height:1.28;text-shadow:0 5px 28px rgba(0,0,0,.9);-webkit-text-stroke:1.5px rgba(0,0,0,.3)}
+#hook span{display:inline-block;opacity:0} #hook .r{color:#ff6b6b}
+#stamp{position:absolute;left:50%;top:700px;margin-left:-300px;width:600px;text-align:center;font-weight:900;font-size:150px;line-height:1.1;color:#ff4d5e;border:14px solid #ff4d5e;border-radius:26px;padding:18px 0 26px;transform:rotate(-8deg);opacity:0;background:rgba(10,4,6,.35);text-shadow:0 4px 18px rgba(0,0,0,.6)}
+#aru{position:absolute;left:0;right:0;top:1080px;text-align:center;font-weight:900;font-size:58px;line-height:1.4;opacity:0;text-shadow:0 4px 22px rgba(0,0,0,.95)}
+#dark{position:absolute;inset:0;background:linear-gradient(165deg,#061026 0%,#08183a 55%,#0a1f4a 100%);opacity:0}
+.sc{position:absolute;inset:0;opacity:0}
+.h{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;line-height:1.3}
+#shot{position:absolute;left:120px;top:560px;width:840px;border-radius:44px;overflow:hidden;box-shadow:0 0 0 3px #3a4055,0 40px 90px rgba(0,0,0,.6)}
+#shot img{display:block;width:100%}
+#ring{position:absolute;left:540px;top:976px;width:120px;height:120px;margin:-60px;border-radius:50%;border:8px solid #fff;opacity:0}
+#done{position:absolute;left:174px;top:930px;width:732px;height:93px;border-radius:26px;background:#143a2a;border:3px solid #37d18a;color:#7df0b8;font-weight:900;font-size:40px;display:flex;align-items:center;justify-content:center;opacity:0}
+#thx{top:1330px;font-size:58px} #thx em{font-style:normal;color:#ffd79a}
+.lab{position:absolute;left:60px;top:476px;font-weight:900;font-size:40px;padding:8px 24px;border-radius:12px}
+#grid{position:absolute;left:60px;right:60px;top:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rc{height:170px;border-radius:26px;border:3px solid rgba(96,150,255,.55);background:rgba(60,110,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.rc b{font-family:Syne;font-weight:800;font-size:56px;color:#8fb4ff} .rc.g{border-color:rgba(70,210,150,.55);background:rgba(40,190,130,.13)} .rc.g b{color:#6fe0ae}
+.rc i{position:absolute;inset:0;background:#0e1220;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:38px;color:#8d98b3;opacity:0;border-radius:23px}
+#cnt{position:absolute;left:60px;right:60px;top:1360px;text-align:center;font-weight:900;font-size:50px;line-height:1.5}
+#cnt em{font-style:normal;color:#ffd79a}
+#eg{position:absolute;right:60px;top:484px;font-weight:500;font-size:24px;color:#8fa3c8}
+#room{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;opacity:0}
+#rs{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,14,.75),rgba(3,6,14,.35) 45%,rgba(3,6,14,.85));opacity:0}
+#msg b{display:block;font-size:92px;line-height:1.3} #msg b em{font-style:normal;color:#ffd79a} #msg span{display:block;margin-top:26px;font-size:46px;color:#dbe6fb}
+#ask b{display:block;font-size:104px;line-height:1.3} #ask span{display:block;margin-top:34px;font-size:50px;color:#ffd79a}
+</style></head>
+<body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="shade"></div>
+<div id="hook"><span>空いてる</span><span>はずの</span><br><span>教室が</span><br><span class="r">使われてた</span><span>こと、</span><br><span>ある？</span></div>
+<div id="stamp">使用中</div>
+<div id="aru">「空き」って出てたのに…🚪</div>
+<div id="dark"></div>
+<div class="sc" id="s2">
+  <div class="h" style="top:300px;font-size:66px">そんなときに押す<br><span style="color:#ff8f8f">「実は使われていた」</span></div>
+  <div id="shot"><img src="assets/r10_modal.png" alt=""></div>
+  <div id="done">✓ 知らせました</div><div id="ring"></div>
+  <div class="h" id="thx">毎週、たくさん届いています。<br><em>ありがとう！</em></div>
+</div>
+<div class="sc" id="s3">
+  <div class="h" id="h3" style="top:270px;font-size:62px">だから12月から、<br><span style="color:#8fb4ff">空きの出し方を見直しました。</span></div>
+  <div class="lab" id="la" style="background:#3a4055">これまで：時間割だけ</div>
+  <div class="lab" id="lb" style="background:#2f6bff;opacity:0">いま：授業以外の使用も反映</div>
+  <div id="eg">※画面はイメージ</div>
+  <div id="grid"></div>
+  <div id="cnt">各時限の前に、情報を更新。<br><em>使われている教室は、出にくく。</em></div>
+</div>
+<img id="room" src="frames1/room.png" alt=""><div id="rs"></div>
+<div class="sc" id="s4"><div class="h" id="msg" style="top:560px"><b>空きは、少し減る。<br>でも<em>「開けたら、<br>空いてる」</em>に近づく。</b><span>それでも、入る前にドア越しの確認を🚪</span></div></div>
+<div class="sc" id="s5"><div class="h" id="ask" style="top:640px"><b>あなたは、<br>ある？</b><span>コメントで教えてください</span></div></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+window.DURATION = 16.0;
+const $ = id => document.getElementById(id);
+const bx = $('bg').getContext('2d'), CACHE = {};
+const fr = f => CACHE[f] || (CACHE[f] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames1/f${String(f).padStart(4, '0')}.png`; }));
+// 廊下を歩く（0〜2.3秒：0→58コマ）→ ドアへ寄る（2.3〜3.7秒：58→102コマ）→ そのまま止まる
+const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2, cl = k => Math.min(1, Math.max(0, k));
+window.BG3D = async t => {
+  const f = t < 2.3 ? 58 * (t / 2.3) : 58 + 44 * ease(cl((t - 2.3) / 1.4));
+  bx.drawImage(await fr(Math.round(f)), 0, 0, 1080, 1920);
+};
+// 教室の並び（見せ方の例）。あとで「使用中」になる教室に u を付ける
+const ROOMS = [['S201'], ['S303', 1], ['S402'], ['S505', 1], ['S601'], ['131', 0, 1], ['142', 1, 1], ['153', 0, 1], ['171', 1, 1], ['831', 0, 1], ['842', 1, 1], ['851', 0, 1]];
+$('grid').innerHTML = ROOMS.map(([n, u, g], i) => `<div class="rc${g ? ' g' : ''}" id="rc${i}"><b>${n}</b>${u ? '<i>使用中</i>' : ''}</div>`).join('');
+const tl = gsap.timeline({ paused: true }); window.TL = tl;
+// 1. 問いかけ（0〜2.3）：単語ごとに
+document.querySelectorAll('#hook span').forEach((s, i) => tl.fromTo(s, { opacity: 0, y: 26, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'back.out(2)' }, 0.08 + i * 0.27));
+tl.to('#hook', { opacity: 0, y: -40, duration: 0.25 }, 2.25);
+// 2. あるある（2.3〜4.4）：ドアに「使用中」
+tl.fromTo('#stamp', { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: 'power4.in' }, 3.25)
+  .fromTo('#bg', { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 5 }, 3.43)
+  .fromTo('#aru', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3 }, 3.6)
+  .to(['#stamp', '#aru'], { opacity: 0, duration: 0.2 }, 4.35).to('#dark', { opacity: 1, duration: 0.3 }, 4.3);
+// 3. ボタン（4.5〜7.4）
+tl.to('#s2', { opacity: 1, duration: 0.3 }, 4.45)
+  .from('#shot', { y: 300, opacity: 0, duration: 0.5, ease: 'power3.out' }, 4.5).from('#thx', { opacity: 0, y: 20, duration: 0.3 }, 6.1)
+  .fromTo('#ring', { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 0.7, duration: 0.25 }, 5.35).to('#ring', { opacity: 0, scale: 1.5, duration: 0.3 }, 5.62)
+  .to('#done', { opacity: 1, duration: 0.15 }, 5.62)
+  .to('#s2', { opacity: 0, duration: 0.25 }, 7.3);
+// 4. 前と後（7.5〜11.4）
+tl.to('#s3', { opacity: 1, duration: 0.3 }, 7.5).from('#h3', { y: 30, opacity: 0, duration: 0.4 }, 7.5)
+  .from('.rc', { opacity: 0, y: 30, duration: 0.3, stagger: 0.03 }, 7.8).from('#cnt', { opacity: 0, duration: 0.3 }, 9.9)
+  .to('#la', { opacity: 0, duration: 0.2 }, 9.0).to('#lb', { opacity: 1, duration: 0.2 }, 9.05);
+ROOMS.forEach(([n, u], i) => { if (u) tl.to(`#rc${i} i`, { opacity: 1, duration: 0.18 }, 9.15 + (i % 5) * 0.1).to(`#rc${i}`, { borderColor: 'rgba(120,130,155,.35)', duration: 0.18 }, 9.15 + (i % 5) * 0.1); });
+tl.to('#s3', { opacity: 0, duration: 0.25 }, 11.3);
+// 5. ひとこと（11.4〜13.2）：空いている教室の絵
+tl.to(['#room', '#rs'], { opacity: 1, duration: 0.35 }, 11.3).fromTo('#room', { scale: 1.08 }, { scale: 1, duration: 3, ease: 'none' }, 11.3)
+  .to('#s4', { opacity: 1, duration: 0.3 }, 11.45).from('#msg b', { y: 30, duration: 0.4 }, 11.45).to('#s4', { opacity: 0, duration: 0.2 }, 13.2);
+// 6. 問い（13.3〜14.3）→ 終わりの札
+tl.to('#s5', { opacity: 1, duration: 0.25 }, 13.3).from('#ask b', { scale: 0.85, duration: 0.3, ease: 'back.out(2)' }, 13.3).to('#s5', { opacity: 0, duration: 0.2 }, 14.35)
+  .to(['#room', '#rs'], { opacity: 0, duration: 0.3 }, 14.3);
+addEnd(tl, 14.45, '「開けたら、空いてる」を<br><span class="o">当たり前に。</span>');
+tl.to({}, { duration: 0.01 }, 16.0);
+</script>
+</body></html>
