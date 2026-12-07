@@ -602,23 +602,33 @@ def r9():
     master(m, "r9", fade_out=1.2)
 
 
+def door_open():                             # ドアを開ける音：取っ手の「かちゃ」と、低い「すっ」
+    n = int(SR * 0.5); t = np.arange(n) / SR
+    click = np.zeros(n); k = int(SR * 0.03)
+    click[:k] = onepole(noise(0.03), 0.5)[:k] * np.exp(-np.arange(k) / (SR * 0.006))
+    k2 = int(SR * 0.07); click[k2:k2 + k] += 0.7 * onepole(noise(0.03), 0.35)[:k] * np.exp(-np.arange(k) / (SR * 0.008))
+    sw = onepole(noise(0.5), 0.03)[:n] * np.sin(np.pi * np.clip((t - 0.08) / 0.42, 0, 1)) ** 2
+    return click * 0.9 + sw * 0.8
+
+
 def r10():
-    """「空いてるはずの教室が使われてたこと、ある？」（16.0秒）。問いは単語ごとに「ぽん」→ ドアで「どん」（はんこ）→ ボタンを押す音 →
-    軽いリズムで前と後 → 静かな和音で終わり。r8 と同じ D の明るい進行"""
-    m = Mix(16.0)
-    groove(m, 0.0, 2.3, drums=False, arp=True)
+    """「空いてるはずの教室が使われてたこと、ある？」（v2：17.6秒）。問いは単語ごとに「ぽん」→ ドアを開ける音 → 「どん」（はんこ）→
+    ボタンを押す音 → 軽いリズムで前と後 → もう一度ドアを開ける音 → 静かな和音 → 終わり。r8 と同じ D の明るい進行"""
+    m = Mix(17.6)
+    groove(m, 0.0, 2.2, drums=False, arp=True)
     for i in range(6): m.add(pop(620 + 70 * i), 0.08 + i * 0.27, 0.22)                  # 単語が出るたびに
-    m.add(whoosh(0.5), 2.7, 0.22); m.add(thud(), 3.4, 0.7)                              # ドアに「使用中」
+    m.add(door_open(), 2.25, 0.7); m.add(thud(), 3.05, 0.7)                             # 開ける → 「使用中」
     m.add(whoosh(0.4), 4.3, 0.2)
     m.add(pad([note("D3"), note("A3"), note("F#4")], 2.8), 4.5, 0.11)
     m.add(tick(1500), 5.6, 0.45); m.add(bell(note("A5")), 5.66, 0.16); m.add(bell(note("D6")), 6.15, 0.12)
     groove(m, 7.5, 11.3, drums=True, arp=True)
     for i in range(5): m.add(pop(520 - 30 * i), 9.15 + i * 0.1, 0.2)                    # 教室が「使用中」に変わる
-    m.add(whoosh(0.5), 11.0, 0.22)
-    for n, d in (("D3", 0), ("A3", 0.06), ("D4", 0.12), ("F#4", 0.18)): m.add(soft(note(n), 3.0, 1.9), 11.4 + d, 0.2)
-    m.add(pop(880), 13.3, 0.3)
-    for n, d in (("D3", 0), ("A3", 0.05), ("D4", 0.1), ("F#4", 0.15), ("A4", 0.2)): m.add(soft(note(n), 2.2, 1.6), 14.45 + d, 0.2)
-    m.add(bell(note("D6")), 14.5, 0.1)
+    m.add(door_open(), 11.85, 0.6)                                                      # もう一度、開ける
+    for n, d in (("D3", 0), ("A3", 0.06), ("D4", 0.12), ("F#4", 0.18), ("A4", 0.24)): m.add(soft(note(n), 3.2, 2.0), 12.5 + d, 0.2)
+    m.add(bell(note("D6")), 12.55, 0.1)
+    m.add(pop(880), 14.7, 0.3)
+    for n, d in (("D3", 0), ("A3", 0.05), ("D4", 0.1), ("F#4", 0.15), ("A4", 0.2)): m.add(soft(note(n), 2.2, 1.6), 15.9 + d, 0.2)
+    m.add(bell(note("D6")), 15.95, 0.1)
     master(m, "r10", fade_out=1.2)
 
 
