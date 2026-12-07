@@ -65,7 +65,7 @@ body{background:#000}
 <script src="vendor/gsap.min.js"></script>
 <script src="common.js"></script>
 <script>
-window.DURATION = 17.6;
+window.DURATION = 19.6;
 const $ = id => document.getElementById(id);
 const bx = $('bg').getContext('2d'), CACHE = {};
 const fr = (d, f) => CACHE[d + f] || (CACHE[d + f] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames10${d}/f${String(f).padStart(4, '0')}.png`; }));
@@ -73,7 +73,7 @@ const fr = (d, f) => CACHE[d + f] || (CACHE[d + f] = new Promise(res => { const 
 // 11.6〜：同じドアをもう一度開ける → 空いている教室（frames10b の 0〜89）
 const TB = 11.6, cl = k => Math.min(1, Math.max(0, k));
 window.BG3D = async t => {
-  const im = t < TB ? await fr('a', Math.min(129, Math.round(t * 30))) : await fr('b', Math.min(89, Math.round((t - TB) * 30)));
+  const im = t < TB ? await fr('a', Math.min(129, Math.round(t * 30))) : await fr('b', Math.min(149, Math.round((t - TB) * 30)));
   bx.drawImage(im, 0, 0, 1080, 1920);
 };
 // 教室の並び（見せ方の例）。あとで「使用中」になる教室に u を付ける
@@ -103,12 +103,12 @@ ROOMS.forEach(([n, u], i) => { if (u) tl.to(`#rc${i} i`, { opacity: 1, duration:
 tl.to('#s3', { opacity: 0, duration: 0.25 }, 11.3);
 // 5. もう一度ドアを開ける（11.6〜14.6）：こんどは空いている
 tl.to('#dark', { opacity: 0, duration: 0.3 }, 11.5).set('#bg', { filter: 'none' }, 11.58).to('#rs', { opacity: 1, duration: 0.3 }, 11.6)
-  .to('#s4', { opacity: 1, duration: 0.35 }, 12.5).from('#msg b', { y: 30, duration: 0.4 }, 12.5).from('#msg2', { opacity: 0, duration: 0.3 }, 13.3).to('#s4', { opacity: 0, duration: 0.2 }, 14.6);
+  .to('#s4', { opacity: 1, duration: 0.35 }, 14.5).from('#msg b', { y: 30, duration: 0.4 }, 14.5).from('#msg2', { opacity: 0, duration: 0.3 }, 15.3).to('#s4', { opacity: 0, duration: 0.2 }, 16.6);
 // 6. 問い（14.7〜15.8）→ 終わりの札
-tl.to('#bg', { filter: 'blur(10px) brightness(.6)', duration: 0.3 }, 14.6)
-  .to('#s5', { opacity: 1, duration: 0.25 }, 14.7).from('#ask b', { scale: 0.85, duration: 0.3, ease: 'back.out(2)' }, 14.7).to('#s5', { opacity: 0, duration: 0.2 }, 15.8)
-  .to('#dark', { opacity: 1, duration: 0.3 }, 15.75).to('#rs', { opacity: 0, duration: 0.3 }, 15.75);
-addEnd(tl, 15.9, '「開けたら、空いてる」を<br><span class="o">当たり前に。</span>');
-tl.to({}, { duration: 0.01 }, 17.6);
+tl.to('#bg', { filter: 'blur(10px) brightness(.6)', duration: 0.3 }, 16.6)
+  .to('#s5', { opacity: 1, duration: 0.25 }, 16.7).from('#ask b', { scale: 0.85, duration: 0.3, ease: 'back.out(2)' }, 16.7).to('#s5', { opacity: 0, duration: 0.2 }, 17.8)
+  .to('#dark', { opacity: 1, duration: 0.3 }, 17.75).to('#rs', { opacity: 0, duration: 0.3 }, 17.75);
+addEnd(tl, 17.9, '「開けたら、空いてる」を<br><span class="o">当たり前に。</span>');
+tl.to({}, { duration: 0.01 }, 19.6);
 </script>
 </body></html>

@@ -12,7 +12,7 @@ args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 mode, kind = args[0], args[1]
 BUSY = kind == "busy"
 OUT = os.path.join(HERE, "..", "frames10a" if BUSY else "frames10b")
-FPS = 30; F1 = 129 if BUSY else 89
+FPS = 30; F1 = 129 if BUSY else 149
 random.seed(7)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = FPS
@@ -93,7 +93,7 @@ parts = [box("leaf", (0.92, 0.045, 2.05), (0, 0.02, 1.035), M_DOOR, bevel=0.006)
          box("hneck", (0.02, 0.07, 0.02), (0.37, -0.05, 1.02), M_METAL),
          box("hlever", (0.14, 0.02, 0.022), (0.31, -0.085, 1.02), M_METAL, bevel=0.008)]
 for o in parts: o.parent = hinge; o.matrix_parent_inverse = hinge.matrix_world.inverted()
-OPEN0, OPEN1 = (68, 90) if BUSY else (8, 34)
+OPEN0, OPEN1 = (68, 90) if BUSY else (50, 80)
 for f, a in ((0, 0), (OPEN0, 0), (OPEN0 + 5, 12), (OPEN1, 96)):
     hinge.rotation_euler = (0, 0, math.radians(a)); hinge.keyframe_insert("rotation_euler", frame=f)
 
@@ -222,8 +222,8 @@ c = cam.constraints.new("TRACK_TO"); c.target = focus; c.track_axis = "TRACK_NEG
 if BUSY:   # 廊下を歩いてドアへ（少し斜めから）→ 開いたところで止まる → 中へ目が行く
     KEYS = [(0, (0.9, -3.3, 1.52), (0.0, 0, 1.5), 24), (66, (0.12, -1.25, 1.5), (0.05, 0, 1.4), 26),
             (92, (0.12, -0.55, 1.5), (0.9, 4.0, 1.15), 20), (129, (0.16, -0.32, 1.5), (1.1, 5.0, 1.1), 20)]
-else:      # ドアの前から、開けて、中へゆっくり入る
-    KEYS = [(0, (0.1, -1.3, 1.5), (0.05, 0, 1.4), 26), (34, (0.12, -0.6, 1.5), (0.9, 4.0, 1.15), 21), (89, (0.3, 0.45, 1.5), (1.4, 6.5, 1.15), 21)]
+else:      # 閉まったドアへゆっくり寄る（間をとる）→ 開ける → 中へゆっくり入る（2026-12-07 運営「入るまでの余韻が短い」で 3秒→5秒）
+    KEYS = [(0, (0.45, -2.5, 1.5), (0.02, 0, 1.45), 26), (50, (0.1, -1.25, 1.5), (0.05, 0, 1.4), 26), (82, (0.12, -0.6, 1.5), (0.9, 4.0, 1.15), 21), (149, (0.3, 0.45, 1.5), (1.4, 6.5, 1.15), 21)]
 for f, cl, fl, lens in KEYS:
     cam.location = cl; cam.keyframe_insert("location", frame=f); focus.location = fl; focus.keyframe_insert("location", frame=f)
     cam.data.lens = lens; cam.data.keyframe_insert("lens", frame=f)
