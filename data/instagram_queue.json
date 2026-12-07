@@ -38,6 +38,16 @@
       "started_at": "2026-12-02T16:01+09:00",
       "media_id": "17931459189428362",
       "posted_at": "2026-12-02T16:02+09:00"
+    },
+    {
+      "id": "reel15-report-v5",
+      "at": "2026-12-08T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel15-report-v5.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/9bae44b1c5d6b42490a0fecdb9e00779625ae246/assets/instagram/cm/reel15-report-v5-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel15-report-v5-caption.txt",
+      "approved": "2026-12-07 運営者が一式（動画 v5・表紙・「！」と絵文字を増やしたキャプション・今日18時）に「ALLOK」。受けた時点で18時を過ぎていたため、運営者の選択で 12/08 18:00 に",
+      "status": "pending"
     }
   ],
   "kick": "2026-12-04T15:44:10+09:00"
