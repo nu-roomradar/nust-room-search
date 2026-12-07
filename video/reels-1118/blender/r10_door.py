@@ -144,6 +144,56 @@ for r in range(5):
                 box("bag", (0.3, 0.16, 0.36), (x + sxj + random.uniform(-0.1, 0.1), y - 0.25, 0.18), mat("bg", srgb(random.choice(COLS)), rough=0.7), bevel=0.04, rot=(0, 0, math.radians(random.uniform(-30, 30))))
             if random.random() < 0.6:                         # いすの背の上着
                 box("coat", (0.44, 0.07, 0.3), (x + sxj + 0.19 * math.sin(rz), y - 0.69 + oy, 0.74), mat("ct", srgb(random.choice(COLS)), rough=0.85), bevel=0.03, rot=(0, 0, rz))
+# ── 人（デフォルメ。顔は描かない：頭・髪・胴だけ）。使われている教室にだけ置いて動かす ──
+def ball(name, scale, loc, m, parent=None):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=14, radius=1.0, location=loc); o = bpy.context.object
+    o.name = name; o.scale = scale; o.data.materials.append(m); bpy.ops.object.shade_smooth()
+    if parent: o.parent = parent
+    return o
+def person(i, x, y, seat_z, rnd, standing=False):
+    cloth = mat(f"cl{i}", srgb(rnd.choice(["#2b2f3a", "#c7ccd6", "#3a4a6b", "#8b2f39", "#2f5d4a", "#d8b26a", "#e9e4d8", "#5b6b8c"])), rough=0.85)
+    skin = mat(f"sk{i}", srgb(rnd.choice(["#e9c9a8", "#dfb994", "#f0d5b8"])), rough=0.6)
+    hair = mat(f"hr{i}", srgb(rnd.choice(["#1a1a1f", "#2a211c", "#3a2c22", "#15161c"])), rough=0.55)
+    bpy.ops.object.empty_add(location=(x, y, seat_z)); root = bpy.context.object
+    th = 0.44 if standing else 0.30
+    if standing: ball(f"leg{i}", (0.15, 0.13, 0.45), (0, 0, -0.42), mat(f"lg{i}", srgb("#262a35"), rough=0.8), root)
+    ball(f"torso{i}", (0.21, 0.145, th), (0, 0, th - 0.04), cloth, root)
+    bpy.ops.object.empty_add(location=(0, 0, th * 2 + 0.07)); head = bpy.context.object; head.parent = root
+    ball(f"head{i}", (0.115, 0.12, 0.125), (0, 0, 0), skin, head)
+    long = rnd.random() < 0.4
+    ball(f"hair{i}", (0.124, 0.122, 0.118 if not long else 0.16), (0, -0.022, 0.022 if not long else -0.01), hair, head)
+    return root, head
+if BUSY:
+    prnd = random.Random(42); people = []
+    for r in range(5):
+        for c in range(3):
+            for sx in (-0.45, 0.45):
+                if prnd.random() < 0.55:
+                    x, y = cx - 2.6 + c * 2.6 + sx, 1.9 + r * 1.65 - 0.5
+                    people.append((r, *person(len(people), x, y, 0.445, prnd)))
+    for i, (r, root, head) in enumerate(people):
+        ph = prnd.uniform(0, 6.28); base = prnd.uniform(-0.25, 0.25); down = prnd.uniform(0.05, 0.35)
+        px, py = root.location.x, root.location.y
+        turn = (r <= 3 and prnd.random() < 0.7); t0 = 86 + prnd.randint(0, 14) + r * 3
+        ang = max(-2.2, min(2.2, math.atan2(px - 0.1, -py)))        # ドアのほうを向く角度
+        for f in range(0, F1 + 1, 6):                               # ふだん：書く・聞くの小さなゆれ
+            head.rotation_euler = (down + 0.06 * math.sin(f * 0.11 + ph), 0, base + 0.10 * math.sin(f * 0.07 + ph * 1.7))
+            root.rotation_euler = (0.05 * math.sin(f * 0.05 + ph), 0, 0.04 * math.sin(f * 0.06 + ph))
+            if turn and f >= t0:                                    # ドアが開いたら振り向く
+                k = min(1.0, (f - t0) / 12.0); k = k * k * (3 - 2 * k)
+                head.rotation_euler = (down * (1 - k), 0, base * (1 - k) + ang * 0.72 * k)
+                root.rotation_euler = (0, 0, ang * 0.28 * k)
+            head.keyframe_insert("rotation_euler", frame=f); root.keyframe_insert("rotation_euler", frame=f)
+    # 前で話している人（立っている。スクリーンのほうを指して、少し歩く）
+    root, head = person(99, cx + 1.3, RD - 1.3, 0.86, prnd, standing=True)
+    arm = ball("arm99", (0.05, 0.05, 0.3), (0, 0, 0.3), root.children[1].data.materials[0])
+    bpy.ops.object.empty_add(location=(-0.2, 0, 0.72)); sh = bpy.context.object; sh.parent = root; arm.parent = sh
+    for f in range(0, F1 + 1, 6):
+        root.location = (cx + 1.3 + 0.25 * math.sin(f * 0.035), RD - 1.3, 0.86); root.keyframe_insert("location", frame=f)
+        k = min(1.0, max(0.0, (f - 100) / 12.0))
+        root.rotation_euler = (0, 0, math.radians(200) * (1 - k) + math.radians(165) * k + 0.1 * math.sin(f * 0.05)); root.keyframe_insert("rotation_euler", frame=f)
+        sh.rotation_euler = (0, math.radians(-95 - 18 * math.sin(f * 0.16)) * (1 - 0.8 * k), 0); sh.keyframe_insert("rotation_euler", frame=f)
+        head.rotation_euler = (0, 0, 0.25 * math.sin(f * 0.06) * (1 - k)); head.keyframe_insert("rotation_euler", frame=f)
 for k in range(3):
     bpy.ops.object.light_add(type="AREA", location=(cx, 2 + k * 3.2, RH - 0.05)); L = bpy.context.object
     L.data.shape = "RECTANGLE"; L.data.size = 1.4; L.data.size_y = 0.4; L.data.energy = (70 if BUSY else 18); L.data.color = (1.0, 0.96, 0.9)
