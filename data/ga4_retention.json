@@ -1,90 +1,78 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-07",
  "period": {
-  "start": "2026-11-02",
-  "end": "2026-11-29"
+  "start": "2026-11-09",
+  "end": "2026-12-06"
  },
  "errors": [],
  "new_vs_returning": [
   {
    "hostName": "nu-roomradar.github.io",
    "newVsReturning": "new",
-   "activeUsers": 547.0,
-   "sessions": 546.0,
-   "engagedSessions": 180.0,
-   "userEngagementDuration": 3699.0,
-   "screenPageViews": 591.0,
-   "eventCount": 2450.0
+   "activeUsers": 429.0,
+   "sessions": 430.0,
+   "engagedSessions": 111.0,
+   "userEngagementDuration": 2510.0,
+   "screenPageViews": 461.0,
+   "eventCount": 2111.0
   },
   {
    "hostName": "nust-room-search.onrender.com",
    "newVsReturning": "new",
-   "activeUsers": 513.0,
-   "sessions": 514.0,
-   "engagedSessions": 416.0,
-   "userEngagementDuration": 22319.0,
-   "screenPageViews": 1322.0,
-   "eventCount": 5603.0
+   "activeUsers": 423.0,
+   "sessions": 424.0,
+   "engagedSessions": 325.0,
+   "userEngagementDuration": 18961.0,
+   "screenPageViews": 1111.0,
+   "eventCount": 4942.0
   },
   {
    "hostName": "nust-room-search.onrender.com",
    "newVsReturning": "returning",
-   "activeUsers": 314.0,
-   "sessions": 937.0,
-   "engagedSessions": 625.0,
-   "userEngagementDuration": 29692.0,
-   "screenPageViews": 2217.0,
-   "eventCount": 9008.0
+   "activeUsers": 301.0,
+   "sessions": 977.0,
+   "engagedSessions": 637.0,
+   "userEngagementDuration": 30813.0,
+   "screenPageViews": 2277.0,
+   "eventCount": 9646.0
   },
   {
    "hostName": "nu-roomradar.github.io",
    "newVsReturning": "returning",
-   "activeUsers": 187.0,
-   "sessions": 366.0,
-   "engagedSessions": 124.0,
-   "userEngagementDuration": 1974.0,
-   "screenPageViews": 453.0,
-   "eventCount": 1444.0
+   "activeUsers": 165.0,
+   "sessions": 330.0,
+   "engagedSessions": 85.0,
+   "userEngagementDuration": 2219.0,
+   "screenPageViews": 404.0,
+   "eventCount": 1413.0
   },
   {
    "hostName": "nu-roomradar.github.io",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 194.0,
+   "sessions": 117.0,
    "engagedSessions": 0.0,
    "userEngagementDuration": 0.0,
-   "screenPageViews": 192.0,
-   "eventCount": 388.0
+   "screenPageViews": 117.0,
+   "eventCount": 234.0
   },
   {
    "hostName": "nust-room-search.onrender.com",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 155.0,
-   "engagedSessions": 10.0,
+   "sessions": 144.0,
+   "engagedSessions": 11.0,
    "userEngagementDuration": 0.0,
-   "screenPageViews": 156.0,
-   "eventCount": 447.0
+   "screenPageViews": 144.0,
+   "eventCount": 468.0
   }
  ],
  "app_daily_nvr": [
-  {
-   "date": "20261103",
-   "newVsReturning": "new",
-   "activeUsers": 46.0,
-   "sessions": 46.0
-  },
   {
    "date": "20261127",
    "newVsReturning": "returning",
    "activeUsers": 43.0,
    "sessions": 56.0
-  },
-  {
-   "date": "20261104",
-   "newVsReturning": "new",
-   "activeUsers": 41.0,
-   "sessions": 41.0
   },
   {
    "date": "20261118",
@@ -105,22 +93,16 @@
    "sessions": 66.0
   },
   {
-   "date": "20261105",
-   "newVsReturning": "new",
-   "activeUsers": 37.0,
-   "sessions": 37.0
-  },
-  {
    "date": "20261113",
    "newVsReturning": "returning",
    "activeUsers": 37.0,
    "sessions": 59.0
   },
   {
-   "date": "20261103",
+   "date": "20261203",
    "newVsReturning": "returning",
    "activeUsers": 36.0,
-   "sessions": 45.0
+   "sessions": 54.0
   },
   {
    "date": "20261119",
@@ -141,10 +123,10 @@
    "sessions": 48.0
   },
   {
-   "date": "20261105",
+   "date": "20261204",
    "newVsReturning": "returning",
-   "activeUsers": 31.0,
-   "sessions": 39.0
+   "activeUsers": 32.0,
+   "sessions": 50.0
   },
   {
    "date": "20261127",
@@ -153,16 +135,16 @@
    "sessions": 31.0
   },
   {
-   "date": "20261104",
+   "date": "20261201",
    "newVsReturning": "returning",
-   "activeUsers": 30.0,
-   "sessions": 40.0
+   "activeUsers": 31.0,
+   "sessions": 43.0
   },
   {
-   "date": "20261108",
-   "newVsReturning": "new",
-   "activeUsers": 30.0,
-   "sessions": 30.0
+   "date": "20261202",
+   "newVsReturning": "returning",
+   "activeUsers": 31.0,
+   "sessions": 47.0
   },
   {
    "date": "20261109",
@@ -181,12 +163,6 @@
    "newVsReturning": "new",
    "activeUsers": 30.0,
    "sessions": 30.0
-  },
-  {
-   "date": "20261102",
-   "newVsReturning": "new",
-   "activeUsers": 29.0,
-   "sessions": 29.0
   },
   {
    "date": "20261109",
@@ -219,6 +195,18 @@
    "sessions": 48.0
   },
   {
+   "date": "20261201",
+   "newVsReturning": "new",
+   "activeUsers": 28.0,
+   "sessions": 28.0
+  },
+  {
+   "date": "20261203",
+   "newVsReturning": "new",
+   "activeUsers": 27.0,
+   "sessions": 27.0
+  },
+  {
    "date": "20261113",
    "newVsReturning": "new",
    "activeUsers": 26.0,
@@ -229,6 +217,12 @@
    "newVsReturning": "returning",
    "activeUsers": 24.0,
    "sessions": 30.0
+  },
+  {
+   "date": "20261130",
+   "newVsReturning": "returning",
+   "activeUsers": 23.0,
+   "sessions": 42.0
   },
   {
    "date": "20261117",
@@ -249,12 +243,6 @@
    "sessions": 20.0
   },
   {
-   "date": "20261102",
-   "newVsReturning": "returning",
-   "activeUsers": 18.0,
-   "sessions": 28.0
-  },
-  {
    "date": "20261112",
    "newVsReturning": "new",
    "activeUsers": 18.0,
@@ -273,10 +261,10 @@
    "sessions": 17.0
   },
   {
-   "date": "20261108",
-   "newVsReturning": "returning",
-   "activeUsers": 16.0,
-   "sessions": 30.0
+   "date": "20261202",
+   "newVsReturning": "new",
+   "activeUsers": 17.0,
+   "sessions": 17.0
   },
   {
    "date": "20261125",
@@ -285,22 +273,22 @@
    "sessions": 16.0
   },
   {
+   "date": "20261204",
+   "newVsReturning": "new",
+   "activeUsers": 15.0,
+   "sessions": 15.0
+  },
+  {
    "date": "20261123",
    "newVsReturning": "new",
    "activeUsers": 14.0,
    "sessions": 14.0
   },
   {
-   "date": "20261106",
-   "newVsReturning": "returning",
-   "activeUsers": 13.0,
-   "sessions": 20.0
-  },
-  {
-   "date": "20261106",
+   "date": "20261130",
    "newVsReturning": "new",
-   "activeUsers": 10.0,
-   "sessions": 10.0
+   "activeUsers": 11.0,
+   "sessions": 11.0
   },
   {
    "date": "20261128",
@@ -333,10 +321,10 @@
    "sessions": 5.0
   },
   {
-   "date": "20261107",
+   "date": "20261205",
    "newVsReturning": "returning",
-   "activeUsers": 4.0,
-   "sessions": 5.0
+   "activeUsers": 5.0,
+   "sessions": 8.0
   },
   {
    "date": "20261110",
@@ -363,10 +351,10 @@
    "sessions": 8.0
   },
   {
-   "date": "20261107",
+   "date": "20261205",
    "newVsReturning": "new",
-   "activeUsers": 3.0,
-   "sessions": 3.0
+   "activeUsers": 4.0,
+   "sessions": 4.0
   },
   {
    "date": "20261122",
@@ -399,52 +387,22 @@
    "sessions": 2.0
   },
   {
+   "date": "20261206",
+   "newVsReturning": "new",
+   "activeUsers": 2.0,
+   "sessions": 2.0
+  },
+  {
    "date": "20261115",
    "newVsReturning": "new",
    "activeUsers": 1.0,
    "sessions": 1.0
   },
   {
-   "date": "20261102",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 6.0
-  },
-  {
-   "date": "20261103",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 6.0
-  },
-  {
-   "date": "20261104",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 5.0
-  },
-  {
-   "date": "20261105",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 11.0
-  },
-  {
-   "date": "20261106",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 3.0
-  },
-  {
-   "date": "20261107",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 5.0
-  },
-  {
-   "date": "20261108",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 6.0
+   "date": "20261206",
+   "newVsReturning": "returning",
+   "activeUsers": 1.0,
+   "sessions": 2.0
   },
   {
    "date": "20261109",
@@ -565,38 +523,50 @@
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
    "sessions": 7.0
+  },
+  {
+   "date": "20261130",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 1.0
+  },
+  {
+   "date": "20261201",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 3.0
+  },
+  {
+   "date": "20261202",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 6.0
+  },
+  {
+   "date": "20261203",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 9.0
+  },
+  {
+   "date": "20261204",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 5.0
+  },
+  {
+   "date": "20261206",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 6.0
   }
  ],
  "lp_daily_nvr": [
-  {
-   "date": "20261103",
-   "newVsReturning": "new",
-   "activeUsers": 51.0,
-   "sessions": 51.0
-  },
-  {
-   "date": "20261104",
-   "newVsReturning": "new",
-   "activeUsers": 50.0,
-   "sessions": 50.0
-  },
   {
    "date": "20261127",
    "newVsReturning": "new",
    "activeUsers": 37.0,
    "sessions": 37.0
-  },
-  {
-   "date": "20261105",
-   "newVsReturning": "new",
-   "activeUsers": 34.0,
-   "sessions": 34.0
-  },
-  {
-   "date": "20261102",
-   "newVsReturning": "new",
-   "activeUsers": 33.0,
-   "sessions": 33.0
   },
   {
    "date": "20261111",
@@ -617,15 +587,15 @@
    "sessions": 28.0
   },
   {
-   "date": "20261108",
+   "date": "20261113",
    "newVsReturning": "new",
    "activeUsers": 26.0,
    "sessions": 26.0
   },
   {
-   "date": "20261113",
+   "date": "20261201",
    "newVsReturning": "new",
-   "activeUsers": 26.0,
+   "activeUsers": 25.0,
    "sessions": 26.0
   },
   {
@@ -645,6 +615,12 @@
    "newVsReturning": "new",
    "activeUsers": 23.0,
    "sessions": 23.0
+  },
+  {
+   "date": "20261203",
+   "newVsReturning": "new",
+   "activeUsers": 22.0,
+   "sessions": 22.0
   },
   {
    "date": "20261113",
@@ -671,6 +647,12 @@
    "sessions": 20.0
   },
   {
+   "date": "20261202",
+   "newVsReturning": "new",
+   "activeUsers": 20.0,
+   "sessions": 20.0
+  },
+  {
    "date": "20261118",
    "newVsReturning": "new",
    "activeUsers": 19.0,
@@ -695,27 +677,9 @@
    "sessions": 19.0
   },
   {
-   "date": "20261104",
-   "newVsReturning": "returning",
-   "activeUsers": 18.0,
-   "sessions": 21.0
-  },
-  {
    "date": "20261118",
    "newVsReturning": "returning",
    "activeUsers": 18.0,
-   "sessions": 23.0
-  },
-  {
-   "date": "20261103",
-   "newVsReturning": "returning",
-   "activeUsers": 17.0,
-   "sessions": 24.0
-  },
-  {
-   "date": "20261105",
-   "newVsReturning": "returning",
-   "activeUsers": 17.0,
    "sessions": 23.0
   },
   {
@@ -749,10 +713,16 @@
    "sessions": 15.0
   },
   {
-   "date": "20261106",
-   "newVsReturning": "new",
+   "date": "20261203",
+   "newVsReturning": "returning",
+   "activeUsers": 15.0,
+   "sessions": 20.0
+  },
+  {
+   "date": "20261201",
+   "newVsReturning": "returning",
    "activeUsers": 14.0,
-   "sessions": 14.0
+   "sessions": 15.0
   },
   {
    "date": "20261117",
@@ -767,22 +737,22 @@
    "sessions": 14.0
   },
   {
+   "date": "20261130",
+   "newVsReturning": "new",
+   "activeUsers": 13.0,
+   "sessions": 13.0
+  },
+  {
    "date": "20261116",
    "newVsReturning": "returning",
    "activeUsers": 12.0,
    "sessions": 15.0
   },
   {
-   "date": "20261102",
-   "newVsReturning": "returning",
-   "activeUsers": 11.0,
-   "sessions": 11.0
-  },
-  {
-   "date": "20261108",
-   "newVsReturning": "returning",
-   "activeUsers": 9.0,
-   "sessions": 11.0
+   "date": "20261204",
+   "newVsReturning": "new",
+   "activeUsers": 12.0,
+   "sessions": 12.0
   },
   {
    "date": "20261123",
@@ -797,28 +767,28 @@
    "sessions": 8.0
   },
   {
-   "date": "20261107",
-   "newVsReturning": "new",
-   "activeUsers": 6.0,
-   "sessions": 6.0
+   "date": "20261130",
+   "newVsReturning": "returning",
+   "activeUsers": 8.0,
+   "sessions": 12.0
+  },
+  {
+   "date": "20261204",
+   "newVsReturning": "returning",
+   "activeUsers": 8.0,
+   "sessions": 8.0
+  },
+  {
+   "date": "20261202",
+   "newVsReturning": "returning",
+   "activeUsers": 7.0,
+   "sessions": 8.0
   },
   {
    "date": "20261126",
    "newVsReturning": "new",
    "activeUsers": 6.0,
    "sessions": 6.0
-  },
-  {
-   "date": "20261106",
-   "newVsReturning": "returning",
-   "activeUsers": 5.0,
-   "sessions": 6.0
-  },
-  {
-   "date": "20261107",
-   "newVsReturning": "returning",
-   "activeUsers": 4.0,
-   "sessions": 5.0
   },
   {
    "date": "20261122",
@@ -847,6 +817,12 @@
   {
    "date": "20261128",
    "newVsReturning": "returning",
+   "activeUsers": 3.0,
+   "sessions": 3.0
+  },
+  {
+   "date": "20261205",
+   "newVsReturning": "new",
    "activeUsers": 3.0,
    "sessions": 3.0
   },
@@ -887,46 +863,22 @@
    "sessions": 1.0
   },
   {
-   "date": "20261102",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 11.0
+   "date": "20261205",
+   "newVsReturning": "returning",
+   "activeUsers": 1.0,
+   "sessions": 1.0
   },
   {
-   "date": "20261103",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 15.0
+   "date": "20261206",
+   "newVsReturning": "new",
+   "activeUsers": 1.0,
+   "sessions": 1.0
   },
   {
-   "date": "20261104",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 10.0
-  },
-  {
-   "date": "20261105",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 15.0
-  },
-  {
-   "date": "20261106",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 18.0
-  },
-  {
-   "date": "20261107",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 12.0
-  },
-  {
-   "date": "20261108",
-   "newVsReturning": "(not set)",
-   "activeUsers": 0.0,
-   "sessions": 10.0
+   "date": "20261206",
+   "newVsReturning": "returning",
+   "activeUsers": 1.0,
+   "sessions": 2.0
   },
   {
    "date": "20261109",
@@ -1047,229 +999,265 @@
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
    "sessions": 3.0
+  },
+  {
+   "date": "20261130",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 3.0
+  },
+  {
+   "date": "20261201",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 3.0
+  },
+  {
+   "date": "20261202",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 2.0
+  },
+  {
+   "date": "20261203",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 2.0
+  },
+  {
+   "date": "20261204",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 3.0
+  },
+  {
+   "date": "20261206",
+   "newVsReturning": "(not set)",
+   "activeUsers": 0.0,
+   "sessions": 1.0
   }
  ],
  "app_events_nvr": [
   {
    "eventName": "page_view",
    "newVsReturning": "returning",
-   "eventCount": 2217.0,
-   "totalUsers": 305.0
+   "eventCount": 2277.0,
+   "totalUsers": 294.0
   },
   {
    "eventName": "results_view",
    "newVsReturning": "returning",
-   "eventCount": 1641.0,
-   "totalUsers": 235.0
+   "eventCount": 2162.0,
+   "totalUsers": 284.0
   },
   {
    "eventName": "page_view",
    "newVsReturning": "new",
-   "eventCount": 1322.0,
-   "totalUsers": 513.0
+   "eventCount": 1111.0,
+   "totalUsers": 422.0
   },
   {
    "eventName": "user_engagement",
    "newVsReturning": "returning",
-   "eventCount": 967.0,
-   "totalUsers": 202.0
-  },
-  {
-   "eventName": "session_start",
-   "newVsReturning": "returning",
-   "eventCount": 941.0,
-   "totalUsers": 314.0
+   "eventCount": 1101.0,
+   "totalUsers": 214.0
   },
   {
    "eventName": "results_view",
    "newVsReturning": "new",
-   "eventCount": 796.0,
-   "totalUsers": 299.0
+   "eventCount": 1065.0,
+   "totalUsers": 397.0
+  },
+  {
+   "eventName": "session_start",
+   "newVsReturning": "returning",
+   "eventCount": 982.0,
+   "totalUsers": 301.0
   },
   {
    "eventName": "a2hs_shown",
    "newVsReturning": "returning",
-   "eventCount": 620.0,
-   "totalUsers": 102.0
+   "eventCount": 921.0,
+   "totalUsers": 134.0
+  },
+  {
+   "eventName": "room_open",
+   "newVsReturning": "returning",
+   "eventCount": 596.0,
+   "totalUsers": 141.0
   },
   {
    "eventName": "user_engagement",
    "newVsReturning": "new",
-   "eventCount": 542.0,
-   "totalUsers": 240.0
+   "eventCount": 572.0,
+   "totalUsers": 235.0
+  },
+  {
+   "eventName": "room_open",
+   "newVsReturning": "new",
+   "eventCount": 432.0,
+   "totalUsers": 164.0
   },
   {
    "eventName": "first_visit",
    "newVsReturning": "new",
-   "eventCount": 512.0,
-   "totalUsers": 512.0
+   "eventCount": 421.0,
+   "totalUsers": 421.0
   },
   {
    "eventName": "session_start",
    "newVsReturning": "new",
-   "eventCount": 512.0,
-   "totalUsers": 512.0
-  },
-  {
-   "eventName": "room_open",
-   "newVsReturning": "returning",
-   "eventCount": 459.0,
-   "totalUsers": 107.0
-  },
-  {
-   "eventName": "search",
-   "newVsReturning": "returning",
-   "eventCount": 439.0,
-   "totalUsers": 160.0
+   "eventCount": 421.0,
+   "totalUsers": 421.0
   },
   {
    "eventName": "scroll",
    "newVsReturning": "returning",
-   "eventCount": 361.0,
-   "totalUsers": 89.0
+   "eventCount": 347.0,
+   "totalUsers": 85.0
   },
   {
    "eventName": "search",
-   "newVsReturning": "new",
-   "eventCount": 331.0,
-   "totalUsers": 227.0
-  },
-  {
-   "eventName": "room_open",
-   "newVsReturning": "new",
-   "eventCount": 323.0,
-   "totalUsers": 130.0
+   "newVsReturning": "returning",
+   "eventCount": 262.0,
+   "totalUsers": 114.0
   },
   {
    "eventName": "scroll",
    "newVsReturning": "new",
-   "eventCount": 270.0,
-   "totalUsers": 134.0
+   "eventCount": 243.0,
+   "totalUsers": 111.0
   },
   {
    "eventName": "session_start",
    "newVsReturning": "(not set)",
-   "eventCount": 158.0,
-   "totalUsers": 89.0
+   "eventCount": 146.0,
+   "totalUsers": 82.0
   },
   {
    "eventName": "page_view",
    "newVsReturning": "(not set)",
-   "eventCount": 156.0,
-   "totalUsers": 87.0
+   "eventCount": 144.0,
+   "totalUsers": 80.0
+  },
+  {
+   "eventName": "search",
+   "newVsReturning": "new",
+   "eventCount": 135.0,
+   "totalUsers": 97.0
   },
   {
    "eventName": "season_theme_on",
    "newVsReturning": "returning",
-   "eventCount": 140.0,
-   "totalUsers": 53.0
+   "eventCount": 132.0,
+   "totalUsers": 43.0
   },
   {
    "eventName": "stale_refresh",
    "newVsReturning": "returning",
-   "eventCount": 91.0,
-   "totalUsers": 57.0
-  },
-  {
-   "eventName": "season_theme_off",
-   "newVsReturning": "returning",
-   "eventCount": 84.0,
-   "totalUsers": 43.0
+   "eventCount": 128.0,
+   "totalUsers": 79.0
   },
   {
    "eventName": "results_view",
    "newVsReturning": "(not set)",
-   "eventCount": 77.0,
-   "totalUsers": 48.0
-  },
-  {
-   "eventName": "season_theme_on",
-   "newVsReturning": "new",
-   "eventCount": 68.0,
-   "totalUsers": 49.0
-  },
-  {
-   "eventName": "season_theme_off",
-   "newVsReturning": "new",
-   "eventCount": 60.0,
-   "totalUsers": 53.0
-  },
-  {
-   "eventName": "purpose_study",
-   "newVsReturning": "new",
-   "eventCount": 56.0,
-   "totalUsers": 56.0
+   "eventCount": 100.0,
+   "totalUsers": 61.0
   },
   {
    "eventName": "a2hs_shown",
    "newVsReturning": "(not set)",
-   "eventCount": 53.0,
-   "totalUsers": 32.0
+   "eventCount": 73.0,
+   "totalUsers": 43.0
+  },
+  {
+   "eventName": "season_theme_on",
+   "newVsReturning": "new",
+   "eventCount": 65.0,
+   "totalUsers": 40.0
+  },
+  {
+   "eventName": "season_theme_off",
+   "newVsReturning": "returning",
+   "eventCount": 58.0,
+   "totalUsers": 24.0
+  },
+  {
+   "eventName": "purpose_study",
+   "newVsReturning": "new",
+   "eventCount": 47.0,
+   "totalUsers": 47.0
   },
   {
    "eventName": "purpose_study",
    "newVsReturning": "returning",
-   "eventCount": 42.0,
-   "totalUsers": 34.0
-  },
-  {
-   "eventName": "report_room",
-   "newVsReturning": "new",
-   "eventCount": 40.0,
-   "totalUsers": 33.0
+   "eventCount": 47.0,
+   "totalUsers": 39.0
   },
   {
    "eventName": "report_room",
    "newVsReturning": "returning",
-   "eventCount": 40.0,
-   "totalUsers": 30.0
+   "eventCount": 35.0,
+   "totalUsers": 29.0
+  },
+  {
+   "eventName": "report_room",
+   "newVsReturning": "new",
+   "eventCount": 33.0,
+   "totalUsers": 28.0
   },
   {
    "eventName": "purpose_break",
    "newVsReturning": "new",
-   "eventCount": 22.0,
-   "totalUsers": 22.0
+   "eventCount": 25.0,
+   "totalUsers": 25.0
   },
   {
-   "eventName": "click",
-   "newVsReturning": "returning",
-   "eventCount": 15.0,
-   "totalUsers": 10.0
-  },
-  {
-   "eventName": "purpose_break",
-   "newVsReturning": "returning",
-   "eventCount": 14.0,
-   "totalUsers": 12.0
+   "eventName": "season_theme_off",
+   "newVsReturning": "new",
+   "eventCount": 20.0,
+   "totalUsers": 19.0
   },
   {
    "eventName": "purpose_skip",
    "newVsReturning": "returning",
-   "eventCount": 14.0,
-   "totalUsers": 6.0
+   "eventCount": 15.0,
+   "totalUsers": 7.0
   },
   {
-   "eventName": "stale_refresh",
-   "newVsReturning": "new",
-   "eventCount": 11.0,
-   "totalUsers": 11.0
+   "eventName": "click",
+   "newVsReturning": "returning",
+   "eventCount": 14.0,
+   "totalUsers": 9.0
+  },
+  {
+   "eventName": "purpose_break",
+   "newVsReturning": "returning",
+   "eventCount": 13.0,
+   "totalUsers": 12.0
   },
   {
    "eventName": "purpose_meeting",
    "newVsReturning": "new",
-   "eventCount": 10.0,
-   "totalUsers": 10.0
+   "eventCount": 12.0,
+   "totalUsers": 12.0
   },
   {
-   "eventName": "click",
+   "eventName": "stale_refresh",
    "newVsReturning": "new",
-   "eventCount": 9.0,
-   "totalUsers": 8.0
+   "eventCount": 12.0,
+   "totalUsers": 12.0
   },
   {
    "eventName": "a2hs_shown",
    "newVsReturning": "new",
-   "eventCount": 8.0,
+   "eventCount": 11.0,
+   "totalUsers": 7.0
+  },
+  {
+   "eventName": "click",
+   "newVsReturning": "new",
+   "eventCount": 7.0,
    "totalUsers": 6.0
   },
   {
@@ -1280,7 +1268,7 @@
   },
   {
    "eventName": "purpose_group",
-   "newVsReturning": "new",
+   "newVsReturning": "returning",
    "eventCount": 6.0,
    "totalUsers": 6.0
   },
@@ -1292,25 +1280,13 @@
   },
   {
    "eventName": "purpose_group",
-   "newVsReturning": "returning",
+   "newVsReturning": "new",
    "eventCount": 5.0,
    "totalUsers": 5.0
   },
   {
-   "eventName": "purpose_meeting",
-   "newVsReturning": "returning",
-   "eventCount": 4.0,
-   "totalUsers": 4.0
-  },
-  {
    "eventName": "report_cancel",
    "newVsReturning": "returning",
-   "eventCount": 4.0,
-   "totalUsers": 4.0
-  },
-  {
-   "eventName": "report_cancel",
-   "newVsReturning": "new",
    "eventCount": 3.0,
    "totalUsers": 3.0
   },
@@ -1321,6 +1297,30 @@
    "totalUsers": 3.0
   },
   {
+   "eventName": "purpose_meeting",
+   "newVsReturning": "returning",
+   "eventCount": 2.0,
+   "totalUsers": 2.0
+  },
+  {
+   "eventName": "purpose_other",
+   "newVsReturning": "new",
+   "eventCount": 2.0,
+   "totalUsers": 2.0
+  },
+  {
+   "eventName": "report_cancel",
+   "newVsReturning": "new",
+   "eventCount": 2.0,
+   "totalUsers": 2.0
+  },
+  {
+   "eventName": "scroll",
+   "newVsReturning": "(not set)",
+   "eventCount": 2.0,
+   "totalUsers": 2.0
+  },
+  {
    "eventName": "alt_room_click",
    "newVsReturning": "new",
    "eventCount": 1.0,
@@ -1333,8 +1333,8 @@
    "totalUsers": 1.0
   },
   {
-   "eventName": "purpose_other",
-   "newVsReturning": "new",
+   "eventName": "first_visit",
+   "newVsReturning": "returning",
    "eventCount": 1.0,
    "totalUsers": 1.0
   }
@@ -1343,50 +1343,50 @@
   {
    "eventName": "page_view",
    "linkDomain": "",
-   "eventCount": 1236.0,
-   "totalUsers": 652.0
+   "eventCount": 982.0,
+   "totalUsers": 542.0
   },
   {
    "eventName": "session_start",
    "linkDomain": "",
-   "eventCount": 1104.0,
-   "totalUsers": 653.0
-  },
-  {
-   "eventName": "click",
-   "linkDomain": "nust-room-search.onrender.com",
-   "eventCount": 679.0,
-   "totalUsers": 451.0
-  },
-  {
-   "eventName": "first_visit",
-   "linkDomain": "",
-   "eventCount": 547.0,
-   "totalUsers": 547.0
+   "eventCount": 877.0,
+   "totalUsers": 542.0
   },
   {
    "eventName": "open_app",
    "linkDomain": "",
-   "eventCount": 531.0,
-   "totalUsers": 353.0
+   "eventCount": 679.0,
+   "totalUsers": 444.0
+  },
+  {
+   "eventName": "click",
+   "linkDomain": "nust-room-search.onrender.com",
+   "eventCount": 650.0,
+   "totalUsers": 434.0
+  },
+  {
+   "eventName": "first_visit",
+   "linkDomain": "",
+   "eventCount": 430.0,
+   "totalUsers": 429.0
   },
   {
    "eventName": "user_engagement",
    "linkDomain": "",
-   "eventCount": 120.0,
-   "totalUsers": 83.0
+   "eventCount": 89.0,
+   "totalUsers": 56.0
   },
   {
    "eventName": "scroll",
    "linkDomain": "",
-   "eventCount": 60.0,
-   "totalUsers": 28.0
+   "eventCount": 48.0,
+   "totalUsers": 18.0
   },
   {
    "eventName": "click",
    "linkDomain": "instagram.com",
-   "eventCount": 5.0,
-   "totalUsers": 5.0
+   "eventCount": 3.0,
+   "totalUsers": 3.0
   }
  ],
  "app_channels_nvr": [
@@ -1394,54 +1394,62 @@
    "sessionDefaultChannelGroup": "Referral",
    "sessionSource": "nu-roomradar.github.io",
    "newVsReturning": "returning",
-   "sessions": 851.0,
-   "activeUsers": 285.0,
-   "engagedSessions": 569.0
+   "sessions": 858.0,
+   "activeUsers": 270.0,
+   "engagedSessions": 559.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
    "sessionSource": "nu-roomradar.github.io",
    "newVsReturning": "new",
-   "sessions": 417.0,
-   "activeUsers": 416.0,
-   "engagedSessions": 369.0
+   "sessions": 320.0,
+   "activeUsers": 320.0,
+   "engagedSessions": 276.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
    "sessionSource": "nu-roomradar.github.io",
    "newVsReturning": "(not set)",
-   "sessions": 149.0,
+   "sessions": 134.0,
    "activeUsers": 0.0,
-   "engagedSessions": 10.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Direct",
-   "sessionSource": "(direct)",
-   "newVsReturning": "new",
-   "sessions": 94.0,
-   "activeUsers": 94.0,
-   "engagedSessions": 45.0
+   "engagedSessions": 11.0
   },
   {
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "newVsReturning": "returning",
-   "sessions": 83.0,
-   "activeUsers": 28.0,
-   "engagedSessions": 55.0
+   "sessions": 114.0,
+   "activeUsers": 31.0,
+   "engagedSessions": 76.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Direct",
+   "sessionSource": "(direct)",
+   "newVsReturning": "new",
+   "sessions": 99.0,
+   "activeUsers": 99.0,
+   "engagedSessions": 47.0
   },
   {
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "newVsReturning": "(not set)",
-   "sessions": 6.0,
+   "sessions": 10.0,
    "activeUsers": 0.0,
    "engagedSessions": 0.0
   },
   {
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessionSource": "bing",
+   "newVsReturning": "returning",
+   "sessions": 5.0,
+   "activeUsers": 1.0,
+   "engagedSessions": 2.0
+  },
+  {
    "sessionDefaultChannelGroup": "Unassigned",
    "sessionSource": "(not set)",
-   "newVsReturning": "returning",
+   "newVsReturning": "new",
    "sessions": 3.0,
    "activeUsers": 3.0,
    "engagedSessions": 0.0
@@ -1455,17 +1463,9 @@
    "engagedSessions": 2.0
   },
   {
-   "sessionDefaultChannelGroup": "Organic Search",
-   "sessionSource": "bing",
-   "newVsReturning": "returning",
-   "sessions": 2.0,
-   "activeUsers": 1.0,
-   "engagedSessions": 1.0
-  },
-  {
    "sessionDefaultChannelGroup": "Unassigned",
    "sessionSource": "(not set)",
-   "newVsReturning": "new",
+   "newVsReturning": "returning",
    "sessions": 2.0,
    "activeUsers": 2.0,
    "engagedSessions": 0.0
@@ -1476,23 +1476,23 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "newVsReturning": "new",
-   "sessions": 418.0,
-   "activeUsers": 419.0,
-   "engagedSessions": 134.0
+   "sessions": 307.0,
+   "activeUsers": 308.0,
+   "engagedSessions": 81.0
   },
   {
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "newVsReturning": "returning",
-   "sessions": 271.0,
-   "activeUsers": 149.0,
-   "engagedSessions": 86.0
+   "sessions": 239.0,
+   "activeUsers": 134.0,
+   "engagedSessions": 53.0
   },
   {
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "newVsReturning": "(not set)",
-   "sessions": 177.0,
+   "sessions": 105.0,
    "activeUsers": 0.0,
    "engagedSessions": 0.0
   },
@@ -1500,61 +1500,45 @@
    "sessionDefaultChannelGroup": "Organic Social",
    "sessionSource": "ig",
    "newVsReturning": "new",
-   "sessions": 104.0,
-   "activeUsers": 104.0,
-   "engagedSessions": 36.0
+   "sessions": 99.0,
+   "activeUsers": 98.0,
+   "engagedSessions": 22.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
    "sessionSource": "nust-room-search.onrender.com",
    "newVsReturning": "returning",
-   "sessions": 31.0,
+   "sessions": 33.0,
    "activeUsers": 11.0,
-   "engagedSessions": 14.0
+   "engagedSessions": 13.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
    "sessionSource": "ig",
    "newVsReturning": "returning",
-   "sessions": 29.0,
-   "activeUsers": 16.0,
-   "engagedSessions": 11.0
+   "sessions": 32.0,
+   "activeUsers": 15.0,
+   "engagedSessions": 12.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
    "sessionSource": "google",
    "newVsReturning": "returning",
-   "sessions": 22.0,
-   "activeUsers": 10.0,
-   "engagedSessions": 9.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Organic Search",
-   "sessionSource": "google",
-   "newVsReturning": "new",
-   "sessions": 10.0,
-   "activeUsers": 10.0,
-   "engagedSessions": 3.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Organic Social",
-   "sessionSource": "ig",
-   "newVsReturning": "(not set)",
-   "sessions": 7.0,
-   "activeUsers": 0.0,
-   "engagedSessions": 0.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "nust-room-search.onrender.com",
-   "newVsReturning": "new",
-   "sessions": 7.0,
+   "sessions": 15.0,
    "activeUsers": 7.0,
-   "engagedSessions": 3.0
+   "engagedSessions": 5.0
   },
   {
-   "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "nust-room-search.onrender.com",
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessionSource": "google",
+   "newVsReturning": "new",
+   "sessions": 13.0,
+   "activeUsers": 13.0,
+   "engagedSessions": 4.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Organic Social",
+   "sessionSource": "ig",
    "newVsReturning": "(not set)",
    "sessions": 6.0,
    "activeUsers": 0.0,
@@ -1564,9 +1548,17 @@
    "sessionDefaultChannelGroup": "Organic Social",
    "sessionSource": "l.instagram.com",
    "newVsReturning": "returning",
-   "sessions": 5.0,
-   "activeUsers": 2.0,
+   "sessions": 6.0,
+   "activeUsers": 1.0,
    "engagedSessions": 2.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Referral",
+   "sessionSource": "nust-room-search.onrender.com",
+   "newVsReturning": "(not set)",
+   "sessions": 6.0,
+   "activeUsers": 0.0,
+   "engagedSessions": 0.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
@@ -1578,56 +1570,40 @@
   },
   {
    "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "nu.instructure.com",
-   "newVsReturning": "returning",
+   "sessionSource": "nust-room-search.onrender.com",
+   "newVsReturning": "new",
    "sessions": 4.0,
-   "activeUsers": 1.0,
-   "engagedSessions": 2.0
+   "activeUsers": 4.0,
+   "engagedSessions": 1.0
   },
   {
-   "sessionDefaultChannelGroup": "Organic Search",
-   "sessionSource": "google",
-   "newVsReturning": "(not set)",
+   "sessionDefaultChannelGroup": "Referral",
+   "sessionSource": "nu.instructure.com",
+   "newVsReturning": "returning",
+   "sessions": 3.0,
+   "activeUsers": 1.0,
+   "engagedSessions": 0.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Referral",
+   "sessionSource": "mail.google.com",
+   "newVsReturning": "returning",
    "sessions": 2.0,
-   "activeUsers": 0.0,
+   "activeUsers": 1.0,
    "engagedSessions": 0.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
    "sessionSource": "l.instagram.com",
    "newVsReturning": "new",
-   "sessions": 2.0,
-   "activeUsers": 2.0,
-   "engagedSessions": 2.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "mail.google.com",
-   "newVsReturning": "(not set)",
-   "sessions": 2.0,
-   "activeUsers": 0.0,
-   "engagedSessions": 0.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "mail.google.com",
-   "newVsReturning": "returning",
-   "sessions": 2.0,
+   "sessions": 1.0,
    "activeUsers": 1.0,
-   "engagedSessions": 0.0
+   "engagedSessions": 1.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
    "sessionSource": "weixin110.qq.com",
    "newVsReturning": "new",
-   "sessions": 1.0,
-   "activeUsers": 1.0,
-   "engagedSessions": 0.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Unassigned",
-   "sessionSource": "(not set)",
-   "newVsReturning": "returning",
    "sessions": 1.0,
    "activeUsers": 1.0,
    "engagedSessions": 0.0
@@ -1637,518 +1613,386 @@
   {
    "dayOfWeekName": "Friday",
    "hour": "15",
-   "sessions": 41.0,
+   "sessions": 47.0,
+   "activeUsers": 42.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "13",
+   "sessions": 45.0,
+   "activeUsers": 37.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "14",
+   "sessions": 42.0,
    "activeUsers": 38.0
   },
   {
    "dayOfWeekName": "Friday",
    "hour": "12",
-   "sessions": 34.0,
-   "activeUsers": 33.0
+   "sessions": 41.0,
+   "activeUsers": 40.0
   },
   {
    "dayOfWeekName": "Wednesday",
-   "hour": "16",
-   "sessions": 34.0,
+   "hour": "13",
+   "sessions": 41.0,
+   "activeUsers": 37.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "10",
+   "sessions": 38.0,
+   "activeUsers": 34.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "15",
+   "sessions": 38.0,
    "activeUsers": 29.0
   },
   {
-   "dayOfWeekName": "Tuesday",
-   "hour": "17",
-   "sessions": 33.0,
-   "activeUsers": 27.0
+   "dayOfWeekName": "Wednesday",
+   "hour": "15",
+   "sessions": 38.0,
+   "activeUsers": 28.0
   },
   {
    "dayOfWeekName": "Wednesday",
-   "hour": "13",
-   "sessions": 33.0,
+   "hour": "12",
+   "sessions": 37.0,
    "activeUsers": 31.0
   },
   {
+   "dayOfWeekName": "Wednesday",
+   "hour": "16",
+   "sessions": 37.0,
+   "activeUsers": 31.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "12",
+   "sessions": 36.0,
+   "activeUsers": 32.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "10",
+   "sessions": 36.0,
+   "activeUsers": 33.0
+  },
+  {
    "dayOfWeekName": "Friday",
    "hour": "13",
-   "sessions": 30.0,
-   "activeUsers": 23.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "15",
-   "sessions": 30.0,
-   "activeUsers": 24.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "17",
-   "sessions": 30.0,
+   "sessions": 35.0,
    "activeUsers": 27.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "13",
-   "sessions": 29.0,
-   "activeUsers": 26.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "15",
-   "sessions": 29.0,
-   "activeUsers": 24.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "10",
-   "sessions": 28.0,
-   "activeUsers": 26.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "10",
-   "sessions": 28.0,
-   "activeUsers": 26.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "14",
-   "sessions": 27.0,
-   "activeUsers": 23.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "12",
-   "sessions": 27.0,
-   "activeUsers": 24.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "12",
-   "sessions": 27.0,
-   "activeUsers": 24.0
   },
   {
    "dayOfWeekName": "Friday",
    "hour": "16",
-   "sessions": 26.0,
-   "activeUsers": 24.0
+   "sessions": 32.0,
+   "activeUsers": 29.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "13",
+   "sessions": 31.0,
+   "activeUsers": 25.0
   },
   {
    "dayOfWeekName": "Monday",
    "hour": "16",
+   "sessions": 30.0,
+   "activeUsers": 26.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "13",
+   "sessions": 30.0,
+   "activeUsers": 28.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "15",
+   "sessions": 30.0,
+   "activeUsers": 28.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "11",
+   "sessions": 30.0,
+   "activeUsers": 25.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "10",
+   "sessions": 29.0,
+   "activeUsers": 23.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "11",
+   "sessions": 27.0,
+   "activeUsers": 21.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "14",
+   "sessions": 27.0,
+   "activeUsers": 25.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "14",
    "sessions": 26.0,
    "activeUsers": 23.0
   },
   {
-   "dayOfWeekName": "Thursday",
+   "dayOfWeekName": "Tuesday",
    "hour": "14",
-   "sessions": 26.0,
-   "activeUsers": 24.0
+   "sessions": 25.0,
+   "activeUsers": 21.0
   },
   {
    "dayOfWeekName": "Monday",
    "hour": "21",
-   "sessions": 25.0,
-   "activeUsers": 23.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "22",
-   "sessions": 25.0,
-   "activeUsers": 24.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "20",
-   "sessions": 24.0,
-   "activeUsers": 22.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "11",
-   "sessions": 24.0,
-   "activeUsers": 22.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "19",
-   "sessions": 23.0,
-   "activeUsers": 22.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "23",
-   "sessions": 23.0,
-   "activeUsers": 22.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "11",
    "sessions": 22.0,
-   "activeUsers": 19.0
+   "activeUsers": 20.0
   },
   {
    "dayOfWeekName": "Thursday",
-   "hour": "10",
-   "sessions": 21.0,
-   "activeUsers": 17.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "15",
-   "sessions": 21.0,
+   "hour": "11",
+   "sessions": 22.0,
    "activeUsers": 21.0
   },
   {
-   "dayOfWeekName": "Wednesday",
-   "hour": "14",
-   "sessions": 21.0,
-   "activeUsers": 18.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "19",
-   "sessions": 21.0,
+   "dayOfWeekName": "Tuesday",
+   "hour": "16",
+   "sessions": 22.0,
    "activeUsers": 20.0
   },
   {
    "dayOfWeekName": "Tuesday",
-   "hour": "19",
-   "sessions": 20.0,
-   "activeUsers": 16.0
+   "hour": "12",
+   "sessions": 21.0,
+   "activeUsers": 20.0
   },
   {
-   "dayOfWeekName": "Monday",
-   "hour": "13",
-   "sessions": 19.0,
-   "activeUsers": 16.0
+   "dayOfWeekName": "Wednesday",
+   "hour": "17",
+   "sessions": 21.0,
+   "activeUsers": 18.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "17",
+   "sessions": 20.0,
+   "activeUsers": 14.0
   },
   {
    "dayOfWeekName": "Tuesday",
-   "hour": "13",
+   "hour": "17",
+   "sessions": 20.0,
+   "activeUsers": 14.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "12",
    "sessions": 19.0,
+   "activeUsers": 18.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "9",
+   "sessions": 18.0,
+   "activeUsers": 12.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "14",
+   "sessions": 18.0,
+   "activeUsers": 15.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "22",
+   "sessions": 18.0,
    "activeUsers": 17.0
   },
   {
-   "dayOfWeekName": "Tuesday",
-   "hour": "16",
-   "sessions": 19.0,
-   "activeUsers": 16.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "18",
-   "sessions": 19.0,
-   "activeUsers": 14.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "20",
-   "sessions": 19.0,
-   "activeUsers": 19.0
-  },
-  {
    "dayOfWeekName": "Thursday",
    "hour": "16",
+   "sessions": 18.0,
+   "activeUsers": 15.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "11",
+   "sessions": 18.0,
+   "activeUsers": 17.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "10",
    "sessions": 17.0,
    "activeUsers": 15.0
   },
   {
-   "dayOfWeekName": "Wednesday",
-   "hour": "18",
-   "sessions": 17.0,
-   "activeUsers": 16.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "21",
-   "sessions": 17.0,
-   "activeUsers": 16.0
-  },
-  {
    "dayOfWeekName": "Tuesday",
-   "hour": "22",
+   "hour": "10",
+   "sessions": 17.0,
+   "activeUsers": 16.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "23",
    "sessions": 16.0,
-   "activeUsers": 14.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "11",
-   "sessions": 15.0,
    "activeUsers": 15.0
   },
   {
-   "dayOfWeekName": "Thursday",
-   "hour": "22",
+   "dayOfWeekName": "Wednesday",
+   "hour": "8",
+   "sessions": 16.0,
+   "activeUsers": 15.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "15",
    "sessions": 15.0,
    "activeUsers": 12.0
   },
   {
-   "dayOfWeekName": "Friday",
-   "hour": "17",
-   "sessions": 14.0,
-   "activeUsers": 9.0
+   "dayOfWeekName": "Wednesday",
+   "hour": "18",
+   "sessions": 15.0,
+   "activeUsers": 13.0
   },
   {
-   "dayOfWeekName": "Friday",
+   "dayOfWeekName": "Monday",
+   "hour": "20",
+   "sessions": 14.0,
+   "activeUsers": 12.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
    "hour": "9",
    "sessions": 14.0,
-   "activeUsers": 8.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "14",
-   "sessions": 14.0,
-   "activeUsers": 12.0
+   "activeUsers": 13.0
   },
   {
    "dayOfWeekName": "Monday",
    "hour": "17",
-   "sessions": 14.0,
-   "activeUsers": 14.0
+   "sessions": 13.0,
+   "activeUsers": 13.0
   },
   {
-   "dayOfWeekName": "Thursday",
-   "hour": "0",
-   "sessions": 14.0,
-   "activeUsers": 12.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
+   "dayOfWeekName": "Monday",
    "hour": "19",
-   "sessions": 14.0,
+   "sessions": 12.0,
    "activeUsers": 12.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "12",
-   "sessions": 14.0,
-   "activeUsers": 13.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "14",
-   "sessions": 14.0,
-   "activeUsers": 12.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "20",
-   "sessions": 13.0,
-   "activeUsers": 12.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "11",
-   "sessions": 13.0,
-   "activeUsers": 12.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "20",
-   "sessions": 13.0,
-   "activeUsers": 11.0
   },
   {
    "dayOfWeekName": "Wednesday",
    "hour": "9",
-   "sessions": 13.0,
-   "activeUsers": 13.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "10",
-   "sessions": 12.0,
-   "activeUsers": 11.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "15",
-   "sessions": 12.0,
-   "activeUsers": 10.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "17",
-   "sessions": 12.0,
-   "activeUsers": 10.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "23",
    "sessions": 12.0,
    "activeUsers": 12.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "9",
-   "sessions": 12.0,
-   "activeUsers": 11.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "23",
-   "sessions": 12.0,
-   "activeUsers": 11.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "22",
-   "sessions": 12.0,
-   "activeUsers": 10.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "12",
-   "sessions": 11.0,
-   "activeUsers": 10.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "17",
-   "sessions": 11.0,
-   "activeUsers": 11.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "18",
-   "sessions": 11.0,
-   "activeUsers": 10.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "21",
-   "sessions": 11.0,
-   "activeUsers": 8.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "0",
-   "sessions": 10.0,
-   "activeUsers": 7.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "23",
-   "sessions": 10.0,
-   "activeUsers": 9.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "21",
-   "sessions": 10.0,
-   "activeUsers": 9.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "23",
-   "sessions": 10.0,
-   "activeUsers": 9.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "20",
-   "sessions": 9.0,
-   "activeUsers": 7.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "22",
-   "sessions": 9.0,
-   "activeUsers": 7.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "1",
-   "sessions": 9.0,
-   "activeUsers": 5.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "8",
-   "sessions": 9.0,
-   "activeUsers": 6.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "0",
-   "sessions": 9.0,
-   "activeUsers": 6.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "10",
-   "sessions": 9.0,
-   "activeUsers": 9.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "8",
-   "sessions": 9.0,
-   "activeUsers": 9.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "0",
-   "sessions": 8.0,
-   "activeUsers": 5.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "8",
-   "sessions": 8.0,
-   "activeUsers": 8.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "18",
-   "sessions": 8.0,
-   "activeUsers": 7.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "20",
-   "sessions": 8.0,
-   "activeUsers": 8.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "22",
-   "sessions": 7.0,
-   "activeUsers": 7.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "11",
-   "sessions": 7.0,
-   "activeUsers": 6.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
-   "hour": "0",
-   "sessions": 7.0,
-   "activeUsers": 5.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
-   "hour": "10",
-   "sessions": 7.0,
-   "activeUsers": 5.0
   },
   {
    "dayOfWeekName": "Saturday",
    "hour": "13",
-   "sessions": 7.0,
-   "activeUsers": 5.0
+   "sessions": 11.0,
+   "activeUsers": 8.0
   },
   {
-   "dayOfWeekName": "Sunday",
-   "hour": "21",
-   "sessions": 7.0,
-   "activeUsers": 5.0
+   "dayOfWeekName": "Friday",
+   "hour": "8",
+   "sessions": 10.0,
+   "activeUsers": 10.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "8",
+   "sessions": 10.0,
+   "activeUsers": 7.0
   },
   {
    "dayOfWeekName": "Wednesday",
-   "hour": "0",
+   "hour": "19",
+   "sessions": 10.0,
+   "activeUsers": 10.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "18",
+   "sessions": 9.0,
+   "activeUsers": 8.0
+  },
+  {
+   "dayOfWeekName": "Saturday",
+   "hour": "10",
+   "sessions": 9.0,
+   "activeUsers": 7.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "17",
+   "sessions": 9.0,
+   "activeUsers": 9.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "9",
+   "sessions": 8.0,
+   "activeUsers": 7.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "20",
+   "sessions": 8.0,
+   "activeUsers": 7.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "11",
    "sessions": 7.0,
    "activeUsers": 6.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "18",
+   "sessions": 7.0,
+   "activeUsers": 6.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "19",
+   "sessions": 7.0,
+   "activeUsers": 6.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "20",
+   "sessions": 7.0,
+   "activeUsers": 6.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "8",
+   "sessions": 7.0,
+   "activeUsers": 7.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "20",
+   "sessions": 6.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "0",
+   "sessions": 6.0,
+   "activeUsers": 5.0
   },
   {
    "dayOfWeekName": "Monday",
@@ -2158,27 +2002,15 @@
   },
   {
    "dayOfWeekName": "Monday",
-   "hour": "18",
-   "sessions": 6.0,
-   "activeUsers": 5.0
-  },
-  {
-   "dayOfWeekName": "Monday",
    "hour": "8",
    "sessions": 6.0,
    "activeUsers": 4.0
   },
   {
    "dayOfWeekName": "Saturday",
-   "hour": "16",
-   "sessions": 6.0,
-   "activeUsers": 5.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
    "hour": "0",
    "sessions": 6.0,
-   "activeUsers": 6.0
+   "activeUsers": 4.0
   },
   {
    "dayOfWeekName": "Sunday",
@@ -2187,58 +2019,94 @@
    "activeUsers": 2.0
   },
   {
+   "dayOfWeekName": "Thursday",
+   "hour": "2",
+   "sessions": 6.0,
+   "activeUsers": 4.0
+  },
+  {
    "dayOfWeekName": "Tuesday",
-   "hour": "8",
+   "hour": "18",
+   "sessions": 6.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "19",
+   "sessions": 6.0,
+   "activeUsers": 4.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "21",
+   "sessions": 6.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "21",
    "sessions": 6.0,
    "activeUsers": 5.0
   },
   {
    "dayOfWeekName": "Friday",
-   "hour": "18",
-   "sessions": 5.0,
-   "activeUsers": 5.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "23",
-   "sessions": 5.0,
-   "activeUsers": 5.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "9",
-   "sessions": 5.0,
-   "activeUsers": 4.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
    "hour": "19",
    "sessions": 5.0,
-   "activeUsers": 3.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "3",
-   "sessions": 5.0,
-   "activeUsers": 3.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "19",
-   "sessions": 4.0,
    "activeUsers": 4.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "2",
-   "sessions": 4.0,
-   "activeUsers": 3.0
   },
   {
    "dayOfWeekName": "Saturday",
-   "hour": "1",
+   "hour": "15",
+   "sessions": 5.0,
+   "activeUsers": 4.0
+  },
+  {
+   "dayOfWeekName": "Saturday",
+   "hour": "16",
+   "sessions": 5.0,
+   "activeUsers": 4.0
+  },
+  {
+   "dayOfWeekName": "Saturday",
+   "hour": "9",
+   "sessions": 5.0,
+   "activeUsers": 5.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "14",
+   "sessions": 5.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "17",
+   "sessions": 5.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "18",
+   "sessions": 5.0,
+   "activeUsers": 4.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "22",
+   "sessions": 5.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "0",
    "sessions": 4.0,
    "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "22",
+   "sessions": 4.0,
+   "activeUsers": 4.0
   },
   {
    "dayOfWeekName": "Saturday",
@@ -2248,32 +2116,68 @@
   },
   {
    "dayOfWeekName": "Saturday",
-   "hour": "20",
+   "hour": "22",
    "sessions": 4.0,
    "activeUsers": 3.0
   },
   {
-   "dayOfWeekName": "Saturday",
-   "hour": "7",
-   "sessions": 4.0,
-   "activeUsers": 3.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
-   "hour": "9",
+   "dayOfWeekName": "Sunday",
+   "hour": "0",
    "sessions": 4.0,
    "activeUsers": 4.0
   },
   {
    "dayOfWeekName": "Sunday",
-   "hour": "5",
+   "hour": "15",
+   "sessions": 4.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "0",
    "sessions": 4.0,
    "activeUsers": 3.0
   },
   {
    "dayOfWeekName": "Thursday",
-   "hour": "2",
+   "hour": "22",
    "sessions": 4.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "0",
+   "sessions": 4.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "9",
+   "sessions": 4.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "20",
+   "sessions": 4.0,
+   "activeUsers": 4.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "22",
+   "sessions": 4.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "23",
+   "sessions": 4.0,
+   "activeUsers": 4.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "23",
+   "sessions": 3.0,
    "activeUsers": 3.0
   },
   {
@@ -2284,15 +2188,15 @@
   },
   {
    "dayOfWeekName": "Monday",
-   "hour": "4",
-   "sessions": 3.0,
-   "activeUsers": 1.0
-  },
-  {
-   "dayOfWeekName": "Monday",
    "hour": "7",
    "sessions": 3.0,
    "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Saturday",
+   "hour": "1",
+   "sessions": 3.0,
+   "activeUsers": 1.0
   },
   {
    "dayOfWeekName": "Saturday",
@@ -2302,21 +2206,9 @@
   },
   {
    "dayOfWeekName": "Saturday",
-   "hour": "15",
-   "sessions": 3.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
    "hour": "17",
    "sessions": 3.0,
    "activeUsers": 1.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
-   "hour": "18",
-   "sessions": 3.0,
-   "activeUsers": 2.0
   },
   {
    "dayOfWeekName": "Saturday",
@@ -2326,25 +2218,7 @@
   },
   {
    "dayOfWeekName": "Saturday",
-   "hour": "22",
-   "sessions": 3.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
-   "hour": "3",
-   "sessions": 3.0,
-   "activeUsers": 1.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
-   "hour": "4",
-   "sessions": 3.0,
-   "activeUsers": 3.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "1",
+   "hour": "21",
    "sessions": 3.0,
    "activeUsers": 2.0
   },
@@ -2356,39 +2230,33 @@
   },
   {
    "dayOfWeekName": "Sunday",
-   "hour": "14",
-   "sessions": 3.0,
-   "activeUsers": 1.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "16",
+   "hour": "11",
    "sessions": 3.0,
    "activeUsers": 2.0
   },
   {
    "dayOfWeekName": "Sunday",
-   "hour": "2",
+   "hour": "23",
    "sessions": 3.0,
    "activeUsers": 1.0
   },
   {
-   "dayOfWeekName": "Sunday",
-   "hour": "4",
+   "dayOfWeekName": "Thursday",
+   "hour": "1",
    "sessions": 3.0,
-   "activeUsers": 2.0
+   "activeUsers": 1.0
   },
   {
-   "dayOfWeekName": "Sunday",
-   "hour": "6",
+   "dayOfWeekName": "Thursday",
+   "hour": "21",
    "sessions": 3.0,
    "activeUsers": 3.0
   },
   {
-   "dayOfWeekName": "Sunday",
-   "hour": "7",
+   "dayOfWeekName": "Thursday",
+   "hour": "23",
    "sessions": 3.0,
-   "activeUsers": 2.0
+   "activeUsers": 3.0
   },
   {
    "dayOfWeekName": "Thursday",
@@ -2398,7 +2266,19 @@
   },
   {
    "dayOfWeekName": "Tuesday",
-   "hour": "9",
+   "hour": "23",
+   "sessions": 3.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Tuesday",
+   "hour": "6",
+   "sessions": 3.0,
+   "activeUsers": 3.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "0",
    "sessions": 3.0,
    "activeUsers": 2.0
   },
@@ -2415,10 +2295,10 @@
    "activeUsers": 3.0
   },
   {
-   "dayOfWeekName": "Wednesday",
-   "hour": "7",
-   "sessions": 3.0,
-   "activeUsers": 2.0
+   "dayOfWeekName": "Friday",
+   "hour": "1",
+   "sessions": 2.0,
+   "activeUsers": 1.0
   },
   {
    "dayOfWeekName": "Friday",
@@ -2427,144 +2307,162 @@
    "activeUsers": 2.0
   },
   {
-   "dayOfWeekName": "Friday",
-   "hour": "3",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "4",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "2",
+   "dayOfWeekName": "Saturday",
+   "hour": "11",
    "sessions": 2.0,
    "activeUsers": 1.0
   },
   {
    "dayOfWeekName": "Saturday",
-   "hour": "11",
+   "hour": "18",
    "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Saturday",
+   "hour": "20",
+   "sessions": 2.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Saturday",
+   "hour": "4",
+   "sessions": 2.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Saturday",
+   "hour": "5",
+   "sessions": 2.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Saturday",
+   "hour": "8",
+   "sessions": 2.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "1",
+   "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "18",
+   "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "2",
+   "sessions": 2.0,
+   "activeUsers": 0.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "21",
+   "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "3",
+   "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "4",
+   "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "4",
+   "sessions": 2.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Thursday",
+   "hour": "7",
+   "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "2",
+   "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "4",
+   "sessions": 2.0,
+   "activeUsers": 2.0
+  },
+  {
+   "dayOfWeekName": "Wednesday",
+   "hour": "7",
+   "sessions": 2.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "2",
+   "sessions": 1.0,
+   "activeUsers": 0.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "3",
+   "sessions": 1.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Friday",
+   "hour": "6",
+   "sessions": 1.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "3",
+   "sessions": 1.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "4",
+   "sessions": 1.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "5",
+   "sessions": 1.0,
+   "activeUsers": 0.0
+  },
+  {
+   "dayOfWeekName": "Monday",
+   "hour": "6",
+   "sessions": 1.0,
    "activeUsers": 1.0
   },
   {
    "dayOfWeekName": "Saturday",
    "hour": "19",
-   "sessions": 2.0,
-   "activeUsers": 1.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
-   "hour": "21",
-   "sessions": 2.0,
-   "activeUsers": 1.0
-  },
-  {
-   "dayOfWeekName": "Saturday",
-   "hour": "5",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "11",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Sunday",
-   "hour": "15",
-   "sessions": 2.0,
-   "activeUsers": 0.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "7",
-   "sessions": 2.0,
-   "activeUsers": 1.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "2",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "5",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "6",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Tuesday",
-   "hour": "7",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "2",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "3",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "4",
-   "sessions": 2.0,
-   "activeUsers": 2.0
-  },
-  {
-   "dayOfWeekName": "Wednesday",
-   "hour": "5",
-   "sessions": 2.0,
-   "activeUsers": 1.0
-  },
-  {
-   "dayOfWeekName": "Friday",
-   "hour": "1",
    "sessions": 1.0,
    "activeUsers": 1.0
   },
   {
-   "dayOfWeekName": "Friday",
-   "hour": "5",
-   "sessions": 1.0,
-   "activeUsers": 0.0
-  },
-  {
-   "dayOfWeekName": "Monday",
+   "dayOfWeekName": "Saturday",
    "hour": "3",
    "sessions": 1.0,
    "activeUsers": 1.0
   },
   {
-   "dayOfWeekName": "Monday",
-   "hour": "5",
-   "sessions": 1.0,
-   "activeUsers": 0.0
-  },
-  {
-   "dayOfWeekName": "Monday",
-   "hour": "6",
-   "sessions": 1.0,
-   "activeUsers": 1.0
-  },
-  {
    "dayOfWeekName": "Saturday",
    "hour": "6",
    "sessions": 1.0,
@@ -2572,7 +2470,7 @@
   },
   {
    "dayOfWeekName": "Saturday",
-   "hour": "8",
+   "hour": "7",
    "sessions": 1.0,
    "activeUsers": 1.0
   },
@@ -2584,13 +2482,31 @@
   },
   {
    "dayOfWeekName": "Sunday",
-   "hour": "8",
+   "hour": "16",
    "sessions": 1.0,
    "activeUsers": 1.0
   },
   {
-   "dayOfWeekName": "Thursday",
-   "hour": "4",
+   "dayOfWeekName": "Sunday",
+   "hour": "19",
+   "sessions": 1.0,
+   "activeUsers": 0.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "22",
+   "sessions": 1.0,
+   "activeUsers": 1.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "5",
+   "sessions": 1.0,
+   "activeUsers": 0.0
+  },
+  {
+   "dayOfWeekName": "Sunday",
+   "hour": "7",
    "sessions": 1.0,
    "activeUsers": 1.0
   },
@@ -2598,29 +2514,23 @@
    "dayOfWeekName": "Thursday",
    "hour": "5",
    "sessions": 1.0,
-   "activeUsers": 0.0
-  },
-  {
-   "dayOfWeekName": "Thursday",
-   "hour": "6",
-   "sessions": 1.0,
-   "activeUsers": 0.0
+   "activeUsers": 1.0
   },
   {
    "dayOfWeekName": "Tuesday",
-   "hour": "1",
+   "hour": "5",
    "sessions": 1.0,
    "activeUsers": 1.0
   },
   {
    "dayOfWeekName": "Tuesday",
-   "hour": "3",
+   "hour": "7",
    "sessions": 1.0,
    "activeUsers": 1.0
   },
   {
-   "dayOfWeekName": "Tuesday",
-   "hour": "4",
+   "dayOfWeekName": "Wednesday",
+   "hour": "5",
    "sessions": 1.0,
    "activeUsers": 1.0
   }
@@ -2630,77 +2540,77 @@
    "deviceCategory": "mobile",
    "operatingSystem": "iOS",
    "newVsReturning": "new",
-   "activeUsers": 418.0,
-   "sessions": 419.0,
-   "engagedSessions": 329.0
+   "activeUsers": 343.0,
+   "sessions": 343.0,
+   "engagedSessions": 258.0
   },
   {
    "deviceCategory": "mobile",
    "operatingSystem": "iOS",
    "newVsReturning": "returning",
-   "activeUsers": 242.0,
-   "sessions": 716.0,
-   "engagedSessions": 475.0
+   "activeUsers": 230.0,
+   "sessions": 739.0,
+   "engagedSessions": 486.0
   },
   {
    "deviceCategory": "mobile",
    "operatingSystem": "Android",
    "newVsReturning": "new",
-   "activeUsers": 64.0,
-   "sessions": 64.0,
-   "engagedSessions": 57.0
+   "activeUsers": 53.0,
+   "sessions": 53.0,
+   "engagedSessions": 45.0
   },
   {
    "deviceCategory": "mobile",
    "operatingSystem": "Android",
    "newVsReturning": "returning",
-   "activeUsers": 54.0,
-   "sessions": 165.0,
-   "engagedSessions": 117.0
+   "activeUsers": 53.0,
+   "sessions": 176.0,
+   "engagedSessions": 118.0
   },
   {
    "deviceCategory": "desktop",
    "operatingSystem": "Windows",
    "newVsReturning": "new",
-   "activeUsers": 25.0,
-   "sessions": 25.0,
-   "engagedSessions": 23.0
+   "activeUsers": 18.0,
+   "sessions": 18.0,
+   "engagedSessions": 15.0
   },
   {
    "deviceCategory": "desktop",
    "operatingSystem": "Windows",
    "newVsReturning": "returning",
    "activeUsers": 9.0,
-   "sessions": 27.0,
+   "sessions": 30.0,
    "engagedSessions": 14.0
+  },
+  {
+   "deviceCategory": "desktop",
+   "operatingSystem": "Macintosh",
+   "newVsReturning": "new",
+   "activeUsers": 8.0,
+   "sessions": 8.0,
+   "engagedSessions": 6.0
   },
   {
    "deviceCategory": "desktop",
    "operatingSystem": "Macintosh",
    "newVsReturning": "returning",
    "activeUsers": 6.0,
-   "sessions": 10.0,
-   "engagedSessions": 6.0
-  },
-  {
-   "deviceCategory": "desktop",
-   "operatingSystem": "Macintosh",
-   "newVsReturning": "new",
-   "activeUsers": 5.0,
-   "sessions": 5.0,
-   "engagedSessions": 5.0
+   "sessions": 14.0,
+   "engagedSessions": 8.0
   },
   {
    "deviceCategory": "tablet",
    "operatingSystem": "iOS",
    "newVsReturning": "returning",
    "activeUsers": 4.0,
-   "sessions": 19.0,
-   "engagedSessions": 14.0
+   "sessions": 18.0,
+   "engagedSessions": 12.0
   },
   {
-   "deviceCategory": "tablet",
-   "operatingSystem": "iOS",
+   "deviceCategory": "desktop",
+   "operatingSystem": "Linux",
    "newVsReturning": "new",
    "activeUsers": 1.0,
    "sessions": 1.0,
@@ -2719,7 +2629,7 @@
    "operatingSystem": "Android",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 17.0,
+   "sessions": 19.0,
    "engagedSessions": 2.0
   },
   {
@@ -2727,15 +2637,15 @@
    "operatingSystem": "iOS",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 132.0,
-   "engagedSessions": 8.0
+   "sessions": 122.0,
+   "engagedSessions": 9.0
   },
   {
    "deviceCategory": "tablet",
    "operatingSystem": "iOS",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 4.0,
+   "sessions": 1.0,
    "engagedSessions": 0.0
   }
  ],
@@ -2743,30 +2653,30 @@
   {
    "landingPage": "/",
    "newVsReturning": "returning",
-   "sessions": 905.0,
-   "engagedSessions": 624.0,
-   "activeUsers": 305.0
+   "sessions": 939.0,
+   "engagedSessions": 636.0,
+   "activeUsers": 294.0
   },
   {
    "landingPage": "/",
    "newVsReturning": "new",
-   "sessions": 514.0,
-   "engagedSessions": 416.0,
-   "activeUsers": 513.0
+   "sessions": 423.0,
+   "engagedSessions": 325.0,
+   "activeUsers": 422.0
   },
   {
    "landingPage": "/",
    "newVsReturning": "(not set)",
-   "sessions": 153.0,
-   "engagedSessions": 10.0,
+   "sessions": 142.0,
+   "engagedSessions": 11.0,
    "activeUsers": 0.0
   },
   {
    "landingPage": "(not set)",
    "newVsReturning": "returning",
-   "sessions": 33.0,
+   "sessions": 39.0,
    "engagedSessions": 1.0,
-   "activeUsers": 33.0
+   "activeUsers": 35.0
   },
   {
    "landingPage": "(not set)",
@@ -2778,127 +2688,12 @@
   {
    "landingPage": "(not set)",
    "newVsReturning": "new",
-   "sessions": 1.0,
+   "sessions": 2.0,
    "engagedSessions": 0.0,
-   "activeUsers": 1.0
+   "activeUsers": 2.0
   }
  ],
  "cohorts": {
-  "2026-11-02": {
-   "size": 29,
-   "days": {
-    "0": 29,
-    "6": 3,
-    "1": 2,
-    "7": 2,
-    "3": 1,
-    "4": 1,
-    "9": 1,
-    "11": 1,
-    "14": 1,
-    "2": 0
-   },
-   "scope": "app"
-  },
-  "2026-11-03": {
-   "size": 46,
-   "days": {
-    "0": 46,
-    "1": 3,
-    "2": 3,
-    "8": 2,
-    "9": 2,
-    "10": 2,
-    "14": 2,
-    "6": 1,
-    "13": 1,
-    "5": 0
-   },
-   "scope": "app"
-  },
-  "2026-11-04": {
-   "size": 41,
-   "days": {
-    "0": 41,
-    "1": 3,
-    "7": 3,
-    "4": 2,
-    "5": 2,
-    "8": 2,
-    "14": 2,
-    "2": 1,
-    "3": 1,
-    "9": 0,
-    "11": 0,
-    "13": 0
-   },
-   "scope": "app"
-  },
-  "2026-11-05": {
-   "size": 35,
-   "days": {
-    "0": 35,
-    "13": 4,
-    "14": 4,
-    "8": 2,
-    "11": 2,
-    "1": 1,
-    "2": 1,
-    "4": 1,
-    "5": 1,
-    "6": 1,
-    "7": 1,
-    "9": 1,
-    "3": 0
-   },
-   "scope": "app"
-  },
-  "2026-11-06": {
-   "size": 9,
-   "days": {
-    "0": 9,
-    "14": 4,
-    "7": 3,
-    "2": 2,
-    "11": 2,
-    "13": 2,
-    "1": 1,
-    "3": 1,
-    "5": 1,
-    "10": 1,
-    "12": 1
-   },
-   "scope": "app"
-  },
-  "2026-11-07": {
-   "size": 3,
-   "days": {
-    "0": 3,
-    "4": 2,
-    "6": 2,
-    "9": 2,
-    "11": 2,
-    "13": 2,
-    "1": 1,
-    "2": 1,
-    "3": 1,
-    "5": 1,
-    "7": 1,
-    "8": 1,
-    "10": 1,
-    "12": 1,
-    "14": 1
-   },
-   "scope": "app"
-  },
-  "2026-11-08": {
-   "size": 30,
-   "days": {
-    "0": 30,
-    "1": 2
-   },
-   "scope": "app"
-  },
   "2026-11-09": {
    "size": 29,
    "days": {
@@ -3000,6 +2795,7 @@
     "2": 2,
     "8": 2,
     "11": 2,
+    "14": 2,
     "5": 1,
     "7": 1,
     "9": 1,
@@ -3015,10 +2811,12 @@
     "1": 2,
     "3": 2,
     "7": 2,
+    "13": 2,
     "2": 1,
     "6": 1,
     "8": 1,
-    "9": 1
+    "9": 1,
+    "14": 1
    },
    "scope": "app"
   },
@@ -3028,9 +2826,11 @@
     "0": 30,
     "1": 2,
     "2": 2,
+    "14": 2,
     "3": 1,
     "5": 1,
     "7": 1,
+    "13": 1,
     "6": 0
    },
    "scope": "app"
@@ -3045,6 +2845,8 @@
     "4": 1,
     "6": 1,
     "7": 1,
+    "13": 1,
+    "14": 1,
     "5": 0,
     "8": 0
    },
@@ -3054,6 +2856,7 @@
    "size": 18,
    "days": {
     "0": 18,
+    "14": 2,
     "2": 1,
     "3": 1,
     "6": 1,
@@ -3086,10 +2889,15 @@
     "0": 14,
     "1": 2,
     "4": 2,
+    "7": 2,
     "2": 1,
     "3": 1,
+    "8": 1,
+    "10": 1,
+    "11": 1,
     "5": 0,
-    "6": 0
+    "6": 0,
+    "13": 0
    },
    "scope": "app"
   },
@@ -3100,7 +2908,8 @@
     "1": 3,
     "3": 2,
     "2": 1,
-    "4": 1
+    "4": 1,
+    "7": 1
    },
    "scope": "app"
   },
@@ -3110,7 +2919,11 @@
     "0": 15,
     "1": 1,
     "2": 1,
-    "4": 1
+    "4": 1,
+    "5": 1,
+    "6": 1,
+    "7": 1,
+    "9": 1
    },
    "scope": "app"
   },
@@ -3126,6 +2939,12 @@
    "days": {
     "0": 31,
     "1": 4,
+    "7": 3,
+    "3": 2,
+    "5": 2,
+    "6": 2,
+    "4": 1,
+    "8": 1,
     "2": 0
    },
    "scope": "app"
@@ -3134,6 +2953,67 @@
    "size": 10,
    "days": {
     "0": 10
+   },
+   "scope": "app"
+  },
+  "2026-11-29": {
+   "size": 6,
+   "days": {
+    "0": 6,
+    "5": 1
+   },
+   "scope": "app"
+  },
+  "2026-11-30": {
+   "size": 11,
+   "days": {
+    "0": 11,
+    "3": 1,
+    "4": 1
+   },
+   "scope": "app"
+  },
+  "2026-12-01": {
+   "size": 27,
+   "days": {
+    "0": 27,
+    "1": 3,
+    "4": 1,
+    "2": 0,
+    "5": 0
+   },
+   "scope": "app"
+  },
+  "2026-12-02": {
+   "size": 17,
+   "days": {
+    "0": 17,
+    "2": 2,
+    "1": 1
+   },
+   "scope": "app"
+  },
+  "2026-12-03": {
+   "size": 26,
+   "days": {
+    "0": 26,
+    "1": 1,
+    "2": 1
+   },
+   "scope": "app"
+  },
+  "2026-12-04": {
+   "size": 15,
+   "days": {
+    "0": 15,
+    "2": 0
+   },
+   "scope": "app"
+  },
+  "2026-12-05": {
+   "size": 4,
+   "days": {
+    "0": 4
    },
    "scope": "app"
   }
