@@ -380,6 +380,10 @@ RoomRadar を引き継ぐ人・一緒に運営する人のための1枚。**「�
 
 ## 4.12 Instagram 週次の記録と振り返り（2026-11-18〜）
 
+**2026-12-09：記録が積み上がっていなかったのを直した。** 11/18〜12/07 は、取るたびに `data/instagram_post_snapshots.json` と `data/instagram_history.json` が「その日の分だけ」になっていた（ファイルを書き込み用に開いたあとで前の中身を読んでいたため、空を読んでいた）。`write_outputs()` で先に読むように直し、テスト（`test_main_keeps_the_records_of_earlier_runs`）を足した。消えていた分は main の履歴（毎回のコミットに、その日の分が丸ごと残っていた）から戻した：投稿ごとの記録 6回・199行、アカウントの推移 23行（2026-06〜08 の古い集計も）。同じことが起きたら、`git log origin/main -- data/instagram_post_snapshots.json` の各コミットの中身を日付と投稿 ID で重ねれば戻せる（浅い clone のときは `git fetch --filter=blob:none --shallow-since=<日付> origin main` で履歴を取る）。
+
+**週の記録に「うち Instagram から」を足した（2026-12-09）**：紹介ページへの訪問のうち、参照元が Instagram（プロフィールのリンク。Instagram が `utm_source=ig` を付ける）の回数。`data/ga4_weekly.md` の列。投稿した週に実際に何回来たかを見る。過去の週は次に動いたときに書き足す。
+
 投稿の数字を集めて、伸びた投稿や傾向を見つけ、次の投稿に生かす「改善のサイクル」の仕組み（2026-11-18 運営の依頼で再開）。
 
 **経緯**

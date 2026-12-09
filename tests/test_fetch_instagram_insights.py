@@ -221,6 +221,29 @@ class MainTest(unittest.TestCase):
         # トークンは URL の外（params）で渡し、ログに出さない
         self.assertTrue(all("TOKEN" not in c[0] and "T" == c[1]["access_token"] for c in fake.calls))
 
+    def test_main_keeps_the_records_of_earlier_runs(self):
+        """記録は積み上げる。2026-11-18〜12-07 は、ファイルを開いてから読んでいたため、毎回その日の分だけになっていた"""
+        fake = FakeGraph([[media("c", "2026-11-17T11:59:23+0000", "CAROUSEL_ALBUM", children=3)]],
+                         insights={"c": {"views": 200, "reach": 100}}, account_metrics={"reach": 800})
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.multiple(fi, DATA_DIR=d, POSTS_FILE=os.path.join(d, "p.json"),
+                                    SNAPSHOT_FILE=os.path.join(d, "s.json"), HISTORY_FILE=os.path.join(d, "h.json"),
+                                    REPORT_FILE=os.path.join(d, "r.md")), \
+                mock.patch.object(fi, "requests", fake), \
+                mock.patch.dict(os.environ, {"IG_ACCESS_TOKEN": "T", "IG_ACCOUNT_ID": "acc", "GITHUB_STEP_SUMMARY": ""}):
+            Path(d, "s.json").write_text(json.dumps([{"date": "2026-11-01", "id": "c", "age_days": 1.0, "reach": 40}]),
+                                         encoding="utf-8")
+            Path(d, "h.json").write_text(json.dumps([{"date": "2026-08-13", "followers_count": 27},
+                                                     {"date": "2026-11-01", "followers_count": 40}]), encoding="utf-8")
+            fi.main()
+            fi.main()                                                      # 同じ日に取り直しても、増えも減りもしない
+            snaps = json.loads(read(os.path.join(d, "s.json")))
+            hist = json.loads(read(os.path.join(d, "h.json")))
+        self.assertEqual([s["date"] for s in snaps][0], "2026-11-01")
+        self.assertEqual(len(snaps), 2)
+        self.assertEqual([h["date"] for h in hist][:2], ["2026-08-13", "2026-11-01"])
+        self.assertEqual(len(hist), 3)
+
     def test_main_needs_secrets(self):
         with mock.patch.dict(os.environ, {"IG_ACCESS_TOKEN": "", "IG_ACCOUNT_ID": ""}), \
                 self.assertRaises(SystemExit):

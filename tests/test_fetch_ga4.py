@@ -34,6 +34,7 @@ class WeekTests(unittest.TestCase):
                   "lp": z, "events": {}}]
         md = g.to_markdown(weeks)
         self.assertIn("| 2026-10-05〜10-11 | 8 | 10 | — | — | 4 |", md)
+        self.assertIn("| 0 | 0 | — | 0 |", md)                       # LP 利用者・LP 訪問・うち Instagram から（まだ無い週）・意見箱
         self.assertIn("| 2026-10-12〜10-18 | 12 | 15 | +50% | — | 0 |", md)
 
     def test_markdown_shows_results_viewed_next_to_search_button(self):
@@ -63,6 +64,22 @@ class WeekTests(unittest.TestCase):
         self.assertNotIn("results_view", weeks[0]["events"])
         self.assertEqual(weeks[1]["events"], {"search": 201, "results_view": 700})   # ほかの数字は変えない
         self.assertEqual(weeks[2]["events"]["results_view"], 640)
+
+    def test_visits_from_instagram_to_the_lp(self):
+        """投稿した週に、Instagram から紹介ページへ実際に何回来たかを並べて見る（2026-12-09）"""
+        rows = [([g.HOSTS["lp"], "ig"], ["30"]), ([g.HOSTS["lp"], "l.instagram.com"], ["4"]),
+                ([g.HOSTS["lp"], "(direct)"], ["150"]), ([g.HOSTS["app"], "ig"], ["9"]),      # アプリに直接来た分は数えない
+                ([g.HOSTS["lp"], "google"], ["7"])]
+        self.assertEqual(g.from_instagram(rows), 34)
+        z = {"users": 1, "sessions": 2, "page_views": 3}
+        weeks = [{"week_start": "2026-11-23", "week_end": "2026-11-29", "app": dict(z), "lp": dict(z), "events": {}},
+                 {"week_start": "2026-11-30", "week_end": "2026-12-06", "app": dict(z),
+                  "lp": {**z, "sessions": 177, "from_instagram": 31}, "events": {}}]
+        self.assertEqual(g.backfill_from_instagram(weeks, g.FROM_INSTAGRAM_SINCE, lambda s, e: 40), 1)
+        self.assertEqual((weeks[0]["lp"]["from_instagram"], weeks[1]["lp"]["from_instagram"]), (40, 31))
+        md = g.to_markdown(weeks)
+        self.assertIn("| LP 訪問 | うち Instagram から |", md)
+        self.assertIn("| 1 | 177 | 31 | 0 |", md)
 
 
 class PurposeTests(unittest.TestCase):

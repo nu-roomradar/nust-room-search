@@ -50,6 +50,10 @@ EVENTS = (["search", "results_view", "report_room", "report_cancel", "reserve_ro
 # 2026-11-12（v2.6.0）に「開いたらすぐ結果」の画面にしてから、検索ボタン（search）の回数は 201 → 57 に減って見えるが、
 # 訪問は減っていない。使われ方を見る数字はこちらにする（2026-12-09）。送りはじめたのは 2026-11-09
 RESULTS_VIEW_SINCE = datetime.date(2026, 11, 9)
+# Instagram から紹介ページ（LP）に来た訪問。プロフィールのリンクは Instagram が utm_source=ig を付けるので、参照元 ig で数えられる。
+# 投稿した週に、実際に何回来たかを並べて見るため（/instagram-review。2026-12-09）
+INSTAGRAM_SOURCES = {"ig", "instagram", "instagram.com", "l.instagram.com"}
+FROM_INSTAGRAM_SINCE = datetime.date(2026, 9, 7)
 # 「実は使われていた」報告は、報告（report_room）から取り消し（report_cancel）を引いて数える。
 # 取り消しと、報告の曜日・時限（search_day・search_period）は 2026-10-26 から送っている
 REPORT_SIGN = {"report_room": 1, "report_cancel": -1}
@@ -173,6 +177,18 @@ def backfill_event(weeks, key, since, fetch):
     return n
 
 
+def backfill_from_instagram(weeks, since, fetch):
+    """過去の週に「Instagram から紹介ページに来た訪問」を足す。fetch(start, end) はその数だけを返す。足した週の数を返す"""
+    n = 0
+    for w in weeks:
+        start = datetime.date.fromisoformat(w["week_start"])
+        if "from_instagram" in w["lp"] or start < since:
+            continue
+        w["lp"]["from_instagram"] = fetch(start, datetime.date.fromisoformat(w["week_end"]))
+        n += 1
+    return n
+
+
 def fmt_change(cur, prev):
     if not prev:
         return "—"
@@ -186,15 +202,16 @@ def to_markdown(weeks, report_rooms=None, slots=None, hotspots=None):
              "「使われていた」報告は、取り消された分を引いた数（取り消しは 2026-10-26 から数えている）。",
              "「結果を見た」は、空き教室の一覧が出た回数（開いてすぐ出る分を含む。2026-11-09 から数えている）。"
              "「検索ボタン」は、条件を変えて自分で検索を押した回数。2026-11-12 に「開いたらすぐ結果」の画面にしたので、"
-             "それ以降は減って見える。使われ方は「結果を見た」で見る。", "",
-             "| 週（月〜日） | アプリ 利用者 | アプリ 訪問 | 前週比 | 結果を見た | 検索ボタン | 「使われていた」報告 | LP 利用者 | LP 訪問 | 意見箱 |",
-             "|---|---|---|---|---|---|---|---|---|---|"]
+             "それ以降は減って見える。使われ方は「結果を見た」で見る。",
+             "「うち Instagram から」は、LP 訪問のうち Instagram のプロフィールのリンクなどから来た回数。", "",
+             "| 週（月〜日） | アプリ 利用者 | アプリ 訪問 | 前週比 | 結果を見た | 検索ボタン | 「使われていた」報告 | LP 利用者 | LP 訪問 | うち Instagram から | 意見箱 |",
+             "|---|---|---|---|---|---|---|---|---|---|---|"]
     prev = None
     for w in weeks:
         a, l, e = w["app"], w["lp"], w["events"]
         lines.append(f"| {w['week_start']}〜{w['week_end'][5:]} | {a['users']} | {a['sessions']} | "
                      f"{fmt_change(a['sessions'], prev)} | {e.get('results_view', '—')} | {e.get('search', 0)} | {net_reports(e)} | "
-                     f"{l['users']} | {l['sessions']} | {e.get('feedback_submit', 0)} |")
+                     f"{l['users']} | {l['sessions']} | {l.get('from_instagram', '—')} | {e.get('feedback_submit', 0)} |")
         prev = a["sessions"]
     asked = [w for w in weeks if any(w["events"].get(k, 0) for k in PURPOSE_EVENTS + ["purpose_skip"])]
     if asked:
@@ -266,7 +283,18 @@ def fetch_week(client, prop, start, end):
         w[key] = {"users": int(m[0]), "sessions": int(m[1]), "page_views": int(m[2])} if m else dict(zero)
     ev = {d[0]: int(m[0]) for d, m in report(client, prop, ["eventName"], ["eventCount"], start, end)}
     w["events"] = {k: ev.get(k, 0) for k in EVENTS}
+    w["lp"]["from_instagram"] = fetch_from_instagram(client, prop, start, end)
     return w
+
+
+def from_instagram(rows, host=None):
+    """紹介ページへの訪問のうち、Instagram から来た回数。rows = [([ホスト名, 参照元], [訪問]), ...]"""
+    host = host or HOSTS["lp"]
+    return sum(int(m[0]) for (h, source), m in rows if h == host and source.lower() in INSTAGRAM_SOURCES)
+
+
+def fetch_from_instagram(client, prop, start, end):
+    return from_instagram(report(client, prop, ["hostName", "sessionSource"], ["sessions"], start, end, limit=500))
 
 
 DAY_METRICS = ["activeUsers", "newUsers", "screenPageViews", "sessions"]
@@ -475,6 +503,9 @@ def main(argv=None):
     filled = backfill_event(weeks, "results_view", RESULTS_VIEW_SINCE, lambda s, e: fetch_week(client, prop, s, e))
     if filled:
         print(f"[INFO] 過去の {filled} 週に「結果を見た」（results_view）の数を足しました")
+    filled = backfill_from_instagram(weeks, FROM_INSTAGRAM_SINCE, lambda s, e: fetch_from_instagram(client, prop, s, e))
+    if filled:
+        print(f"[INFO] 過去の {filled} 週に「Instagram から紹介ページに来た訪問」を足しました")
     history, breakdown = fetch_dashboard(client, prop, today)
 
     os.makedirs(DATA_DIR, exist_ok=True)
