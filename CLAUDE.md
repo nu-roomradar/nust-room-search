@@ -1,6 +1,6 @@
 # RoomRadar — プロジェクト指示
 
-日本大学理工学部の空き教室検索サービス。学生開発・**試験運用中のサービスで、大学公式ではない**（自主創造プロジェクトの一環）。ユーザーとのやり取りは日本語で行う。運営者は iPad から Claude Code on the web だけを使う（ローカル端末・gh CLI は無い。GitHub の操作は GitHub MCP ツールで行う）。
+日本大学理工学部の空き教室検索サービス。学生開発・**試験運用中のサービスで、大学公式ではない**（自主創造プロジェクトの一環）。ユーザーとのやり取りは日本語で行う。運営者は iPad から Claude Code on the web だけを使う（ローカル端末は無い。GitHub の操作は `gh api`（REST）で行う。組み込みの GitHub MCP ツールは 2026-12 に廃止された。`gh api` が 403「GitHub access to this repository is not enabled」になるセッションでは Actions・Issue を見られないので、黙って飛ばさず運営者に伝える。main の状態は `git fetch origin main` で見られる）。
 
 ## 構成と配信先
 

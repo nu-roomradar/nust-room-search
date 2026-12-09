@@ -14,7 +14,10 @@
     "ask": [
       "Bash(python scripts/post_to_instagram.py *)",
       "Bash(python3 scripts/post_to_instagram.py *)",
-      "mcp__github__actions_run_trigger"
+      "mcp__github__actions_run_trigger",
+      "Bash(gh api *dispatches*)",
+      "Bash(gh api *rerun*)",
+      "Bash(gh workflow run*)"
     ],
     "allow": [
       "Bash",
