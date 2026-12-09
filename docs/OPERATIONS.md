@@ -144,6 +144,8 @@ RoomRadar を引き継ぐ人・一緒に運営する人のための1枚。**「�
 `.github/workflows/ga4-weekly.yml` が毎週月曜 6:07 JST に `scripts/fetch_ga4_metrics.py` を回し、直前の1週（月〜日）の利用状況を `data/ga4_weekly.md`（表）と `data/ga4_weekly.json` に追記する。アプリと LP はドメインが別なので分けて記録する。ダッシュボード用の `data/ga4_history.json`・`ga4_breakdown.json`（直近28日）も更新する。
 2026-08 までの取得が毎回失敗していたのは、下の Secrets が未設定だったため。
 
+**「結果を見た」と「検索ボタン」（2026-12-09）**：2026-11-12（v2.6.0）に「開いたらすぐ結果」の画面にしてから、検索ボタン（`search`）の回数は週 201 → 57 に減って見えるが、訪問は減っていない。使われ方は、空き教室の一覧が出た回数（`results_view`。開いてすぐ出る分を含む。2026-11-09 から送っている）で見る。週の表には両方を並べる。`results_view` が入っていない過去の週（11/09 以降）は、次に動いたときにその数だけを取って書き足す（ほかの数字は変えない）。
+
 **最初の設定（運営者の作業・1回だけ。iPad は Safari の「デスクトップ用Webサイトを表示」で）**
 1. https://console.cloud.google.com/ でプロジェクトを作る（名前は roomradar など）。
 2. 「API とサービス」→「ライブラリ」で **Google Analytics Data API** を有効にする。
