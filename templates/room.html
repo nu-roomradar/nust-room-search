@@ -71,6 +71,11 @@
                 <span class="subj">{{ cell.names[0] }}</span>{% if cell.names|length > 1 %}<span class="more">他{{ cell.names|length - 1 }}</span>{% endif %}
                 {% if cell.biweekly %}<span class="bw-tag">隔週</span>{% endif %}
             </td>
+            {% elif (d, p) in used %}
+            <td class="busy used{% if d == today %} today{% endif %}{% if is_now %} now{% endif %}"
+                tabindex="0" role="button" data-slot="{{ d }}{{ p }}限" data-detail="授業以外で使われます（今日と明日のぶんだけ分かります）">
+                {% if is_now %}<span class="now-tag">いま</span>{% endif %}<span class="subj">使用あり</span>
+            </td>
             {% else %}
             <td class="free{% if d == today %} today{% endif %}{% if is_now %} now{% endif %}"
                 tabindex="0" role="button" data-slot="{{ d }}{{ p }}限" data-detail="時間割上は空き">
@@ -89,6 +94,7 @@
         <span><i class="lg free"></i>空き</span>
         <span><i class="lg busy"></i>授業あり</span>
         <span><i class="lg biweekly"></i>隔週（週によっては空き）</span>
+        {% if show_used %}<span><i class="lg used"></i>使用あり（授業以外。今日と明日だけ）</span>{% endif %}
     </div>
 
     <div class="disclaimer">

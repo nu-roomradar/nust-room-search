@@ -136,7 +136,7 @@
 
   <section id="weekly">
     <h2>週ごとの利用</h2>
-    <p class="desc">検索アプリの訪問回数の推移です。紹介ページと検索アプリはドメインが別なので、合計はしていません。利用者数は端末・ブラウザの数で、人数ではありません。</p>
+    <p class="desc">検索アプリの訪問回数の推移です。紹介ページと検索アプリはドメインが別なので、合計はしていません。利用者数は端末・ブラウザの数で、人数ではありません。「一覧を見た」は空き教室の一覧が出た回数（開いてすぐ出る分を含みます。11/9 から数えています）、「検索ボタン」は条件を変えて自分で検索を押した回数です。</p>
     <div class="card"><div class="chart"><canvas id="weeklyChart" aria-label="週ごとの検索アプリの訪問回数"></canvas></div></div>
     <div class="card table-scroll" style="margin-top:12px"><table class="t num" id="weekly-table"></table></div>
     <p class="hint">表は横にスクロールできます →</p>
@@ -220,7 +220,7 @@
     </div>
   </section>
 
-  <footer>© 2026 RoomRadar <span class="ver">v2.11.0</span> ／ 本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。大学が公式に提供するサービスではありません。</footer>
+  <footer>© 2026 RoomRadar <span class="ver">v2.11.1</span> ／ 本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。大学が公式に提供するサービスではありません。</footer>
 </div>
 
 <script>
@@ -298,7 +298,10 @@ const BLUE = '#2563eb', BLUE_SOFT = 'rgba(37,99,235,0.35)', GRAY = '#94a3b8';
     const cards = [
       {label:'検索アプリの訪問', unit:'回', v:cur.app.sessions, pv:p && p.app.sessions, main:true},
       {label:'検索アプリの利用者', unit:'台', v:cur.app.users, pv:p && p.app.users},
-      {label:'検索の回数', unit:'回', v:e.search, pv:p && pe.search},
+      // 2026-11-12 に「開いたらすぐ結果」の画面にしてから、検索ボタンの回数は減って見える。一覧が出た回数（results_view）があればそちらを出す
+      e.results_view != null
+        ? {label:'空き教室の一覧を見た', unit:'回', v:e.results_view, pv:p && pe.results_view}
+        : {label:'検索ボタンを押した', unit:'回', v:e.search, pv:p && pe.search},
       {label:'「実は使われていた」報告', unit:'件', v:netR(e), pv:p && netR(pe)},
       {label:'紹介ページの訪問', unit:'回', v:cur.lp.sessions, pv:p && p.lp.sessions},
       {label:'意見箱の送信', unit:'件', v:e.feedback_submit, pv:p && pe.feedback_submit},
@@ -327,10 +330,10 @@ const BLUE = '#2563eb', BLUE_SOFT = 'rgba(37,99,235,0.35)', GRAY = '#94a3b8';
     const rows = weeks.slice().reverse().map((w, i) => {
       const e = w.events || {};
       return `<tr class="${i === 0 ? 'latest' : ''}"><td>${esc(weekLabel(w))}</td>
-        <td>${fmt(w.app.sessions)}</td><td>${fmt(w.app.users)}</td><td>${fmt(e.search)}</td><td>${fmt(netR(e))}</td>
+        <td>${fmt(w.app.sessions)}</td><td>${fmt(w.app.users)}</td><td>${fmt(e.results_view)}</td><td>${fmt(e.search)}</td><td>${fmt(netR(e))}</td>
         <td>${fmt(w.lp.sessions)}</td><td>${fmt(w.lp.users)}</td><td>${fmt(e.feedback_submit)}</td></tr>`;
     }).join('');
-    $('weekly-table').innerHTML = `<tr><th>週（月〜日）</th><th>アプリ 訪問</th><th>アプリ 利用者</th><th>検索</th>
+    $('weekly-table').innerHTML = `<tr><th>週（月〜日）</th><th>アプリ 訪問</th><th>アプリ 利用者</th><th>一覧を見た</th><th>検索ボタン</th>
       <th>報告</th><th>紹介ページ 訪問</th><th>紹介ページ 利用者</th><th>意見箱</th></tr>` + rows;
   }
 

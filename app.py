@@ -488,6 +488,19 @@ def api_report_cancel():
     return jsonify({'ok': deleted > 0})
 
 
+@app.route('/healthz')
+def healthz():
+    """運用の確認用。授業以外の使用の読み取りが生きているかを1語で返す（off / loading / ok / stale）。
+    読み取りが止まると、検索は黙って時間割だけの表示に戻る。気づけるように、週のヘルスチェックがここを見る。
+    中身・読み取り先・失敗の理由は出さない（2026-12-09）"""
+    if school_bookings.enabled():
+        # 起きたばかりのときは、ここで読み取りを始めさせる（検索と同じ入口）
+        school_bookings.booked_rooms(datetime.datetime.now(JST).date(), PERIODS, known_room_keys())
+    resp = jsonify({'ok': True, 'use_schedule': school_bookings.health()})
+    resp.headers['Cache-Control'] = 'no-store'
+    return resp
+
+
 def upcoming_period(now):
     """いまの授業時限。休み時間なら次の時限。1限の前も1限を返す。最終時限の後は None。"""
     c_time = now.strftime("%H:%M")
@@ -861,13 +874,32 @@ def room_week(name):
     c_time = now.strftime("%H:%M")
     now_period = next((p for p, (s, e) in PERIODS.items() if s <= c_time <= e), None) if today else None
 
-    free_count = sum(1 for d in WEEK_DAYS for p in PERIODS if (d, p) not in grid)
+    # 授業以外の使用（school_bookings.py）。分かるのは今日と明日のぶんだけなので、その2日の、まだ終わっていない
+    # コマにだけ「使用あり」を出す。検索では空きから外れるのに、この表では「空き」に見える食い違いをなくす（2026-12-09）。
+    # 出すのは「使用あり」の一言だけ（だれが・何に、は持っていない）
+    used = set()
+    show_used = school_bookings.enabled() and is_current_view(year, term)
+    if show_used:
+        key, by_date = normalize_room(name), {}
+        for d in WEEK_DAYS:
+            for p in PERIODS:
+                if (d, p) in grid:
+                    continue
+                date = period_end_dt(d, p).date()
+                if (date - now.date()).days > 1:
+                    continue
+                if date not in by_date:
+                    by_date[date] = school_bookings.booked_rooms(date, PERIODS, known_room_keys())
+                if key in by_date[date].get(p, ()):
+                    used.add((d, p))
+
+    free_count = sum(1 for d in WEEK_DAYS for p in PERIODS if (d, p) not in grid and (d, p) not in used)
     return render_template(
         'room.html', room=name, building=room["building"],
         building_cls=BUILDING_CLASS.get(room["building"], ""), grid=grid,
         days=WEEK_DAYS, periods=PERIODS, year=year, term=term,
         available_years=available_years, available_terms=VALID_TERMS, room_list=rooms,
-        today=today, now_period=now_period, free_count=free_count,
+        today=today, now_period=now_period, free_count=free_count, used=used, show_used=show_used,
         total_slots=len(WEEK_DAYS) * len(PERIODS), asset_version=ASSET_VERSION,
     )
 

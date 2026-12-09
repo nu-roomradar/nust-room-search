@@ -100,6 +100,48 @@ class UrlCheckTests(unittest.TestCase):
         self.assertEqual(res.problems, [])
 
 
+class UseScheduleCheckTests(unittest.TestCase):
+    """授業以外の使用の読み取りが止まったら気づく（アプリの /healthz を見る。2026-12-09）"""
+
+    def check(self, *responses):
+        res = hc.Result()
+        with mock.patch("ops_healthcheck.requests.get", side_effect=list(responses)) as g:
+            hc.check_use_schedule(res, sleep=lambda s: None)
+        return res, g
+
+    def test_ok(self):
+        res, g = self.check(FakeResponse(200, json_data={"ok": True, "use_schedule": "ok"}))
+        self.assertEqual(res.problems, [])
+        self.assertTrue(any("動いています" in x for x in res.ok))
+        self.assertTrue(g.call_args.args[0].endswith("/healthz"))
+
+    def test_stale_is_a_problem_and_says_nothing_about_the_source(self):
+        res, _ = self.check(FakeResponse(200, json_data={"ok": True, "use_schedule": "stale"}))
+        self.assertEqual(len(res.problems), 1)
+        title, detail = res.problems[0]
+        self.assertIn("止まっています", title)
+        for word in ("予約", "http", "ID", "パスワード"):      # Issue は公開の場に出る
+            self.assertNotIn(word, title + detail.replace("docs/OPERATIONS.md", ""))
+
+    def test_off_is_only_a_note(self):
+        res, _ = self.check(FakeResponse(200, json_data={"ok": True, "use_schedule": "off"}))
+        self.assertEqual(res.problems, [])
+        self.assertTrue(any("止めてあります" in x for x in res.notes))
+
+    def test_loading_is_retried_then_ok(self):
+        res, g = self.check(FakeResponse(200, json_data={"use_schedule": "loading"}),
+                            FakeResponse(200, json_data={"use_schedule": "ok"}))
+        self.assertEqual(g.call_count, 2)
+        self.assertEqual(res.problems, [])
+
+    def test_missing_endpoint_is_not_a_problem(self):
+        # 反映の前（/healthz が無い）や、つながらないだけのときは異常にしない（応答なしは check_url が見ている）
+        res, g = self.check(FakeResponse(404, "nf"), FakeResponse(404, "nf"), hc.requests.ConnectionError())
+        self.assertEqual(g.call_count, 3)
+        self.assertEqual(res.problems, [])
+        self.assertTrue(any("確かめられませんでした" in x for x in res.notes))
+
+
 class ActionsCheckTests(unittest.TestCase):
     def test_no_failures(self):
         gh = FakeGitHub(runs=[run("CI", "success", "2026-09-07T00:00:00Z")])
