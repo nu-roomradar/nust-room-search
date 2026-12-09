@@ -67,6 +67,24 @@ class DecideTests(unittest.TestCase):
         self.assertTrue(rd.decide([], MON_10, force=True)[0])
 
 
+class AppFilesTests(unittest.TestCase):
+    def test_every_own_module_the_app_imports_counts_as_an_app_change(self):
+        """app.py が読み込む自前の部品（リポジトリ直下の .py）を変えたら、反映の対象になること。
+        room_scope.py が抜けていて、それだけを変えても本番に出ないところだった（2026-12-09）"""
+        import ast
+        tree = ast.parse((ROOT / "app.py").read_text(encoding="utf-8"))
+        names = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                names.update(a.name.split(".")[0] for a in node.names)
+            elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
+                names.add(node.module.split(".")[0])
+        own = {f"{n}.py" for n in names if (ROOT / f"{n}.py").exists()}
+        self.assertIn("room_scope.py", own)
+        self.assertEqual(own - rd.APP_FILES, set())
+        self.assertEqual(rd.app_changes(["room_scope.py", "docs/x.md"]), ["room_scope.py"])
+
+
 class WorkflowTests(unittest.TestCase):
     def setUp(self):
         self.text = (ROOT / ".github/workflows/render-deploy.yml").read_text(encoding="utf-8")

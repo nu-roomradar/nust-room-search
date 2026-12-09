@@ -24,7 +24,9 @@ import sys
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 # Render が動かしているもの（ビルドは requirements.txt、起動は app.py。app.py は schedule_final.db・templates・static を読む）
-APP_FILES = {"app.py", "school_bookings.py", "requirements.txt", "schedule_final.db"}
+# app.py が読み込む自前の部品は、ここに全部入れる（入れ忘れると、その部品だけを変えたときに反映されない。
+# room_scope.py が抜けていた。2026-12-09。tests/test_render_deploy.py が app.py の import と突き合わせる）
+APP_FILES = {"app.py", "school_bookings.py", "room_scope.py", "requirements.txt", "schedule_final.db"}
 APP_DIRS = ("templates/", "static/")
 # 授業のある時間。1限 9:00 〜 6限 20:30（app.py の PERIODS）。土曜にも授業がある。祝日は区別しない（夜に回るだけ）
 CLASS_DAYS = range(0, 6)
