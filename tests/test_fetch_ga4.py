@@ -33,8 +33,53 @@ class WeekTests(unittest.TestCase):
                  {"week_start": "2026-10-12", "week_end": "2026-10-18", "app": {**z, "users": 12, "sessions": 15},
                   "lp": z, "events": {}}]
         md = g.to_markdown(weeks)
-        self.assertIn("| 2026-10-05〜10-11 | 8 | 10 | — | 4 |", md)
-        self.assertIn("| 2026-10-12〜10-18 | 12 | 15 | +50% | 0 |", md)
+        self.assertIn("| 2026-10-05〜10-11 | 8 | 10 | — | — | 4 |", md)
+        self.assertIn("| 0 | 0 | — | 0 |", md)                       # LP 利用者・LP 訪問・うち Instagram から（まだ無い週）・意見箱
+        self.assertIn("| 2026-10-12〜10-18 | 12 | 15 | +50% | — | 0 |", md)
+
+    def test_markdown_shows_results_viewed_next_to_search_button(self):
+        """2026-11-12 に「開いたらすぐ結果」にしてから、検索ボタンの回数だけでは使われ方が分からない（2026-12-09）"""
+        z = {"users": 0, "sessions": 0, "page_views": 0}
+        weeks = [{"week_start": "2026-11-30", "week_end": "2026-12-06", "app": {**z, "users": 188, "sessions": 381},
+                  "lp": z, "events": {"search": 57, "results_view": 640}}]
+        md = g.to_markdown(weeks)
+        self.assertIn("| 結果を見た | 検索ボタン |", md)
+        self.assertIn("| 2026-11-30〜12-06 | 188 | 381 | — | 640 | 57 |", md)
+        self.assertIn("results_view", g.EVENTS)
+
+    def test_backfill_adds_only_the_missing_event_to_weeks_after_it_started(self):
+        z = {"users": 1, "sessions": 2, "page_views": 3}
+        weeks = [{"week_start": "2026-11-02", "week_end": "2026-11-08", "app": z, "lp": z, "events": {"search": 383}},
+                 {"week_start": "2026-11-09", "week_end": "2026-11-15", "app": z, "lp": z, "events": {"search": 201}},
+                 {"week_start": "2026-11-30", "week_end": "2026-12-06", "app": z, "lp": z,
+                  "events": {"search": 57, "results_view": 640}}]
+        asked = []
+
+        def fetch(start, end):
+            asked.append((str(start), str(end)))
+            return {"events": {"search": 999, "results_view": 700}}
+
+        self.assertEqual(g.backfill_event(weeks, "results_view", g.RESULTS_VIEW_SINCE, fetch), 1)
+        self.assertEqual(asked, [("2026-11-09", "2026-11-15")])            # 数えはじめる前の週と、もう入っている週は取り直さない
+        self.assertNotIn("results_view", weeks[0]["events"])
+        self.assertEqual(weeks[1]["events"], {"search": 201, "results_view": 700})   # ほかの数字は変えない
+        self.assertEqual(weeks[2]["events"]["results_view"], 640)
+
+    def test_visits_from_instagram_to_the_lp(self):
+        """投稿した週に、Instagram から紹介ページへ実際に何回来たかを並べて見る（2026-12-09）"""
+        rows = [([g.HOSTS["lp"], "ig"], ["30"]), ([g.HOSTS["lp"], "l.instagram.com"], ["4"]),
+                ([g.HOSTS["lp"], "(direct)"], ["150"]), ([g.HOSTS["app"], "ig"], ["9"]),      # アプリに直接来た分は数えない
+                ([g.HOSTS["lp"], "google"], ["7"])]
+        self.assertEqual(g.from_instagram(rows), 34)
+        z = {"users": 1, "sessions": 2, "page_views": 3}
+        weeks = [{"week_start": "2026-11-23", "week_end": "2026-11-29", "app": dict(z), "lp": dict(z), "events": {}},
+                 {"week_start": "2026-11-30", "week_end": "2026-12-06", "app": dict(z),
+                  "lp": {**z, "sessions": 177, "from_instagram": 31}, "events": {}}]
+        self.assertEqual(g.backfill_from_instagram(weeks, g.FROM_INSTAGRAM_SINCE, lambda s, e: 40), 1)
+        self.assertEqual((weeks[0]["lp"]["from_instagram"], weeks[1]["lp"]["from_instagram"]), (40, 31))
+        md = g.to_markdown(weeks)
+        self.assertIn("| LP 訪問 | うち Instagram から |", md)
+        self.assertIn("| 1 | 177 | 31 | 0 |", md)
 
 
 class PurposeTests(unittest.TestCase):
@@ -191,7 +236,7 @@ class ReportCancelAndSlotTests(unittest.TestCase):
         z = {"users": 0, "sessions": 0, "page_views": 0}
         weeks = [{"week_start": "2026-10-26", "week_end": "2026-11-01", "app": {**z, "users": 3, "sessions": 4},
                   "lp": z, "events": {"search": 9, "report_room": 5, "report_cancel": 2}}]
-        self.assertIn("| 2026-10-26〜11-01 | 3 | 4 | — | 9 | 3 |", g.to_markdown(weeks))
+        self.assertIn("| 2026-10-26〜11-01 | 3 | 4 | — | — | 9 | 3 |", g.to_markdown(weeks))
 
     def test_markdown_slot_grid_only_when_there_are_reports(self):
         slots = {d: [0] * 6 for d in "月火水木金土"}

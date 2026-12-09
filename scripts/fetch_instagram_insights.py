@@ -288,6 +288,24 @@ def render_report(posts, snapshot, notes, today):
     return "\n".join(lines)
 
 
+def write_outputs(posts, snapshot, notes, today):
+    """記録のファイルを書く。**これまでの記録は、ファイルを開く前に読んでおく。**
+    2026-11-18〜12-07 は `open(..., "w")` の中で読んでいたため、開いた時点で空になったファイルを読み、
+    毎回それまでの記録（日ごとの数字・アカウントの推移）を消して、その日の分だけにしていた（2026-12-09 に気づいて直し、
+    消えた分は main の履歴から戻した）"""
+    os.makedirs(DATA_DIR, exist_ok=True)
+    snapshots = merge_snapshots(load_json(SNAPSHOT_FILE, []), posts, today)
+    history = merge_history(load_json(HISTORY_FILE, []), snapshot)
+    with open(POSTS_FILE, "w", encoding="utf-8") as f:
+        json.dump({"updated": today, "notes": sorted(notes), "posts": posts}, f, ensure_ascii=False, indent=2)
+    with open(SNAPSHOT_FILE, "w", encoding="utf-8") as f:
+        json.dump(snapshots, f, ensure_ascii=False, indent=1)
+    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
+        json.dump(history, f, ensure_ascii=False, indent=2)
+    with open(REPORT_FILE, "w", encoding="utf-8") as f:
+        f.write(render_report(posts, snapshot, notes, today))
+
+
 def main():
     token = os.environ.get("IG_ACCESS_TOKEN")
     account_id = os.environ.get("IG_ACCOUNT_ID")
@@ -320,15 +338,7 @@ def main():
         if ms:
             print(f"[INFO] {KIND_JA.get(kind, kind)}では読めない数字: {', '.join(sorted(ms))}")
 
-    os.makedirs(DATA_DIR, exist_ok=True)
-    with open(POSTS_FILE, "w", encoding="utf-8") as f:
-        json.dump({"updated": today, "notes": sorted(notes), "posts": posts}, f, ensure_ascii=False, indent=2)
-    with open(SNAPSHOT_FILE, "w", encoding="utf-8") as f:
-        json.dump(merge_snapshots(load_json(SNAPSHOT_FILE, []), posts, today), f, ensure_ascii=False, indent=1)
-    with open(HISTORY_FILE, "w", encoding="utf-8") as f:
-        json.dump(merge_history(load_json(HISTORY_FILE, []), snapshot), f, ensure_ascii=False, indent=2)
-    with open(REPORT_FILE, "w", encoding="utf-8") as f:
-        f.write(render_report(posts, snapshot, notes, today))
+    write_outputs(posts, snapshot, notes, today)
 
     print(f"[INFO] 投稿 {len(posts)} 件、アカウント: {json.dumps(snapshot, ensure_ascii=False)}")
     for n in sorted(notes):

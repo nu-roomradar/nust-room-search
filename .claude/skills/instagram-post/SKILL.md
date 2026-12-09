@@ -8,7 +8,8 @@ argument-hint: "[feed|story|condolence|token] 投稿内容や相談の要点"
 # Instagram 投稿（GitHub Actions 経由）
 
 ## 前提
-- リポジトリは Organization `nu-roomradar` の `nust-room-search`（既定ブランチ `main`）。GitHub 操作は GitHub MCP ツールで行う（ローカル端末・gh CLI は無い）。セッションの `origin` が旧個人アカウントを指していても、URL・MCP の owner は `nu-roomradar` を使う。
+- リポジトリは Organization `nu-roomradar` の `nust-room-search`（既定ブランチ `main`）。GitHub 操作は `gh api`（REST）で行う（ローカル端末は無い。組み込みの GitHub MCP ツール `mcp__github__*` は 2026-12 に廃止。`gh pr`・`gh workflow` などの GraphQL を使う命令は通らない）。セッションの `origin` が旧個人アカウントを指していても、URL・`gh api` の owner は `nu-roomradar` を使う。
+- **`gh api` が 403（GitHub access to this repository is not enabled for this session）になるセッションでは、手順A〜E の起動と追跡ができない。** そのときは運営者に伝える（新しいチャットを `nu-roomradar/nust-room-search` で開くと使える見込み）。**予約投稿（手順F）は `git push` だけで動くので、そのセッションでも出せる。**下の `gh api` の書き方は 2026-12-09 に MCP の呼び出しから書き直したもので、403 のセッションで書いたため実際には試せていない。最初に使うときは、追跡の命令（読むだけ）から試す。
 - 投稿はすべて `.github/workflows/instagram-post.yml` を workflow_dispatch で実行する。実体は `scripts/post_to_instagram.py`（Graph API v21.0。`graph.instagram.com` → `graph.facebook.com` の順にホスト判定）。詳細は各スクリプトの docstring を参照。
 - secrets は `IG_ACCESS_TOKEN` / `IG_ACCOUNT_ID` の2つだけ。
 - **投稿は外部公開される操作。ワークフローを起動する前に、入力値一式をユーザーに提示して承認を得る。承認前に起動しない。**
@@ -32,18 +33,19 @@ argument-hint: "[feed|story|condolence|token] 投稿内容や相談の要点"
 2. `#日大生プロジェクト` は自主創造プロジェクトの規定で必須。`scripts/post_to_instagram.py` の `REQUIRED_TAGS` / `ensure_required_tags()` が無ければ自動付与する。**この機構を壊さない**（スクリプトを迂回して API を直接叩かない・タグを消さない）。ストーリーズはキャプション自体が無いので対象外。
 3. 仮予約は 2026-10 に廃止した。「予約」「確保」と書かない。船橋校舎はテスト運用の対象外なので、本文・ハッシュタグ（`#船橋キャンパス`）に入れない。
 4. 試験運用中で大学公式のサービスではない旨を入れる（誤認防止。文言は「本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。大学が公式に提供するサービスではありません。」。2026-10-22 に学生課が提案）。
+5. **「！」と絵文字をしっかり使う**（2026-12-07 運営「！もっと使っていいよ、あと絵文字。毎回キャプションでこの指摘をしている」）。最初の案から入れて出す。目安：見出しと呼びかけ・お礼の文は「！」で終える、ほぼ各段落に絵文字を1〜2個（文の終わりか頭）、全体で6〜10個くらい。説明口調の「。」だけが並ぶ硬い文にしない。入れない所：必須の表記（学生課の文言はそのまま）とハッシュタグの行。弔事（手順C）は絵文字も「！」も使わない。
 
 ## 手順A: フィード投稿（＋告知ストーリー生成）
 1. 画像（正方形）を `assets/instagram/` に置き、ユーザー確認のうえコミット・push する（`git config user.email noreply@anthropic.com && git config user.name Claude`）。push 済みならブランチは問わない（SHA で参照するため）。
 2. `image_url` は**ブランチ/コミットSHA固定の raw URL** `https://raw.githubusercontent.com/nu-roomradar/nust-room-search/<コミットSHA>/assets/instagram/<file>.png` を渡す。投稿前に `curl -sL "<URL>" | md5sum` と `md5sum <ローカルファイル>` を突き合わせ、キャッシュ齟齬がないか確認すると安全（raw.githubusercontent.com はこの環境から到達可。github.io / onrender.com は不可）。
 3. キャプションを上記規則で作り、`story_headline`（全角14文字程度）を決める。
 4. 入力値一式（post_type=feed, image_url, caption 全文, also_story=true, post_story=false, story_headline）をユーザーに提示し、承認を得る。
-5. 承認後に起動: `mcp__github__actions_run_trigger`（method=run_workflow, owner=nu-roomradar, repo=nust-room-search, workflow_id=instagram-post.yml, ref=main, inputs={…}）。
-6. 追跡: `mcp__github__actions_list`（list_workflow_runs, resource_id=instagram-post.yml）で run_id を得る → `mcp__github__actions_list`（list_workflow_jobs, resource_id=<run_id>）で job_id を得る → `mcp__github__get_job_logs`（job_id=<job_id>, return_content=true）。失敗時は `get_job_logs`（run_id=<run_id>, failed_only=true, return_content=true）。`get_job_logs` は job_id（単一ジョブ）か run_id+failed_only=true（失敗ジョブのみ）のどちらかが必須で、return_content=true だけでは成功ログを取れない。成功ログは `投稿完了！ メディアID: …`。
+5. 承認後に起動（確認が出る。`.claude/settings.json` の ask）: `gh api -X POST repos/nu-roomradar/nust-room-search/actions/workflows/instagram-post.yml/dispatches -f ref=main -f 'inputs[post_type]=feed' -f 'inputs[image_url]=<URL>' -f 'inputs[caption]=<全文>' -f 'inputs[also_story]=true' -f 'inputs[post_story]=false' -f 'inputs[story_headline]=<見出し>'`（値はすべて文字列。キャプションは改行ごと1つの `-f` に入れる）。
+6. 追跡: `gh api 'repos/nu-roomradar/nust-room-search/actions/workflows/instagram-post.yml/runs?per_page=3' --jq '.workflow_runs[] | {id,status,conclusion,created_at}'` で run_id を得る → `gh api repos/nu-roomradar/nust-room-search/actions/runs/<run_id>/jobs --jq '.jobs[] | {id,name,status,conclusion}'` で job_id を得る → `gh api repos/nu-roomradar/nust-room-search/actions/jobs/<job_id>/logs` でログを読む（失敗したジョブも同じ。`conclusion` が `failure` のジョブの id を入れる）。成功ログは `投稿完了！ メディアID: …`。
 7. also_story=true のとき、ワークフローは `scripts/make_story_promo.py` で `assets/instagram/auto/latest-story.png`（1080x1920）を生成し、成果物 `promo-story-preview` にアップロードしたうえで github-actions[bot] がそのファイルを `main` にコミット・push する（`data/*.json` と同様、手元と競合したら pull して新しい方を採用）。→ 手順B へ。
 
 ## 手順B: 告知ストーリーの確認と投稿
-1. **ストーリーは画像を目視確認してから投稿する。確認前に投稿しない。** github-actions[bot] は `main` にコミットするが、このセッションは `claude/…` 作業ブランチ上で動くため素の `git pull` では取得できないことがある。`main` の該当ファイルを明示的に取り込む: `git fetch origin main && git checkout FETCH_HEAD -- assets/instagram/auto/latest-story.png`、または `curl -sL https://raw.githubusercontent.com/nu-roomradar/nust-room-search/<botのコミットSHA>/assets/instagram/auto/latest-story.png -o assets/instagram/auto/latest-story.png`（bot のコミット SHA は `mcp__github__list_commits`（sha=main）や手順A 6 のログで確認。raw.githubusercontent.com は到達可）。取り込んだ `assets/instagram/auto/latest-story.png` を Read で確認し、ユーザーにも提示して（SendUserFile、または Actions の成果物 `promo-story-preview` / コミットされたファイルを GitHub で開いてもらう）承認を得る。見出しの改行位置・級数（88→54px で2行に収める。収まらなければ最小級数で3行）、埋め込み画像、`プロフィールでチェック` の導線を見る。API 経由のストーリーにはタップ可能なリンクスタンプを付けられないため、画像内文言で誘導する仕様。
+1. **ストーリーは画像を目視確認してから投稿する。確認前に投稿しない。** github-actions[bot] は `main` にコミットするが、このセッションは `claude/…` 作業ブランチ上で動くため素の `git pull` では取得できないことがある。`main` の該当ファイルを明示的に取り込む: `git fetch origin main && git checkout FETCH_HEAD -- assets/instagram/auto/latest-story.png`、または `curl -sL https://raw.githubusercontent.com/nu-roomradar/nust-room-search/<botのコミットSHA>/assets/instagram/auto/latest-story.png -o assets/instagram/auto/latest-story.png`（bot のコミット SHA は `git fetch origin main && git log origin/main -3 --format='%H %an %s'` や手順A 6 のログで確認。raw.githubusercontent.com は到達可）。取り込んだ `assets/instagram/auto/latest-story.png` を Read で確認し、ユーザーにも提示して（SendUserFile、または Actions の成果物 `promo-story-preview` / コミットされたファイルを GitHub で開いてもらう）承認を得る。見出しの改行位置・級数（88→54px で2行に収める。収まらなければ最小級数で3行）、埋め込み画像、`プロフィールでチェック` の導線を見る。API 経由のストーリーにはタップ可能なリンクスタンプを付けられないため、画像内文言で誘導する仕様。
 2. 直したい場合はセッション内で再生成 → 再確認 → コミット・push。`scripts/make_story_promo.py` は preinstall 済みの Chrome（`/opt/pw-browsers/chromium`。`scripts/_browser.py` が探す）があればそれを使うので、そのまま実行できる（1080x1920 の PNG が出る）:
    ```
    python scripts/make_story_promo.py --feed-image-url <フィード画像の raw URL> --headline <見出し> --out assets/instagram/auto/latest-story.png
@@ -82,9 +84,9 @@ argument-hint: "[feed|story|condolence|token] 投稿内容や相談の要点"
 3. **Secret の差し替え**（ユーザーの作業。MCP ではできない）:
    https://github.com/nu-roomradar/nust-room-search/settings/secrets/actions → `IG_ACCESS_TOKEN` を更新。
    iPad で編集ボタンが出ないときは Safari の「デスクトップ用Webサイトを表示」。
-4. **確認**: `mcp__github__actions_run_trigger`（run_workflow, `ops-healthcheck.yml`, inputs `{"dry_run":"true"}`）を回し、
+4. **確認**: `gh api -X POST repos/nu-roomradar/nust-room-search/actions/workflows/ops-healthcheck.yml/dispatches -f ref=main -f 'inputs[dry_run]=true'` を回し、
    ログの `Instagram: アクセストークンは有効です` を見る。本番実行（dry_run なし）なら Issue #23 系が自動で閉じる。
-5. 失敗した run を `rerun_failed_jobs` で再実行するか、改めて起動する（再起動前にユーザー確認）。
+5. 失敗した run を `gh api -X POST repos/nu-roomradar/nust-room-search/actions/runs/<run_id>/rerun-failed-jobs` で再実行するか、改めて起動する（再起動前にユーザー確認）。
 
 **自動更新が入っている（2026-09〜）**: `.github/workflows/ig-token-refresh.yml` が毎月1日に `refresh_access_token` で60日先まで延長し、Secret を書き換える（`scripts/refresh_ig_token.py`）。**通常は人がやることは無い。** 上の手動再発行が要るのは、自動更新が止まっていて**失効まで至った**ときだけ（`code=190`／`既に失効しています`）。
 自動更新には `IG_REFRESH_PAT`（Secrets への書き込み権限を持つ PAT）が要る。作り方と失敗時の切り分けは `docs/OPERATIONS.md` の 4.5。

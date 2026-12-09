@@ -14,9 +14,11 @@ cd "$CLAUDE_PROJECT_DIR"
 # set -e のままだとここでフックごと落ち、pandas や xlrd が入らないまま
 # セッションが始まってしまう（2026-09 に実際そうなった）。
 # --ignore-installed blinker で回避し、失敗しても後続は続ける。
+# pip は「python3 -m pip」で呼ぶ。素の pip が別の版の Python（3.13）を指し、テストを回す python3（3.11）に
+# 何も入らないまま「準備できた」ように見えた（2026-12-09。環境の作り直しで python3 の既定が入れ替わった）。
 install() {
-  pip install -q --ignore-installed blinker "$@" \
-    || pip install -q "$@" \
+  python3 -m pip install -q --ignore-installed blinker "$@" \
+    || python3 -m pip install -q "$@" \
     || { echo "session-start: 依存のインストールに失敗: $*" >&2; return 1; }
 }
 
