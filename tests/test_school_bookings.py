@@ -419,6 +419,94 @@ class SearchIntegrationTests(unittest.TestCase):
             booked.assert_called_once()
             self.assertEqual(booked.call_args.args[0], datetime.date(2026, 10, 26))   # 月曜2限は当日の分
 
+    def week(self, room):
+        return self.c.get(f"/room/{room}?year=2026&term=後期").get_data(as_text=True)
+
+    def test_week_view_marks_use_for_today_and_tomorrow_only(self):
+        """検索では空きから外れるのに、1週間の表では「空き」に見える食い違いをなくす（2026-12-09）"""
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(sb.FILE_ENV, None)
+            os.environ.pop(sb.URL_ENV, None)
+            free, _ = self.search()
+            target = free[0]
+            plain = self.week(target)
+        self.assertNotIn("使用あり", plain)                 # 読み取りが無いときは、凡例にも出さない
+        self.assertIn('data-slot="月2限" data-detail="時間割上は空き"', plain)
+        path = os.path.join(self.tmp, "w.csv")
+        Path(path).write_text("日付,開始,終了,教室,予約者\n"
+                              f"2026-10-26,10:50,12:30,{target},山田\n"      # 今日（月）の2限
+                              f"2026-10-27,10:50,12:30,{target},山田\n"      # 明日（火）の2限
+                              f"2026-10-29,10:50,12:30,{target},山田\n",     # 3日後（木）は出さない
+                              encoding="utf-8")
+        with mock.patch.dict(os.environ, {sb.FILE_ENV: path}):
+            sb._reset_for_tests()
+            html = self.week(target)
+        used = re.findall(r'<td class="busy used[^"]*"[^>]*data-slot="([^"]+)"', html, re.S)
+        self.assertEqual(used, ["月2限", "火2限"])
+        self.assertIn("使用あり（授業以外。今日と明日だけ）", html)
+        self.assertNotIn("山田", html)
+        before = int(re.search(r"<em>(\d+)</em>", plain).group(1))
+        self.assertEqual(int(re.search(r"<em>(\d+)</em>", html).group(1)), before - 2)   # 「○コマ空き」からも引く
+
+    def test_week_view_of_another_term_shows_no_use(self):
+        path = os.path.join(self.tmp, "w2.csv")
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(sb.FILE_ENV, None)
+            os.environ.pop(sb.URL_ENV, None)
+            target = self.search()[0][0]
+        Path(path).write_text(f"日付,開始,終了,教室,予約者\n2026-10-26,10:50,12:30,{target},山田\n", encoding="utf-8")
+        with mock.patch.dict(os.environ, {sb.FILE_ENV: path}):
+            sb._reset_for_tests()
+            html = self.c.get(f"/room/{target}?year=2026&term=前期").get_data(as_text=True)
+        self.assertNotIn("使用あり", html)
+
+    def test_healthz_says_one_word_and_nothing_else(self):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(sb.FILE_ENV, None)
+            os.environ.pop(sb.URL_ENV, None)
+            r = self.c.get("/healthz")
+            self.assertEqual(r.get_json(), {"ok": True, "use_schedule": "off"})
+            self.assertEqual(r.headers["Cache-Control"], "no-store")
+        path = os.path.join(self.tmp, "h.csv")
+        Path(path).write_text("日付,開始,終了,教室,予約者\n2026-10-26,10:50,12:30,S101,山田\n", encoding="utf-8")
+        with mock.patch.dict(os.environ, {sb.FILE_ENV: path}):
+            sb._reset_for_tests()
+            self.assertEqual(self.c.get("/healthz").get_json(), {"ok": True, "use_schedule": "ok"})
+        with mock.patch.dict(os.environ, {sb.FILE_ENV: os.path.join(self.tmp, "none.csv")}):
+            sb._reset_for_tests()
+            body = self.c.get("/healthz").get_data(as_text=True)
+        self.assertNotIn("none.csv", body)                   # 読み取り先・失敗の理由は出さない
+        self.assertNotIn("Error", body)
+
+
+class HealthTests(unittest.TestCase):
+    """health()：読み取りが止まって時間割だけの表示に戻ったことに、外から気づけるようにする"""
+
+    def setUp(self):
+        sb._after_fork_in_child()
+        sb._reset_for_tests()
+
+    def tearDown(self):
+        sb._reset_for_tests()
+
+    def test_off_when_not_configured(self):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(sb.FILE_ENV, None)
+            os.environ.pop(sb.URL_ENV, None)
+            self.assertEqual(sb.health(), "off")
+
+    def test_loading_ok_and_stale(self):
+        with mock.patch.dict(os.environ, {sb.FILE_ENV: "/x.csv"}):
+            self.assertEqual(sb.health(), "loading")                     # まだ読み取りが始まっていない
+            sb._state["loaded_at"] = time.time() - 60
+            self.assertEqual(sb.health(), "ok")
+            sb._state["loaded_at"] = time.time() - sb.max_stale() - 1    # 最後に読めてから時間がたちすぎた
+            self.assertEqual(sb.health(), "stale")
+            sb._state["loaded_at"] = None                                # 最初の読み取りに失敗して終わった
+            sb._worker.update(pid=os.getpid())
+            sb._worker["ready"].set()
+            self.assertEqual(sb.health(), "stale")
+
 
 if __name__ == "__main__":
     unittest.main()

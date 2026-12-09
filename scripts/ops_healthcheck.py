@@ -124,6 +124,37 @@ def check_url(res, label, url, must_contain, attempts=3, wait=20, sleep=time.sle
                 "Render のスリープ復帰が遅いだけの可能性もあるので、まず手動で開いて確認してください。")
 
 
+def check_use_schedule(res, url=None, attempts=3, wait=20, sleep=time.sleep):
+    """授業以外の使用の読み取りが生きているか（アプリの /healthz の1語を見る。2026-12-09）。
+    止まると検索は黙って時間割だけの表示に戻るので、ここで気づく。この Issue は公開の場に出るので、
+    読み取り先や中身のことは書かない"""
+    url = url or f"{APP_URL}/healthz"
+    last = None
+    for i in range(attempts):
+        try:
+            r = requests.get(url, timeout=(10, 90), headers={"User-Agent": USER_AGENT})
+            state = r.json().get("use_schedule") if r.status_code == 200 else None
+            if state == "ok":
+                res.ok.append("授業以外の使用の読み取り: 動いています")
+                return
+            if state == "off":
+                res.notes.append("授業以外の使用の読み取り: 止めてあります（設定なし）。検索は時間割だけで動いています")
+                return
+            if state == "stale":
+                res.problem("授業以外の使用の読み取りが止まっています",
+                            "検索は時間割だけの表示に戻っています（空きに出る教室が、ふだんより多くなります）。"
+                            "Render のログで `school_bookings` の行を見て、設定（環境変数）と読み取り先の状態を確かめてください。"
+                            "手順は docs/OPERATIONS.md の 4.9。")
+                return
+            last = f"HTTP {r.status_code}" if r.status_code != 200 else f"状態 {state}"
+        except (requests.RequestException, ValueError, AttributeError) as e:
+            last = type(e).__name__
+        if i < attempts - 1:
+            sleep(wait)
+    # まだ反映されていない（/healthz が無い）・起きたばかりで読み取り中、などは異常にしない
+    res.notes.append(f"授業以外の使用の読み取り: 確かめられませんでした（{last}）")
+
+
 _UNSET = object()      # 「省略」と「None を明示」を区別するための番兵
 
 
@@ -343,6 +374,7 @@ def run_checks(gh, ig_token, skip_urls=False, now=None):
     if not skip_urls:
         check_url(res, "検索アプリ（Render）", APP_URL, REQUIRED_NOTICE)
         check_url(res, "LP（GitHub Pages）", LP_URL, REQUIRED_NOTICE)
+        check_use_schedule(res)
     check_recent_runs(res, gh, now=now)
     check_disabled_workflows(res, gh)
     check_ig_token(res, ig_token)

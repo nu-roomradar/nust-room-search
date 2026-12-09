@@ -468,7 +468,8 @@ def refresh(periods, known_keys=None, force=False, gen=None):
     checked = _state["checked_at"]
     if not force and checked is not None and now - checked < REFRESH_SECONDS:
         return None
-    if not _fetch_lock.acquire(blocking=False):
+    lock = _fetch_lock            # 取った鍵を、同じ鍵で返す（途中で入れ替わっても「取っていない鍵を返す」にならない）
+    if not lock.acquire(blocking=False):
         return None
     try:
         _state["checked_at"] = now
@@ -492,7 +493,7 @@ def refresh(periods, known_keys=None, force=False, gen=None):
         logging.warning(f"school_bookings: 読み取りに失敗（{type(e).__name__}）。前回の内容を使います")
         return False
     finally:
-        _fetch_lock.release()
+        lock.release()
 
 
 def next_delay(ok, failures):
@@ -556,6 +557,20 @@ def status():
     """運用の確認用（件数と状態だけ。中身・読み取り先は出さない）"""
     return {"enabled": enabled(), "loaded_at": _state["loaded_at"], "error": _state["error"],
             "days": len(_state["data"]), "bad_rows": _state["bad_rows"], "unmatched": _state["unmatched"]}
+
+
+def health():
+    """外から見てよい状態を1語で返す（off / loading / ok / stale）。中身・読み取り先・失敗の理由は出さない。
+    stale ＝ 有効なのに、使える予定が無い（最初の読み取りに失敗した、または最後に読めてから max_stale を過ぎた）。
+    このとき検索は、黙って時間割だけの表示に戻っている。運用のヘルスチェックがこれを見る（2026-12-09）"""
+    if not enabled():
+        return "off"
+    loaded = _state["loaded_at"]
+    if loaded is not None:
+        return "ok" if time.time() - loaded <= max_stale() else "stale"
+    if _worker["pid"] != os.getpid() or not _worker["ready"].is_set():
+        return "loading"                         # 最初の読み取りがまだ終わっていない
+    return "stale"
 
 
 def _after_fork_in_child():
