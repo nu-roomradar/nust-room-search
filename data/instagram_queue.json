@@ -51,7 +51,20 @@
       "started_at": "2026-12-08T18:03+09:00",
       "media_id": "17882445528562879",
       "posted_at": "2026-12-08T18:04+09:00"
+    },
+    {
+      "id": "reel16-inside-v3",
+      "at": "2026-12-10T22:54:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel16-inside-v3.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/f77799cfe2de19e4638b467fa11e3bb53d60bdeb/assets/instagram/cm/reel16-inside-v3-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel16-inside-v3-caption.txt",
+      "approved": "2026-12-10 動画 v3・表紙・新しい型のキャプション・日時（案 12/15 18:00）を一式で見せ、「ALLOK」をお願いしたところ、運営者「今出しちゃっていいよ」。一式への了解として、日時を今に変えて入れた（公開サイトに動画が出るのを待つため、数分あと）。22:50 運営者が「ALLOK」",
+      "status": "posted",
+      "started_at": "2026-12-10T22:55+09:00",
+      "media_id": "18126358616063763",
+      "posted_at": "2026-12-10T22:56+09:00"
     }
   ],
-  "kick": "2026-12-08T18:03:11+09:00"
+  "kick": "2026-12-10T22:55:13+09:00"
 }
