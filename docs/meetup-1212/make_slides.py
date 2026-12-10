@@ -49,7 +49,7 @@ h1{{position:absolute;left:64px;top:128px;font-weight:900;font-size:60px;line-he
 .lead{{position:absolute;left:66px;top:214px;font-size:27px;color:#3a455c;font-weight:500}}
 .dark{{background:linear-gradient(120deg,#0b1b3f 0%,#13306e 68%,#1d4ed8 100%);color:#fff}}
 .cards{{position:absolute;left:64px;right:64px;top:290px;display:flex;gap:28px}} #s4 .card{{padding:24px 34px 26px}} #s4 .card p{{margin-top:6px;font-size:23px}}
-.card{{flex:1;background:#f2f6ff;border-radius:26px;padding:34px 34px 36px}}
+.card{{flex:1;background:#dfe9ff;border:2.5px solid #a9c1f7;border-radius:26px;padding:34px 34px 36px}}
 .card .e{{font-size:64px;line-height:1}} .card b{{display:block;margin-top:18px;font-weight:900;font-size:36px;line-height:1.3;color:#0b1b3f}}
 .card p{{margin-top:12px;font-size:25px;line-height:1.55;color:#3a455c}}
 .c2{{padding:40px 40px 44px;min-height:384px}} .c2 .e{{font-size:72px}} .c2 b{{margin-top:22px;white-space:nowrap}} .c2 p{{margin-top:14px;font-size:26px}}
@@ -113,13 +113,13 @@ S.append(f"""<div class="s" id="s5">{head(5)}
   <li style="font-size:31px;margin-bottom:34px"><i>2</i><b>使った人の声</b>を聞いて、画面と案内を直していく</li>
   <li style="font-size:31px;margin-bottom:34px"><i>3</i>役割ごとに<b>引き継いで続けられる体制</b>にする</li>
  </ul></div>
-<div style="position:absolute;left:760px;right:64px;top:250px;background:#f2f6ff;border:2.5px solid #c9d8fb;border-radius:26px;padding:36px 40px 38px">
+<div style="position:absolute;left:760px;right:64px;top:250px;background:#dfe9ff;border:2.5px solid #a9c1f7;border-radius:26px;padding:36px 40px 38px">
  <div style="font-weight:900;font-size:30px;color:#0b1b3f;margin-bottom:8px">こんな人を探しています</div>
  <div style="font-size:25px;line-height:1.5;color:#27324a">
-  <p style="padding:17px 0;border-top:2px dashed #c9d8fb"><b style="font-size:28px;color:#0b1b3f">時間割データの取り込み</b>　Python</p>
-  <p style="padding:17px 0;border-top:2px dashed #c9d8fb"><b style="font-size:28px;color:#0b1b3f">画面づくり</b>　HTML・CSS、Flask</p>
-  <p style="padding:17px 0;border-top:2px dashed #c9d8fb"><b style="font-size:28px;color:#0b1b3f">周知</b>　ポスター・Instagram・動画</p>
-  <p style="padding:17px 0;border-top:2px dashed #c9d8fb"><b style="font-size:28px;color:#0b1b3f">企画・大学とのやり取り</b>　使う人の声を集める</p>
+  <p style="padding:17px 0;border-top:2px dashed #9db5f0"><b style="font-size:28px;color:#0b1b3f">時間割データの取り込み</b>　Python</p>
+  <p style="padding:17px 0;border-top:2px dashed #9db5f0"><b style="font-size:28px;color:#0b1b3f">画面づくり</b>　HTML・CSS、Flask</p>
+  <p style="padding:17px 0;border-top:2px dashed #9db5f0"><b style="font-size:28px;color:#0b1b3f">周知</b>　ポスター・Instagram・動画</p>
+  <p style="padding:17px 0;border-top:2px dashed #9db5f0"><b style="font-size:28px;color:#0b1b3f">企画・大学とのやり取り</b>　使う人の声を集める</p>
  </div>
  <div style="margin-top:8px;font-weight:700;font-size:26px;color:#1d4ed8">学部・学年・経験は問いません。どれか1つ、少しだけでも歓迎です。</div>
 </div>
