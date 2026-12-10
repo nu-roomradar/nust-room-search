@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リール18「この教室に、1人だけ」（案B。2026-12-10 運営「すごいシームレスに場面転換して作ってみて」）。13.6秒・24コマ/秒。
+     絵は 3D（blender/r13_find.py → frames13/ の 0〜263）。カットなしの1回の流れ：後ろから見わたす（第1問）→ 寝ている子へ回りこむ → 黒板の緑で画面がうまる（入れ替え）
+     → 引いて見わたす（第2問）→ こっちを見ている子へ → 目の中へ入って暗く → 終わりの札。人はデフォルメ（だれか分かる顔にはしない）。
+     書き出し： python3 render.py r13.html --fps 24 --out out-r13.mp4 --audio r13.wav -->
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#000}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#top{position:absolute;left:0;right:0;top:0;height:560px;background:linear-gradient(180deg,rgba(4,8,20,.8),rgba(4,8,20,.45) 60%,transparent)}
+.q{position:absolute;left:0;right:0;top:170px;text-align:center;font-weight:900;font-size:74px;line-height:1.3;text-shadow:0 4px 24px rgba(0,0,0,.75);opacity:0}
+.q em{font-style:normal;color:#ffcf4a}
+#cd{position:absolute;left:0;right:0;top:400px;text-align:center;font-weight:900;font-size:230px;line-height:1;color:#ffcf4a;-webkit-text-stroke:4px rgba(0,0,0,.3);text-shadow:0 8px 40px rgba(0,0,0,.7);opacity:0}
+.a{position:absolute;left:0;right:0;top:210px;text-align:center;font-weight:900;font-size:120px;color:#ffcf4a;-webkit-text-stroke:3px rgba(0,0,0,.3);text-shadow:0 6px 30px rgba(0,0,0,.75);opacity:0}
+#dark{position:absolute;inset:0;background:#061026;opacity:0}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="top"></div>
+<div class="q" id="q1">この中に、<em>1人だけ</em><br>寝てる人がいます。</div>
+<div id="cd">3</div>
+<div class="a" id="a1">ここ！</div>
+<div class="q" id="q2"><em>1人だけ、</em>こっちを<br>見てる人がいます。</div>
+<div class="a" id="a2" style="font-size:104px">……見てた。</div>
+<div id="dark"></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+window.DURATION = 13.6;
+const bx = document.getElementById('bg').getContext('2d'), CACHE = {}, cd = document.getElementById('cd');
+const fr = f => CACHE[f] || (CACHE[f] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames13/f${String(f).padStart(4, '0')}.png`; }));
+window.BG3D = async t => {
+  bx.drawImage(await fr(Math.min(263, Math.round(t * 24))), 0, 0, 1080, 1920);
+  cd.textContent = t < 2.93 ? 3 : t < 3.66 ? 2 : 1;
+};
+const tl = gsap.timeline({ paused: true }); window.TL = tl;
+tl.fromTo('#q1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 0.12).to('#q1', { opacity: 0, duration: 0.25 }, 4.45);
+[2.2, 2.93, 3.66].forEach(t0 => tl.fromTo('#cd', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power3.out', immediateRender: false }, t0).to('#cd', { opacity: 0, duration: 0.2 }, t0 + 0.5));
+tl.to('#top', { opacity: 0, duration: 0.3 }, 4.5)
+  .fromTo('#a1', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2.5)', immediateRender: false }, 5.55).to('#a1', { opacity: 0, duration: 0.2 }, 6.35)
+  .to('#top', { opacity: 1, duration: 0.3 }, 7.2)
+  .fromTo('#q2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 7.25).to('#q2', { opacity: 0, duration: 0.25 }, 9.15).to('#top', { opacity: 0, duration: 0.3 }, 9.15)
+  .fromTo('#a2', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2.2)', immediateRender: false }, 9.85).to('#a2', { opacity: 0, duration: 0.2 }, 10.55)
+  .to('#dark', { opacity: 1, duration: 0.26 }, 10.72);
+addEnd(tl, 11.0, '空いてる教室は、<br><span class="o">探さなくていい。</span>');
+tl.to({}, { duration: 0.01 }, window.DURATION);
+</script></body></html>
