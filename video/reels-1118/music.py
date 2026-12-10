@@ -633,5 +633,30 @@ def r10():
     master(m, "r10", fade_out=1.2)
 
 
+def r11():
+    """「空き教室が出るまで、0.005秒。その中身をスローで」（16.4秒）。つかみの「ぽん」→ 画面の中へ入る「しゅっ」→
+    行が流れるあいだは細かい刻み → 札がひっくり返る「かち」（上から順に22回）→ 使用ありの「ぽん」3回 →
+    残った札が光る上がり音 → スマホに並ぶ「どん」と明るい和音 → 終わりは別の鳴らし方の和音（同じ音型を2回続けない）"""
+    m = Mix(16.4)
+    m.add(pop(660), 0.2, 0.3); m.add(pop(880), 0.95, 0.22)
+    m.add(tick(1500), 1.5, 0.45); m.add(bell(note("A5")), 1.55, 0.12)                      # 押す
+    m.add(whoosh(0.6), 1.95, 0.42)                                                           # 画面の中へ
+    m.add(drone(note("D2"), 3.0, swell=True), 2.3, 0.16)
+    groove(m, 2.6, 5.3, drums=False, arp=True)                                              # STEP 1：行が流れる
+    for i in range(22): m.add(tick(2400 - 40 * (i % 5)), 2.75 + i * 0.105, 0.10, (-0.5, 0.5)[i % 2])
+    for i in range(18): m.add(tick(3000), 4.0 + i * 0.052, 0.05)                           # コードを打つ
+    groove(m, 5.3, 11.3, drums=True, arp=True, start_bar=1)                                 # STEP 2〜4
+    for i in range(22): m.add(tick(1250 - 12 * i), 6.3 + i * 0.072, 0.22, (-0.6, 0.6)[i % 2])   # 赤にひっくり返る
+    for i in range(3): m.add(pop(520 - 40 * i), 9.15 + i * 0.32, 0.3)                      # 使用あり
+    for i in range(10): m.add(pluck(note(["D5", "F#5", "A5", "D6", "F#6"][i % 5]) * (1 if i < 5 else 2) / (2 if i >= 5 else 1), 0.3), 10.78 + i * 0.055, 0.14, (-0.4, 0.4)[i % 2])   # 空きが光る
+    m.add(whoosh(0.5), 11.5, 0.3)                                                            # スマホへ集まる
+    m.add(impact(), 12.25, 0.55)
+    for n in ("G2", "D3", "B3", "E4", "A4"): m.add(soft(note(n), 2.0, 1.4), 12.3, 0.16)    # ここまでで 0.005秒
+    m.add(bell(note("B5")), 12.5, 0.08)
+    for n, d in (("D3", 0), ("A3", 0.07), ("F#4", 0.14), ("D5", 0.21)): m.add(soft(note(n), 2.4, 1.7), 13.7 + d, 0.2)   # 終わりの札
+    m.add(bell(note("F#6")), 13.95, 0.08); m.add(bell(note("D6")), 14.4, 0.06)
+    master(m, "r11", fade_out=1.3)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11}[sys.argv[1]]()

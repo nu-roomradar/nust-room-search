@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リール11「空き教室が出るまで、0.005秒。その中身をスローで」（2026-12-10、運営「動画にしたら面白そうなネタを。コーディングなどの様子を含めた何か」→ 案1。
+     作っている裏側（仕組み）は見せるが、AI のことは言わない（make-video「作り方を外に言わない」。運営者が後者を選んだ）。
+     数字は本物：2026年度・後期の授業 6,314コマ／検索に出す45室／火曜3限に時間割で授業のある教室 22室（schedule_final.db と room_scope.py。r11_data.json）。
+     0.005秒は、検索1回の処理を手元で30回測った中央値 5.4ミリ秒（通信の時間は入らない。画面に小さく断る）。
+     STEP 3 の「使用あり」の3室は見せ方の例（どの教室かは本物ではない。画面に「例」と出す）。何の情報をもとにしたかは言わない。「公式」「リアルタイム」「予約」と書かない。
+     絵は全部この HTML（CSS の立体と canvas）。AI の映像・人・実在のロゴ・既存の曲は使っていない。音は music.py r11。 -->
+<link rel="stylesheet" href="common.css">
+<style>
+@font-face{font-family:'Mono';src:local('DejaVu Sans Mono'),local('Liberation Mono')}
+body{background:#040a1a}
+#fx{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#vig{position:absolute;inset:0;background:radial-gradient(900px 1200px at 50% 48%,transparent 40%,rgba(2,5,14,.78) 100%);pointer-events:none}
+/* 上の計器 */
+#hud{position:absolute;left:60px;right:60px;top:150px;opacity:0}
+#hud .row{display:flex;align-items:flex-end;justify-content:space-between}
+#hud .k{font-weight:700;font-size:28px;color:#8fa3c8;letter-spacing:.12em}
+#tm{font-weight:900;font-size:92px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em;color:#fff;text-shadow:0 0 34px rgba(79,140,255,.65)}
+#tm small{font-size:40px;margin-left:8px;color:#c9d5ee}
+#bar{margin-top:18px;height:8px;border-radius:9px;background:rgba(127,168,255,.16);overflow:hidden}
+#bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#4f8cff,#3ad1e0);box-shadow:0 0 18px #3ad1e0}
+/* 手順の見出し */
+.step{position:absolute;left:60px;right:60px;top:330px;opacity:0}
+.step .n{display:inline-block;font-family:Syne;font-weight:800;font-size:30px;letter-spacing:.14em;color:#061026;background:linear-gradient(90deg,#7fb0ff,#3ad1e0);padding:6px 20px;border-radius:99px}
+.step b{display:block;margin-top:14px;font-weight:900;font-size:66px;line-height:1.22;letter-spacing:-.01em;text-shadow:0 4px 26px rgba(0,0,0,.6)}
+.step b em{font-style:normal;color:#ffb35c}
+/* つかみ */
+#h1{top:200px;font-weight:900;font-size:60px;color:#dbe6fb}
+#h2{top:280px;font-weight:900;font-size:214px;line-height:1.05;letter-spacing:-.03em}
+#h2 small{font-size:96px;letter-spacing:0;margin-left:6px}
+#h3{top:548px;font-weight:900;font-size:50px;color:#ffb35c}
+#ph0{left:260px;top:690px;transform-origin:50% 38%}
+#ring{position:absolute;left:540px;top:1120px;width:0;height:0}
+#ring i{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:5px solid #7fb0ff;opacity:0}
+/* STEP 1：時間割の行が奥から流れてくる */
+#tunnel{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:900px;perspective-origin:50% 54%;opacity:0}
+.rw{position:absolute;left:50%;top:54%;width:620px;height:84px;margin:-42px 0 0 -310px;border-radius:18px;display:flex;align-items:center;gap:16px;padding:0 22px;
+    background:linear-gradient(180deg,rgba(28,46,92,.92),rgba(14,26,58,.92));border:1.5px solid rgba(127,168,255,.38);box-shadow:0 10px 40px rgba(0,0,0,.45);will-change:transform,opacity}
+.rw .d{flex:none;font-weight:900;font-size:30px;color:#061026;background:#7fb0ff;border-radius:10px;padding:2px 12px}
+.rw .p{flex:none;font-weight:900;font-size:30px;color:#dbe6fb}
+.rw .r{flex:none;font-family:Syne;font-weight:800;font-size:32px;color:#fff;min-width:130px}
+.rw .s{flex:1;height:16px;border-radius:9px;background:linear-gradient(90deg,rgba(201,213,238,.55),rgba(201,213,238,.12))}
+.rw.hit{border-color:#ffb35c;box-shadow:0 0 40px rgba(255,179,92,.55)} .rw.hit .d{background:#ffb35c}
+#cnt1{top:1330px;opacity:0}
+#cnt1 b{display:block;font-weight:900;font-size:150px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#cnt1 span{display:block;margin-top:10px;font-weight:700;font-size:38px;color:#c9d5ee}
+#code{position:absolute;left:60px;right:60px;top:1250px;font-family:'Mono',monospace;font-size:27px;line-height:1.55;color:#7fd7c4;opacity:0;white-space:pre;text-shadow:0 0 16px rgba(58,209,224,.4)}
+#code i{font-style:normal;color:#ffb35c} #code u{text-decoration:none;color:#8fa3c8}
+/* STEP 2〜4：45室の札 */
+#board{position:absolute;left:68px;top:560px;width:944px;height:1000px;perspective:1600px;opacity:0}
+#tiles{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%}
+.tl{position:absolute;width:176px;height:96px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:linear-gradient(180deg,rgba(34,54,104,.95),rgba(16,30,66,.95));border:2px solid rgba(127,168,255,.4);box-shadow:0 8px 26px rgba(0,0,0,.4);will-change:transform,opacity}
+.tl b{font-family:Syne;font-weight:800;font-size:34px;line-height:1;color:#fff;white-space:nowrap}
+.tl b.jp{font-family:'NotoJP';font-weight:900;font-size:26px}
+.tl span{margin-top:7px;font-weight:900;font-size:19px;letter-spacing:.06em;color:transparent}
+.tl.busy{background:linear-gradient(180deg,rgba(74,22,34,.96),rgba(40,14,24,.96));border-color:rgba(255,77,94,.75)} .tl.busy b{color:#ffb3ba} .tl.busy span{color:#ff6b78}
+.tl.used{background:linear-gradient(180deg,rgba(84,54,16,.96),rgba(46,30,10,.96));border-color:rgba(255,179,92,.85)} .tl.used b{color:#ffe0b8} .tl.used span{color:#ffb35c}
+.tl.free{background:linear-gradient(180deg,rgba(12,84,66,.96),rgba(8,48,42,.96));border-color:#4dd9a0;box-shadow:0 0 34px rgba(77,217,160,.5)} .tl.free b{color:#eafff6} .tl.free span{color:#4dd9a0}
+#scan{position:absolute;left:-20px;right:-20px;top:0;height:10px;border-radius:9px;background:linear-gradient(90deg,transparent,#7fb0ff 20%,#3ad1e0 80%,transparent);box-shadow:0 0 40px 10px rgba(79,140,255,.6);opacity:0}
+#tally{position:absolute;left:60px;right:60px;top:1590px;display:flex;justify-content:center;gap:22px;opacity:0}
+#tally div{font-weight:900;font-size:36px;padding:10px 24px;border-radius:99px;background:rgba(10,20,46,.85);border:2px solid rgba(127,168,255,.35);white-space:nowrap;opacity:.25}
+#tally div b{font-size:46px;font-variant-numeric:tabular-nums;margin:0 4px}
+#tA{color:#ff8a94} #tB{color:#ffb35c} #tC{color:#4dd9a0}
+#fine{position:absolute;left:60px;right:60px;top:1680px;text-align:center;font-weight:500;font-size:23px;line-height:1.5;color:#8fa3c8;opacity:0}
+/* しめ */
+#ph1{left:260px;top:640px;opacity:0}
+#flash{position:absolute;inset:0;background:radial-gradient(600px 600px at 50% 55%,rgba(210,255,240,.95),rgba(58,209,224,.35) 45%,transparent 75%);opacity:0}
+#s5a{top:210px;font-weight:900;font-size:58px;color:#dbe6fb;opacity:0}
+#s5b{top:285px;font-weight:900;font-size:150px;line-height:1.1;letter-spacing:-.02em;opacity:0}
+#s5b small{font-size:72px}
+#s5c{top:520px;font-weight:900;font-size:46px;color:#ffb35c;opacity:0}
+</style></head><body>
+<div class="bg"></div><div class="grid"></div><canvas id="fx" width="1080" height="1920"></canvas><div id="vig"></div>
+
+<div class="scene" id="s0" style="opacity:1">
+  <div class="c" id="h1">空き教室が出るまで</div>
+  <div class="c" id="h2"><span class="g">0.005<small>秒</small></span></div>
+  <div class="c" id="h3">その中身を、スローで。</div>
+  <div class="phone" id="ph0"><div class="scr"><img src="assets/app_main.png" alt=""><div class="isl"></div></div></div>
+  <div id="ring"><i></i><i></i></div>
+</div>
+
+<div id="hud"><div class="row"><div class="k">経過時間</div><div id="tm">0.0000<small>秒</small></div></div><div id="bar"><i></i></div></div>
+
+<div id="tunnel"></div>
+<div class="step" id="st1"><span class="n">STEP 1</span><b>時間割を、<em>ぜんぶ開く</em></b></div>
+<div class="c" id="cnt1"><b class="g">0</b><span>コマの授業（2026年度・後期）</span></div>
+<div id="code"></div>
+
+<div class="step" id="st2"><span class="n">STEP 2</span><b>火曜3限に<br><em>授業のある教室</em>を外す</b></div>
+<div class="step" id="st3"><span class="n">STEP 3</span><b>授業以外で<br><em>使う教室</em>も外す</b></div>
+<div class="step" id="st4"><span class="n">STEP 4</span><b>残った教室を、<br><em>画面に並べる</em></b></div>
+<div id="board"><div id="tiles"></div><div id="scan"></div></div>
+<div id="tally"><div id="tA">授業<b>0</b>室</div><div id="tB">使用あり<b>0</b>室</div><div id="tC">空き<b>0</b>室</div></div>
+<div id="fine">※ 0.005秒は、検索の計算だけを測った時間（通信の時間は入りません）。<br>STEP 3 の教室は、見せ方の例です。</div>
+
+<div id="flash"></div>
+<div class="phone" id="ph1"><div class="scr"><img src="assets/app_main.png" alt=""><div class="isl"></div></div></div>
+<div class="c" id="s5a">ここまでで、</div>
+<div class="c" id="s5b"><span class="g">0.005<small>秒</small></span></div>
+<div class="c" id="s5c">開くたびに、これをやっています。</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+window.READY = false; window.DURATION = 16.4;
+const cl = (k, a = 0, b = 1) => Math.min(b, Math.max(a, k)), ez = k => k * k * (3 - 2 * k);
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const T = { dive: 2.3, s1: 2.6, s2: 5.3, s3: 8.5, s4: 10.6, fly: 11.5, end5: 12.3, card: 13.7 };
+
+fetch('r11_data.json').then(r => r.json()).then(D => {
+  const rooms = D.rooms.map(r => r[0]), busy = new Set(D.busy);
+  // 並びは建物ごと（タワー・スコラ → 駿河台校舎）。5列×9段
+  const order = rooms.filter(r => r[0] === 'S').concat(rooms.filter(r => r[0] !== 'S'));
+  const free = order.filter(r => !busy.has(r));
+  const used = new Set([free[4], free[11], free[17]]);                    // 見せ方の例（3室）
+  const tiles = document.getElementById('tiles'); const TL_ = [];
+  order.forEach((name, i) => {
+    const d = document.createElement('div'); d.className = 'tl';
+    const col = i % 5, row = Math.floor(i / 5);
+    d.style.left = col * 192 + 'px'; d.style.top = row * 112 + 'px';
+    d.innerHTML = `<b class="${/[^\x00-\x7f]/.test(name) ? 'jp' : ''}">${name}</b><span>—</span>`;
+    tiles.appendChild(d);
+    TL_.push({ el: d, name, col, row, kind: busy.has(name) ? 'busy' : used.has(name) ? 'used' : 'free', j: rnd() });
+  });
+  // STEP 1 の行（奥から流れてくる時間割の行。曜日・時限・教室は本物の組み合わせではなく、流れを見せるための並び）
+  const days = ['月', '火', '水', '木', '金', '土'], tunnel = document.getElementById('tunnel'), RW = [];
+  for (let i = 0; i < 46; i++) {
+    const d = document.createElement('div'); const hit = i % 6 === 3;
+    d.className = 'rw' + (hit ? ' hit' : '');
+    d.innerHTML = `<span class="d">${hit ? '火' : days[Math.floor(rnd() * 6)]}</span><span class="p">${hit ? 3 : 1 + Math.floor(rnd() * 6)}限</span><span class="r">${order[Math.floor(rnd() * order.length)]}</span><span class="s" style="flex:${0.4 + rnd() * 0.6}"></span>`;
+    tunnel.appendChild(d);
+    RW.push({ el: d, x: (rnd() - 0.5) * 900, y: (rnd() - 0.5) * 1150, z0: -i * 150, rz: (rnd() - 0.5) * 10 });
+  }
+  const CODE = ['<u># いまの曜日・時限に、授業が入っている教室</u>', 'SELECT 教室 FROM schedules', ' WHERE 曜日 = <i>\'火\'</i> AND 時限 = <i>3</i>', '   AND 履修期名 = <i>\'後期\'</i>'];
+  const plain = CODE.map(l => l.replace(/<[^>]+>/g, '')), total = plain.join('\n').length;
+
+  const tl = gsap.timeline({ paused: true }); window.TL = tl;
+  // 0. つかみ：数字が先に出て、スマホが下から。押すと波紋 → 画面の中へ
+  tl.from('#h1', { y: 30, opacity: 0, duration: 0.3 }, 0.05)
+    .from('#h2', { scale: 0.55, opacity: 0, duration: 0.45, ease: 'back.out(1.8)' }, 0.2)
+    .from('#ph0', { y: 420, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.25)
+    .from('#h3', { y: 24, opacity: 0, duration: 0.3 }, 0.95)
+    .fromTo('#ring i', { scale: 0.3, opacity: 0.9 }, { scale: 3.4, opacity: 0, duration: 0.75, stagger: 0.16, ease: 'power2.out' }, 1.5)
+    .to(['#h1', '#h2', '#h3'], { opacity: 0, y: -40, duration: 0.3 }, T.dive - 0.3)
+    .to('#ph0', { scale: 5.2, opacity: 0, duration: 0.55, ease: 'power3.in' }, T.dive - 0.25)
+    .to('#s0', { opacity: 0, duration: 0.1 }, T.s1);
+  // 計器
+  tl.to('#hud', { opacity: 1, duration: 0.3 }, T.s1 - 0.1).to('#hud', { opacity: 0, duration: 0.3 }, T.end5 - 0.2);
+  // 1. 時間割を開く
+  tl.to('#tunnel', { opacity: 1, duration: 0.3 }, T.s1 - 0.1).to('#st1', { opacity: 1, duration: 0.3 }, T.s1).from('#st1 b', { y: 34, duration: 0.4, ease: 'power3.out' }, T.s1)
+    .to('#cnt1', { opacity: 1, duration: 0.3 }, T.s1 + 0.3).to('#code', { opacity: 1, duration: 0.2 }, 4.0)
+    .to('#cnt1', { opacity: 0, y: -30, duration: 0.25 }, 3.9)
+    .to(['#st1', '#code', '#tunnel'], { opacity: 0, duration: 0.3 }, T.s2 - 0.3);
+  // 2. 授業のある教室を外す（上から走査して、赤にひっくり返す）
+  tl.to('#board', { opacity: 1, duration: 0.25 }, T.s2 - 0.1).to('#st2', { opacity: 1, duration: 0.3 }, T.s2).from('#st2 b', { y: 34, duration: 0.4, ease: 'power3.out' }, T.s2)
+    .to('#tally', { opacity: 1, duration: 0.3 }, T.s2 + 0.5).to('#fine', { opacity: 1, duration: 0.3 }, T.s2 + 0.5)
+    .to('#scan', { opacity: 1, duration: 0.15 }, 6.2).fromTo('#scan', { top: -10 }, { top: 1000, duration: 1.7, ease: 'none' }, 6.2).to('#scan', { opacity: 0, duration: 0.15 }, 7.85)
+    .to('#tA', { opacity: 1, duration: 0.2 }, 6.2)
+    .to('#st2', { opacity: 0, duration: 0.25 }, T.s3 - 0.25);
+  // 3. 授業以外で使う教室も外す
+  tl.to('#st3', { opacity: 1, duration: 0.3 }, T.s3).from('#st3 b', { y: 34, duration: 0.4, ease: 'power3.out' }, T.s3)
+    .to('#tB', { opacity: 1, duration: 0.2 }, T.s3 + 0.6).to('#st3', { opacity: 0, duration: 0.25 }, T.s4 - 0.25);
+  // 4. 残りを並べる → スマホの画面へ
+  tl.to('#st4', { opacity: 1, duration: 0.3 }, T.s4).from('#st4 b', { y: 34, duration: 0.4, ease: 'power3.out' }, T.s4)
+    .to('#tC', { opacity: 1, duration: 0.2 }, T.s4 + 0.15)
+    .to(['#st4', '#tally', '#fine'], { opacity: 0, duration: 0.25 }, T.fly + 0.35)
+    .to('#flash', { opacity: 1, duration: 0.12 }, T.end5 - 0.12).to('#flash', { opacity: 0, duration: 0.5 }, T.end5)
+    .to('#board', { opacity: 0, duration: 0.1 }, T.end5 - 0.05)
+    .fromTo('#ph1', { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.5)' }, T.end5 - 0.08)
+    .to('#s5a', { opacity: 1, duration: 0.25 }, T.end5 + 0.05).fromTo('#s5b', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.8)' }, T.end5 + 0.15)
+    .to('#s5c', { opacity: 1, duration: 0.3 }, T.end5 + 0.55)
+    .to(['#ph1', '#s5a', '#s5b', '#s5c'], { opacity: 0, duration: 0.3 }, T.card - 0.3);
+  addEnd(tl, T.card, '探す前に、<span class="o">もう出てる。</span>');
+  tl.to({}, { duration: 0.01 }, window.DURATION);
+
+  // 時刻だけで決まる絵（行の流れ・札の状態・数字・背景の光の筋）
+  const cx = document.getElementById('fx').getContext('2d'); const ST = [];
+  for (let i = 0; i < 90; i++) ST.push({ a: rnd() * 6.283, r: 120 + rnd() * 900, s: 0.5 + rnd(), w: 1 + rnd() * 2.5, h: rnd() });
+  const tm = document.getElementById('tm'), bar = document.querySelector('#bar i'), c1 = document.querySelector('#cnt1 b'), code = document.getElementById('code');
+  const nA = document.querySelector('#tA b'), nB = document.querySelector('#tB b'), nC = document.querySelector('#tC b');
+  const busyN = TL_.filter(x => x.kind === 'busy').length, usedN = 3, freeN = TL_.filter(x => x.kind === 'free').length;
+  window.BG3D = async t => {
+    // 経過時間：STEP 1 の頭から、スマホに並ぶまでで 0.005秒
+    const k = cl((t - T.s1) / (T.end5 - T.s1));
+    tm.firstChild.nodeValue = (0.005 * k).toFixed(4); bar.style.width = (k * 100) + '%';
+    // 背景の光の筋（画面の中へ入る瞬間と、行が流れているあいだは速く）
+    const sp = 0.25 + 3.2 * ez(cl((t - (T.dive - 0.4)) / 0.5)) * (1 - ez(cl((t - (T.s2 - 0.5)) / 0.6))) + 1.4 * ez(cl((t - T.fly) / 0.4)) * (1 - ez(cl((t - T.end5) / 0.3)));
+    cx.clearRect(0, 0, 1080, 1920);
+    for (const s of ST) {
+      const ph = (s.h + t * 0.11 * s.s + sp * 0.02 * Math.sin(t)) % 1, rr = s.r * (0.25 + ph * 1.3), len = 14 + 150 * sp * ph;
+      const x = 540 + Math.cos(s.a) * rr, y = 1040 + Math.sin(s.a) * rr * 1.5, x2 = 540 + Math.cos(s.a) * (rr + len), y2 = 1040 + Math.sin(s.a) * (rr + len) * 1.5;
+      cx.strokeStyle = `rgba(${s.h > 0.7 ? '58,209,224' : '127,168,255'},${0.05 + 0.3 * ph * Math.min(1, sp)})`; cx.lineWidth = s.w; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x2, y2); cx.stroke();
+    }
+    // STEP 1：行が奥から手前へ。数える
+    const u = t - T.s1;
+    for (const r of RW) {
+      const z = ((r.z0 + u * 1500) % 6900 + 6900) % 6900 - 6200;
+      const near = cl((z + 6200) / 1500), far = 1 - cl((z - 200) / 500);
+      r.el.style.transform = `translate3d(${r.x}px,${r.y}px,${z}px) rotateZ(${r.rz}deg)`;
+      r.el.style.opacity = (near * far).toFixed(3); r.el.style.filter = z > -700 ? `blur(${cl((z + 700) / 260, 0, 6)}px)` : 'none';
+    }
+    c1.textContent = Math.round(6314 * ez(cl((t - T.s1 - 0.3) / 1.15))).toLocaleString('en-US');
+    const typed = Math.floor(total * cl((t - 4.0) / 0.95)); let left = typed, html = [];
+    for (let i = 0; i < CODE.length; i++) { const n = plain[i].length; if (left >= n) { html.push(CODE[i]); left -= n + 1; } else { if (left > 0) html.push(plain[i].slice(0, left) + '▌'); break; } }
+    code.innerHTML = html.join('\n');
+    // STEP 2〜4：札の入り方と状態
+    const inK = t - T.s2 + 0.1, scanY = -10 + 1010 * cl((t - 6.2) / 1.7);
+    let a = 0, b = 0, c = 0;
+    const tilt = 16 * (1 - ez(cl((t - T.s4) / 0.6)));
+    document.getElementById('tiles').style.transform = `rotateX(${tilt}deg)`;
+    TL_.forEach((x, i) => {
+      const e = ez(cl((inK - x.row * 0.035 - x.col * 0.025) / 0.4)), yT = x.row * 112 + 48;
+      let cls = 'tl', flip = 0, sink = 0, op = e, sc = 0.6 + 0.4 * e, dx = 0, dy = 0, dz = 0;
+      if (x.kind === 'busy') { const f = cl((scanY - yT + 30) / 70); if (f > 0) { flip = f; if (f > 0.5) { cls += ' busy'; a++; } } }
+      if (x.kind === 'used') { const f = cl((t - (T.s3 + 0.6) - [...used].indexOf(x.name) * 0.32) / 0.3); if (f > 0) { flip = f; if (f > 0.5) { cls += ' used'; b++; } } }
+      if (x.kind === 'free') { const f = cl((t - (T.s4 + 0.15) - (x.row * 5 + x.col) * 0.012) / 0.25); if (f > 0.5) { cls += ' free'; c++; } sc *= 1 + 0.07 * Math.sin(Math.PI * f); }
+      // STEP 4：外れた札は沈んで消える。残った札はスマホのほうへ集まる
+      if (x.kind !== 'free') { sink = ez(cl((t - T.s4) / 0.7)); op *= 1 - 0.9 * sink; dz = -260 * sink; }
+      else { const g = ez(cl((t - T.fly - x.j * 0.22) / 0.55)); dx = (384 - x.col * 192) * g; dy = (470 - x.row * 112) * g; sc *= 1 - 0.55 * g; op *= 1 - 0.35 * g; }
+      x.el.className = cls; x.el.lastChild.textContent = cls.includes('busy') ? '授業' : cls.includes('used') ? '使用あり・例' : cls.includes('free') ? '空き' : '—';
+      x.el.style.opacity = op.toFixed(3);
+      x.el.style.transform = `translate3d(${dx}px,${dy + (1 - e) * 60}px,${dz}px) rotateX(${Math.sin(Math.PI * flip) * 82}deg) scale(${sc})`;
+    });
+    nA.textContent = a; nB.textContent = b; nC.textContent = c;
+  };
+  window.READY = true;
+});
+</script></body></html>
