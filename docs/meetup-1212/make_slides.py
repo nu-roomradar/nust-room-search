@@ -52,8 +52,7 @@ h1{{position:absolute;left:64px;top:128px;font-weight:900;font-size:60px;line-he
 .card{{flex:1;background:#f2f6ff;border-radius:26px;padding:34px 34px 36px}}
 .card .e{{font-size:64px;line-height:1}} .card b{{display:block;margin-top:18px;font-weight:900;font-size:36px;line-height:1.3;color:#0b1b3f}}
 .card p{{margin-top:12px;font-size:25px;line-height:1.55;color:#3a455c}}
-.c2{{padding:36px 38px 40px;display:flex;flex-direction:column;justify-content:flex-start;min-height:372px}} .c2 .no{{font-family:Syne;font-weight:800;font-size:44px;line-height:1;color:#1d4ed8;letter-spacing:1px}} .c2 b{{font-size:36px;white-space:nowrap;margin-top:22px}} .c2 p{{font-size:26px}}
-.ar{{flex:none;width:56px;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:#9db5f0}}
+.c2{{padding:40px 40px 44px;min-height:384px}} .c2 .e{{font-size:72px}} .c2 b{{margin-top:22px;white-space:nowrap}} .c2 p{{margin-top:14px;font-size:26px}}
 .big{{font-weight:900;font-size:74px;line-height:1.1;color:#1d4ed8;white-space:nowrap}} .big small{{font-size:32px;color:#0b1b3f;margin-left:6px}}
 ul.pt{{list-style:none}} ul.pt li{{position:relative;padding-left:52px;font-size:31px;line-height:1.45;margin-bottom:24px;color:#27324a}}
 ul.pt li b{{color:#0b1b3f;font-weight:900}} ul.pt li i{{position:absolute;left:0;top:5px;font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#1d4ed8;color:#fff;font-size:20px;font-weight:700}}
@@ -73,14 +72,12 @@ S.append(f"""<div class="s dark" id="s1">
 {foot()}</div>""")
 S.append(f"""<div class="s" id="s2">{head(2)}
 <h1>きっかけは、<em>空きコマの「教室さがし」</em></h1>
-<div class="cards" style="top:250px;gap:0;align-items:stretch">
- <div class="card c2"><div class="no">01</div><b>空いている教室を<br>探して歩き回る</b><p>どこが空いているかは、<br>行ってみないと分からない。</p></div>
- <div class="ar">›</div>
- <div class="card c2"><div class="no">02</div><b>ドアを開けたら<br>授業中だった</b><p>気まずい思いをして、<br>また次の教室へ。</p></div>
- <div class="ar">›</div>
- <div class="card c2"><div class="no">03</div><b>気づけば<br>空きコマが減っている</b><p>課題や自習に使いたい時間が、<br>移動で消えていく。</p></div>
+<div class="cards" style="top:254px">
+ <div class="card c2"><div class="e">🚶</div><b>空いている教室を<br>探して歩き回る</b><p>どこが空いているかは、<br>行ってみないと分からない。</p></div>
+ <div class="card c2"><div class="e">🚪</div><b>ドアを開けたら<br>授業中</b><p>気まずい思いをして、<br>また次の教室へ。</p></div>
+ <div class="card c2"><div class="e">⏳</div><b>気づけば<br>空きコマが減っている</b><p>課題や自習に使いたい時間が、<br>移動で消えていく。</p></div>
 </div>
-<div style="position:absolute;left:64px;right:64px;top:662px;height:112px;border-radius:22px;background:linear-gradient(100deg,#0b1b3f,#1d4ed8);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px;color:#fff;letter-spacing:.5px">この時間を減らしたくて、<span style="color:#ffcf99">学生のチームで作りました。</span></div>
+<div style="position:absolute;left:64px;right:64px;top:700px;text-align:center;font-weight:900;font-size:42px;line-height:1.3;color:#0b1b3f">この時間を減らしたくて、<span style="color:#1d4ed8">学生のチームで作りました。</span></div>
 {foot()}</div>""")
 S.append(f"""<div class="s" id="s3">{head(3)}
 <h1>時間割から、<em>いま授業のない教室</em>がすぐ分かる</h1>
