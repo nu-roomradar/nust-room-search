@@ -33,6 +33,7 @@ body{background:#040a1a}
 #ph0{left:260px;top:690px;transform-origin:50% 38%}
 #ring{position:absolute;left:540px;top:1120px;width:0;height:0}
 #ring i{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:5px solid #7fb0ff;opacity:0}
+#dot{position:absolute;left:496px;top:1076px;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.95),rgba(190,215,255,.55) 60%,rgba(127,176,255,0) 72%);opacity:0}
 /* STEP 1：時間割の行が奥から流れてくる */
 #tunnel{position:absolute;left:0;top:0;width:1080px;height:1920px;perspective:900px;perspective-origin:50% 54%;opacity:0}
 .rw{position:absolute;left:50%;top:54%;width:620px;height:84px;margin:-42px 0 0 -310px;border-radius:18px;display:flex;align-items:center;gap:16px;padding:0 22px;
@@ -79,7 +80,7 @@ body{background:#040a1a}
   <div class="c" id="h2"><span class="g">0.005<small>秒</small></span></div>
   <div class="c" id="h3">その中身を、スローで。</div>
   <div class="phone" id="ph0"><div class="scr"><img src="assets/app_main.png" alt=""><div class="isl"></div></div></div>
-  <div id="ring"><i></i><i></i></div>
+  <div id="ring"><i></i><i></i></div><div id="dot"></div>
 </div>
 
 <div id="hud"><div class="row"><div class="k">経過時間</div><div id="tm">0.0000<small>秒</small></div></div><div id="bar"><i></i></div></div>
@@ -143,7 +144,11 @@ fetch('r11_data.json').then(r => r.json()).then(D => {
     .from('#h2', { scale: 0.55, opacity: 0, duration: 0.45, ease: 'back.out(1.8)' }, 0.2)
     .from('#ph0', { y: 420, opacity: 0, duration: 0.6, ease: 'power3.out' }, 0.25)
     .from('#h3', { y: 24, opacity: 0, duration: 0.3 }, 0.95)
-    .fromTo('#ring i', { scale: 0.3, opacity: 0.9 }, { scale: 3.4, opacity: 0, duration: 0.75, stagger: 0.16, ease: 'power2.out' }, 1.5)
+    // 押す瞬間（1.5秒）にだけ、指の点と波紋を出す。fromTo は先に絵を作るので、immediateRender を切らないと最初から丸が見える（2026-12-10 運営「丸が出るのが早すぎる」）
+    .fromTo('#dot', { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 0.95, duration: 0.14, ease: 'power2.in', immediateRender: false }, 1.36)
+    .to('#ph0', { scale: 0.975, duration: 0.07, ease: 'power2.in' }, 1.47).to('#ph0', { scale: 1, duration: 0.18, ease: 'back.out(3)' }, 1.54)
+    .to('#dot', { scale: 0.7, opacity: 0, duration: 0.2 }, 1.54)
+    .fromTo('#ring i', { scale: 0.3, opacity: 0.9 }, { scale: 3.4, opacity: 0, duration: 0.75, stagger: 0.16, ease: 'power2.out', immediateRender: false }, 1.5)
     .to(['#h1', '#h2', '#h3'], { opacity: 0, y: -40, duration: 0.3 }, T.dive - 0.3)
     .to('#ph0', { scale: 5.2, opacity: 0, duration: 0.55, ease: 'power3.in' }, T.dive - 0.25)
     .to('#s0', { opacity: 0, duration: 0.1 }, T.s1);
