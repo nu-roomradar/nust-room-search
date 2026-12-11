@@ -64,6 +64,26 @@
       "started_at": "2026-12-10T22:55+09:00",
       "media_id": "18126358616063763",
       "posted_at": "2026-12-10T22:56+09:00"
+    },
+    {
+      "id": "reel17-loop-v2",
+      "at": "2026-12-12T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel17-loop-v2.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/a608ec80d7b7f1dd5d707024aeecd85d6b35eca2/assets/instagram/cm/reel17-loop-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel17-loop-caption.txt",
+      "approved": "2026-12-11 動画・表紙・キャプションを見せ、運営者「ALLOK 日付だけ明日明後日で出して」。時刻の指定はなかったので、これまでと同じ 18:00 にした（リール17 を 12/12、リール18 を 12/13）",
+      "status": "pending"
+    },
+    {
+      "id": "reel18-find-v3",
+      "at": "2026-12-13T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel18-find-v3.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/a608ec80d7b7f1dd5d707024aeecd85d6b35eca2/assets/instagram/cm/reel18-find-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel18-find-caption.txt",
+      "approved": "2026-12-11 動画・表紙・キャプションを見せ、運営者「ALLOK 日付だけ明日明後日で出して」。時刻の指定はなかったので、これまでと同じ 18:00 にした（リール17 を 12/12、リール18 を 12/13）",
+      "status": "pending"
     }
   ],
   "kick": "2026-12-10T22:55:13+09:00"
