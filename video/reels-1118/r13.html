@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
-<!-- リール18「この教室に、1人だけ」（案B。2026-12-10 運営「すごいシームレスに場面転換して作ってみて」）。18.0秒・24コマ/秒（v2：寝ている子をゆっくり見せる／目の中からアプリの画面へつなぐ）。
+<!-- リール18「この教室に、1人だけ」（案B。2026-12-10 運営「すごいシームレスに場面転換して作ってみて」）。22.0秒・24コマ/秒（v3：2問目にも 3・2・1 を入れて1問目と同じくらいの長さに。v2：寝ている子をゆっくり見せる／目の中からアプリの画面へつなぐ）。
      絵は 3D（blender/r13_find.py → frames13/ の 0〜263）。カットなしの1回の流れ：後ろから見わたす（第1問）→ 寝ている子へ回りこむ → 黒板の緑で画面がうまる（入れ替え）
      → 引いて見わたす（第2問）→ こっちを見ている子へ → 目の中へ入って暗く → 終わりの札。人はデフォルメ（だれか分かる顔にはしない）。
      書き出し： python3 render.py r13.html --fps 24 --out out-r13.mp4 --audio r13.wav -->
@@ -28,44 +28,49 @@ body{background:#000}
 <div class="q" id="q2"><em>1人だけ、</em>こっちを<br>見てる人がいます。</div>
 <div class="a" id="a2" style="font-size:104px">……見てた。</div>
 <div class="sub" id="z">（ぐっすり）</div>
+<div class="sub" id="z2" style="top:352px">（じーっ）</div>
 <div id="app"><img id="appimg" src="assets/app_main.png"></div>
 <div id="cap">見てたのは、<em>空き教室。</em></div>
 <div id="dark"></div>
 <script src="vendor/gsap.min.js"></script>
 <script src="common.js"></script>
 <script>
-window.DURATION = 18.0;
-// コマの並び：134〜148コマ（寝ている子の正面）は、間のコマ（f0134_1 など）を足して4倍ゆっくり見せる。黒板で暗くなる168〜171は前後の緑で置きかえる
-const SEQ = [];
+window.DURATION = 22.0;
+// コマの並び：ゆっくり見せたい所は、間のコマ（f0134_1 など）を足す。黒板で暗くなる168〜171は前後の緑で置きかえる
+//   134〜148（寝ている子の正面）4倍 ／ 200〜212（2問目の見わたし。3・2・1 を入れる）6倍 ／ 236〜248（こっちを見ている子の正面）4倍
+const SLOW = [[134, 148, 4], [200, 212, 6], [236, 248, 4]], SEQ = [];
 for (let f = 0; f <= 263; f++) {
   const g = f >= 168 && f <= 169 ? 167 : f >= 170 && f <= 171 ? 172 : f;
   SEQ.push(String(g).padStart(4, '0'));
-  if (f >= 134 && f < 148) for (let k = 1; k < 4; k++) SEQ.push(String(f).padStart(4, '0') + '_' + k);
+  const z = SLOW.find(([a, b]) => f >= a && f < b);
+  if (z) for (let k = 1; k < z[2]; k++) SEQ.push(String(f).padStart(4, '0') + '_' + k);
 }
-const D = 1.75;                                          // ゆっくりにして延びた長さ（42コマ）
+const D = 1.75, D2 = D + 2.5, D3 = D2 + 1.5;             // それぞれの「ゆっくり」のあとで、後ろがずれる長さ
+const CD1 = [2.2, 2.93, 3.66], CD2 = [10.5, 11.23, 11.96];
 const bx = document.getElementById('bg').getContext('2d'), CACHE = {}, cd = document.getElementById('cd');
 const fr = n => CACHE[n] || (CACHE[n] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames13/f${n}.png`; }));
 const appimg = document.getElementById('appimg');
 window.BG3D = async t => {
   if (!appimg.complete) await new Promise(r => appimg.onload = r);
   bx.drawImage(await fr(SEQ[Math.min(SEQ.length - 1, Math.round(t * 24))]), 0, 0, 1080, 1920);
-  cd.textContent = t < 2.93 ? 3 : t < 3.66 ? 2 : 1;
+  const c = t < 8 ? CD1 : CD2; cd.textContent = t < c[1] ? 3 : t < c[2] ? 2 : 1;
 };
 const tl = gsap.timeline({ paused: true }); window.TL = tl;
 tl.fromTo('#q1', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 0.12).to('#q1', { opacity: 0, duration: 0.25 }, 4.45);
-[2.2, 2.93, 3.66].forEach(t0 => tl.fromTo('#cd', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power3.out', immediateRender: false }, t0).to('#cd', { opacity: 0, duration: 0.2 }, t0 + 0.5));
+CD1.concat(CD2).forEach(t0 => tl.fromTo('#cd', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power3.out', immediateRender: false }, t0).to('#cd', { opacity: 0, duration: 0.2 }, t0 + 0.5));
 tl.to('#top', { opacity: 0, duration: 0.3 }, 4.5)
   .fromTo('#a1', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2.5)', immediateRender: false }, 5.55).to('#a1', { opacity: 0, duration: 0.2 }, 6.35 + D)
   .fromTo('#z', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 6.3).to('#z', { opacity: 0, duration: 0.2 }, 6.35 + D)
   .to('#top', { opacity: 1, duration: 0.3 }, 7.2 + D)
-  .fromTo('#q2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 7.25 + D).to('#q2', { opacity: 0, duration: 0.25 }, 9.15 + D).to('#top', { opacity: 0, duration: 0.3 }, 9.15 + D)
-  .fromTo('#a2', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2.2)', immediateRender: false }, 9.85 + D).to('#a2', { opacity: 0, duration: 0.2 }, 10.5 + D)
+  .fromTo('#q2', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 7.25 + D).to('#q2', { opacity: 0, duration: 0.25 }, 9.0 + D2).to('#top', { opacity: 0, duration: 0.3 }, 9.0 + D2)
+  .fromTo('#a2', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(2.2)', immediateRender: false }, 9.95 + D2).to('#a2', { opacity: 0, duration: 0.2 }, 10.3 + D3)
+  .fromTo('#z2', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, immediateRender: false }, 10.7 + D2).to('#z2', { opacity: 0, duration: 0.2 }, 10.3 + D3)
   // 目の中（黒目）から、アプリの画面が丸く広がって出てくる
-  .fromTo('#app', { clipPath: 'circle(0px at 540px 960px)' }, { clipPath: 'circle(1150px at 540px 960px)', duration: 0.6, ease: 'power2.inOut', immediateRender: false }, 10.72 + D)
-  .fromTo('#appimg', { scale: 1.25, y: -80, transformOrigin: '540px 960px' }, { scale: 1, y: 0, duration: 0.7, ease: 'power2.out', immediateRender: false }, 10.72 + D)
-  .to('#appimg', { y: -430, duration: 2.0, ease: 'power1.inOut' }, 11.6 + D)
-  .fromTo('#cap', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', immediateRender: false }, 11.5 + D)
-  .to('#dark', { opacity: 1, duration: 0.3 }, 13.3 + D);
-addEnd(tl, 13.6 + D, '空いてる教室は、<br><span class="o">探さなくていい。</span>');
+  .fromTo('#app', { clipPath: 'circle(0px at 540px 960px)' }, { clipPath: 'circle(1150px at 540px 960px)', duration: 0.6, ease: 'power2.inOut', immediateRender: false }, 10.72 + D3)
+  .fromTo('#appimg', { scale: 1.25, y: -80, transformOrigin: '540px 960px' }, { scale: 1, y: 0, duration: 0.7, ease: 'power2.out', immediateRender: false }, 10.72 + D3)
+  .to('#appimg', { y: -430, duration: 2.0, ease: 'power1.inOut' }, 11.6 + D3)
+  .fromTo('#cap', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out', immediateRender: false }, 11.5 + D3)
+  .to('#dark', { opacity: 1, duration: 0.3 }, 13.3 + D3);
+addEnd(tl, 13.6 + D3, '空いてる教室は、<br><span class="o">探さなくていい。</span>');
 tl.to({}, { duration: 0.01 }, window.DURATION);
 </script></body></html>

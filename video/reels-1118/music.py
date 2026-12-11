@@ -720,38 +720,39 @@ def r12():
 
 
 def r13():
-    """「この教室に、1人だけ」（v2・18.0秒）。カメラが止まらず流れるのに合わせて、曲も止めない。
-    問い（軽い刻み）→ 3・2・1 の「こち、こち、こち」→ 答えで「ぽん」と明るい音 → 寝ている子をゆっくり見る所は太鼓を抜いて子守歌のような音 → 黒板へ寄る「しゅっ」→ 第2問 → 答え
-    → 目の中へ入る低い音 → アプリの画面が広がる所で明るく上がる → 終わりの札の和音"""
-    D = 1.75; END = 13.6 + D
+    """「この教室に、1人だけ」（v3・22.0秒）。カメラが止まらず流れるのに合わせて、曲も止めない。
+    問い（軽い刻み）→ 3・2・1 の「こち、こち、こち」→ 答えで「ぽん」と明るい音 → 寝ている子をゆっくり見る所は太鼓を抜いて子守歌のような音 → 黒板へ寄る「しゅっ」
+    → 第2問（1問目と同じく 3・2・1）→ 答え → 見つめ合う所は太鼓を抜いて「とく、とく」→ 目の中へ入る低い音 → アプリの画面が広がる所で明るく上がる → 終わりの札の和音"""
+    D = 1.75; D2 = D + 2.5; D3 = D2 + 1.5; END = 13.6 + D3
     m = Mix(END + 2.65); B = 0.5; t = 0.2; k = 0
-    while t < 13.3 + D - 1e-6:
-        ch = CHORDS[PROG[(k // 2) % 4]]; sleep = 5.6 <= t < 6.2 + D; dive = 10.6 + D <= t < 10.95 + D
+    while t < 13.3 + D3 - 1e-6:
+        ch = CHORDS[PROG[(k // 2) % 4]]; sleep = 5.6 <= t < 6.2 + D; stare = 9.9 + D2 <= t < 10.2 + D3; dive = 10.2 + D3 <= t < 10.95 + D3
         if not dive:
-            m.add(pluck(note(ch[0]) / 2, 0.5, 0.55), t, 0.32 if sleep else 0.5)
-            if not sleep:
+            m.add(pluck(note(ch[0]) / 2, 0.5, 0.55), t, 0.32 if sleep or stare else 0.5)
+            if stare: m.add(tick(300), t + 0.02, 0.3); m.add(tick(240), t + 0.2, 0.2)                     # とく、とく
+            elif not sleep:
                 for j, n in enumerate([ch[1], ch[3], ch[2], ch[3]]): m.add(pluck(note(n) * 2, 0.35), t + j * B / 4, 0.13, (-0.4, 0.4)[j % 2])
             elif k % 2 == 0: m.add(soft(note(ch[2]) * 2, 1.2, 0.7), t, 0.12); m.add(soft(note(ch[1]) * 2, 1.2, 0.7), t + B, 0.1)
-            if t >= 4.4 and not sleep: m.add(hat(), t + B / 2, 0.14, -0.3)
-            if 4.4 <= t < 5.6 or 8.7 + D <= t < 10.6 + D or t >= 10.95 + D: m.add(kick(), t, 0.7)
-            if t >= 10.95 + D and k % 2: m.add(clap(), t, 0.16, 0.1)
+            if t >= 4.4 and not sleep and not stare: m.add(hat(), t + B / 2, 0.14, -0.3)
+            if 4.4 <= t < 5.6 or 8.9 + D2 <= t < 9.9 + D2 or t >= 10.95 + D3: m.add(kick(), t, 0.7)
+            if t >= 10.95 + D3 and k % 2: m.add(clap(), t, 0.16, 0.1)
         k += 1; t += B
-    for i, t0 in enumerate((2.2, 2.93, 3.66)): m.add(tick(1100 - 120 * i), t0, 0.4); m.add(tick(1600), t0 + 0.36, 0.14)      # 3・2・1
+    for c0 in (2.2, 10.5):
+        for i in range(3): m.add(tick(1100 - 120 * i), c0 + 0.73 * i, 0.4); m.add(tick(1600), c0 + 0.73 * i + 0.36, 0.14)      # 3・2・1（2回）
     m.add(whoosh(0.9), 4.45, 0.3)                                                    # 寝ている子へ回りこむ
     m.add(pop(880), 5.55, 0.4); m.add(bell(note("A5")), 5.6, 0.14); m.add(bell(note("D6")), 5.78, 0.1)    # ここ！
     m.add(whoosh(0.7), 6.3 + D, 0.36)                                                # 黒板へ
     m.add(thud(), 6.9 + D, 0.25)
     m.add(whoosh(0.9), 6.95 + D, 0.22)                                               # 引く
     for n, d in (("F#5", 0), ("A5", 0.18), ("B5", 0.36)): m.add(mallet(note(n), 0.6), 7.3 + D + d, 0.22)
-    m.add(whoosh(0.8), 8.85 + D, 0.28)                                               # こっちを見ている子へ
-    m.add(pop(660), 9.85 + D, 0.4); m.add(mallet(note("D5"), 0.8), 9.9 + D, 0.25); m.add(mallet(note("C#5"), 0.8), 10.15 + D, 0.22)   # ……見てた。
-    m.add(drone(note("D2"), 0.7, swell=True), 10.3 + D, 0.45); m.add(whoosh(0.6), 10.7 + D, 0.3)        # 目の中へ → アプリの画面が広がる
-    m.add(impact(), 10.98 + D, 0.4)
-    for i, n in enumerate(("D5", "F#5", "A5", "D6")): m.add(bell(note(n)), 11.0 + D + i * 0.09, 0.12)
-    m.add(pop(990), 11.5 + D, 0.3)                                                   # 「見てたのは、空き教室。」
+    m.add(whoosh(0.8), 8.85 + D2, 0.28)                                              # こっちを見ている子へ
+    m.add(pop(660), 9.95 + D2, 0.4); m.add(mallet(note("D5"), 0.8), 10.0 + D2, 0.25); m.add(mallet(note("C#5"), 0.8), 10.25 + D2, 0.22)   # ……見てた。
+    m.add(drone(note("D2"), 0.7, swell=True), 10.3 + D3, 0.45); m.add(whoosh(0.6), 10.7 + D3, 0.3)      # 目の中へ → アプリの画面が広がる
+    m.add(impact(), 10.98 + D3, 0.4)
+    for i, n in enumerate(("D5", "F#5", "A5", "D6")): m.add(bell(note(n)), 11.0 + D3 + i * 0.09, 0.12)
+    m.add(pop(990), 11.5 + D3, 0.3)                                                  # 「見てたのは、空き教室。」
     for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 2.3, 1.6), END + 0.05, 0.17)
     m.add(bell(note("F#6")), END + 0.3, 0.08); m.add(bell(note("D6")), END + 0.75, 0.06)
-    pass                                                                             # 18.0秒
     master(m, "r13", fade_out=1.2)
 
 
