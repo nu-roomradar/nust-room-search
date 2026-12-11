@@ -170,6 +170,13 @@ def render(sc, mode, out, f1, args):
         sc.render.resolution_percentage = 50; sc.cycles.samples = 12
         for tt in [float(x) for x in args[1].split(",")]:
             sc.frame_set(int(round(tt * sc.render.fps))); sc.render.filepath = os.path.join(out, f"pv_{tt}.png"); bpy.ops.render.render(write_still=True)
+    elif mode == "sub":                                                          # sub はじめ おわり 分け数：コマとコマの間を描く（ゆっくり見せたい所。f0140_2.png のように出る）
+        a, b, n = int(args[1]), int(args[2]), int(args[3])
+        for f in range(a, b):
+            for k in range(1, n):
+                path = os.path.join(out, f"f{f:04d}_{k}.png")
+                if os.path.exists(path): continue
+                sc.frame_set(f, subframe=k / n); sc.render.filepath = path; bpy.ops.render.render(write_still=True); print("コマ", f, k, flush=True)
     else:
         a, b = (int(args[1]), int(args[2])) if len(args) > 2 else (0, f1)        # render [はじめ おわり]：2本に分けて同時に描ける
         for f in range(a, b + 1):

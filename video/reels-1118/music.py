@@ -127,7 +127,8 @@ def groove(m, t0, t1, beat=0.5, drums=True, arp=True, start_bar=0):
 
 def master(m, name, fade_out):
     n = m.n; fo = int(fade_out * SR)
-    g = np.ones(n); g[-fo:] = np.linspace(1, 0, fo)
+    g = np.ones(n)
+    if fo: g[-fo:] = np.linspace(1, 0, fo)          # fade_out=0：くり返す曲（終わりを小さくしない）
     st = np.stack([m.L * g, m.R * g], 1)
     st /= max(1e-9, np.abs(st).max()) / 0.9
     raw = f"_{name}_raw.wav"; write(raw, st)
@@ -691,47 +692,66 @@ def r11():
 
 def r12():
     """「開けても、開けても」（9.0秒。切れ目なくくり返す）。120 拍/分で、1つのドアが3秒＝6拍。
-    ドアを開ける音 → 全員が振り向いた所で曲がぴたっと止まり、「ぽく」とひとつだけ鳴る（気まずい間）→ 閉める「とん」→ 歩く2歩で曲が戻る。
-    終わりを小さくしない（くり返したときに音が途切れないように）"""
-    m = Mix(9.0); B = 0.5
+    v2（2026-12-11 運営「bgmもループするようにして」）：曲を止めずに9秒ずっと鳴らし、終わりからはみ出た余韻を頭に重ねる（くり返しても途切れない）。
+    全員が振り向いた所は、太鼓と刻みを抜いて低い音と和音だけにする（気まずい間）。「ぽく、ぽく」はそのまま"""
+    L = 9.0; m = Mix(L + 3.0); B = 0.5
     for seg in range(3):
-        t0 = seg * 3.0; ch = CHORDS[PROG[seg % 4]]
-        for b in (0.0, 0.5, 2.5):                                                   # 曲が鳴るのは、開ける前と、歩きだしてから
-            m.add(kick(), t0 + b, 0.8); m.add(pluck(note(ch[0]) / 2, 0.45, 0.55), t0 + b, 0.55)
-            m.add(hat(), t0 + b + B / 2, 0.16, -0.3)
+        t0 = seg * 3.0; ch = CHORDS[PROG[(0, 1, 3)[seg]]]                            # 3つ目の和音から最初へ戻るとつながる
+        for i in range(6):
+            b = i * B; quiet = 2 <= i <= 4                                            # 1.0〜2.5秒が気まずい間
+            m.add(pluck(note(ch[0]) / 2, 0.45, 0.55), t0 + b, 0.3 if quiet else 0.55)
+            if quiet:
+                if i == 2:
+                    for n in ch[1:]: m.add(soft(note(n), 1.7, 0.9), t0 + b, 0.1)
+                continue
+            m.add(kick(), t0 + b, 0.8); m.add(hat(), t0 + b + B / 2, 0.16, -0.3)
             for j, n in enumerate([ch[1], ch[2], ch[3], ch[2]]): m.add(pluck(note(n) * 2, 0.35), t0 + b + j * B / 4, 0.15, (-0.4, 0.4)[j % 2])
         m.add(door_open(), t0 + 0.34, 0.6)                                          # 開ける
-        m.add(mallet(note(("E5", "D5", "C#5")[seg]), 0.5), t0 + 0.98, 0.3)          # 止まる直前の1音（だんだん下がる）
+        m.add(mallet(note(("E5", "D5", "C#5")[seg]), 0.5), t0 + 0.98, 0.3)          # 間に入る直前の1音（だんだん下がる）
         m.add(tick(700), t0 + 1.5, 0.3); m.add(tick(520), t0 + (1.86 if seg < 2 else 1.75), 0.22)     # 気まずい間の「ぽく、ぽく」
         if seg == 2: m.add(tick(520), t0 + 2.0, 0.16)
         m.add(thud(), t0 + 2.32, 0.4)                                               # 閉める
         m.add(clap(), t0 + 2.75, 0.2, 0.1)
-    master(m, "r12", fade_out=0.02)
+    n = int(L * SR)                                                                  # 9秒からはみ出た余韻を、頭に重ねる
+    for ch_ in ("L", "R"):
+        x = getattr(m, ch_); x[: len(x) - n] += x[n:]; setattr(m, ch_, x[:n])
+    m.n = n
+    master(m, "r12", fade_out=0)
 
 
 def r13():
-    """「この教室に、1人だけ」（13.6秒）。カメラが止まらず流れるのに合わせて、曲も止めない。
-    問い（軽い刻み）→ 3・2・1 の「こち、こち、こち」→ 答えで「ぽん」と明るい音 → 黒板へ寄る「しゅっ」→ 第2問 → 答え → 目の中へ入る低い音 → 終わりの札の和音"""
-    m = Mix(13.6); B = 0.5; t = 0.2; k = 0
-    while t < 10.6 - 1e-6:
-        ch = CHORDS[PROG[(k // 2) % 4]]
-        m.add(pluck(note(ch[0]) / 2, 0.5, 0.55), t, 0.5)
-        for j, n in enumerate([ch[1], ch[3], ch[2], ch[3]]): m.add(pluck(note(n) * 2, 0.35), t + j * B / 4, 0.13, (-0.4, 0.4)[j % 2])
-        if t >= 4.4: m.add(hat(), t + B / 2, 0.14, -0.3)
-        if 4.4 <= t < 6.2 or 8.7 <= t < 10.6: m.add(kick(), t, 0.7)
+    """「この教室に、1人だけ」（v2・17.95秒）。カメラが止まらず流れるのに合わせて、曲も止めない。
+    問い（軽い刻み）→ 3・2・1 の「こち、こち、こち」→ 答えで「ぽん」と明るい音 → 寝ている子をゆっくり見る所は太鼓を抜いて子守歌のような音 → 黒板へ寄る「しゅっ」→ 第2問 → 答え
+    → 目の中へ入る低い音 → アプリの画面が広がる所で明るく上がる → 終わりの札の和音"""
+    D = 1.75; END = 13.6 + D
+    m = Mix(END + 2.6); B = 0.5; t = 0.2; k = 0
+    while t < 13.3 + D - 1e-6:
+        ch = CHORDS[PROG[(k // 2) % 4]]; sleep = 5.6 <= t < 6.2 + D; dive = 10.6 + D <= t < 10.95 + D
+        if not dive:
+            m.add(pluck(note(ch[0]) / 2, 0.5, 0.55), t, 0.32 if sleep else 0.5)
+            if not sleep:
+                for j, n in enumerate([ch[1], ch[3], ch[2], ch[3]]): m.add(pluck(note(n) * 2, 0.35), t + j * B / 4, 0.13, (-0.4, 0.4)[j % 2])
+            elif k % 2 == 0: m.add(soft(note(ch[2]) * 2, 1.2, 0.7), t, 0.12); m.add(soft(note(ch[1]) * 2, 1.2, 0.7), t + B, 0.1)
+            if t >= 4.4 and not sleep: m.add(hat(), t + B / 2, 0.14, -0.3)
+            if 4.4 <= t < 5.6 or 8.7 + D <= t < 10.6 + D or t >= 10.95 + D: m.add(kick(), t, 0.7)
+            if t >= 10.95 + D and k % 2: m.add(clap(), t, 0.16, 0.1)
         k += 1; t += B
     for i, t0 in enumerate((2.2, 2.93, 3.66)): m.add(tick(1100 - 120 * i), t0, 0.4); m.add(tick(1600), t0 + 0.36, 0.14)      # 3・2・1
     m.add(whoosh(0.9), 4.45, 0.3)                                                    # 寝ている子へ回りこむ
     m.add(pop(880), 5.55, 0.4); m.add(bell(note("A5")), 5.6, 0.14); m.add(bell(note("D6")), 5.78, 0.1)    # ここ！
-    m.add(whoosh(0.7), 6.3, 0.36)                                                    # 黒板へ
-    m.add(thud(), 6.9, 0.25)
-    m.add(whoosh(0.9), 6.95, 0.22)                                                   # 引く
-    for n, d in (("F#5", 0), ("A5", 0.18), ("B5", 0.36)): m.add(mallet(note(n), 0.6), 7.3 + d, 0.22)
-    m.add(whoosh(0.8), 8.85, 0.28)                                                   # こっちを見ている子へ
-    m.add(pop(660), 9.85, 0.4); m.add(mallet(note("D5"), 0.8), 9.9, 0.25); m.add(mallet(note("C#5"), 0.8), 10.15, 0.22)   # ……見てた。
-    m.add(drone(note("D2"), 0.9, swell=True), 10.3, 0.5); m.add(impact(), 10.95, 0.45)                 # 目の中へ
-    for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 2.3, 1.6), 11.05, 0.17)
-    m.add(bell(note("F#6")), 11.3, 0.08); m.add(bell(note("D6")), 11.75, 0.06)
+    m.add(whoosh(0.7), 6.3 + D, 0.36)                                                # 黒板へ
+    m.add(thud(), 6.9 + D, 0.25)
+    m.add(whoosh(0.9), 6.95 + D, 0.22)                                               # 引く
+    for n, d in (("F#5", 0), ("A5", 0.18), ("B5", 0.36)): m.add(mallet(note(n), 0.6), 7.3 + D + d, 0.22)
+    m.add(whoosh(0.8), 8.85 + D, 0.28)                                               # こっちを見ている子へ
+    m.add(pop(660), 9.85 + D, 0.4); m.add(mallet(note("D5"), 0.8), 9.9 + D, 0.25); m.add(mallet(note("C#5"), 0.8), 10.15 + D, 0.22)   # ……見てた。
+    m.add(drone(note("D2"), 0.7, swell=True), 10.3 + D, 0.45); m.add(whoosh(0.6), 10.7 + D, 0.3)        # 目の中へ → アプリの画面が広がる
+    m.add(impact(), 10.98 + D, 0.4)
+    for i, n in enumerate(("D5", "F#5", "A5", "D6")): m.add(bell(note(n)), 11.0 + D + i * 0.09, 0.12)
+    m.add(pop(990), 11.5 + D, 0.3)                                                   # 「見てたのは、空き教室。」
+    for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 2.3, 1.6), END + 0.05, 0.17)
+    m.add(bell(note("F#6")), END + 0.3, 0.08); m.add(bell(note("D6")), END + 0.75, 0.06)
+    m.n = int((END + 2.6) * SR); m.L = m.L[:m.n]; m.R = m.R[:m.n]              # 17.95秒
     master(m, "r13", fade_out=1.2)
 
 
