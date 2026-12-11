@@ -49,3 +49,28 @@ video/*/sheet*.png
 video/*/music_check.png
 video/*/spec_*.png
 video/*/wave_*.png
+# 3D 広告：アプリの実画面の写真は capture.py で撮り直せる（大きいので入れない）
+video/desk-3d/assets/page*.png
+video/desk-3d/assets/modal*.png
+video/desk-3d/assets/view*.png
+video/desk-3d/assets/room*.png
+
+# ワークフローの試作用の一時的な作業ツリー（Claude Code が作って消す。コミットしない）
+.claude/worktrees/
+# リールの素材（desk-3d から写して使う。README の手順）
+video/reels-1118/assets/
+video/reels-1118/_video.mp4
+video/reels-1118/frames1/
+video/reels-1118/frames2/
+video/reels-1118/frames3/
+video/ad-1119/renders/
+video/ad-1119/out/
+video/ad-1119/assets/screen.png
+video/ad-1119/assets/*.otf
+video/xmas-1124/assets/
+video/xmas-1124/renders/
+video/reels-1118/frames10a/
+video/reels-1118/frames10b/
+video/reels-1118/frames10a_old/
+video/reels-1118/frames12/
+video/reels-1118/frames13/
