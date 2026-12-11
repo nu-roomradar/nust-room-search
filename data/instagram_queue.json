@@ -73,8 +73,10 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/a608ec80d7b7f1dd5d707024aeecd85d6b35eca2/assets/instagram/cm/reel17-loop-cover.jpg",
       "caption_file": "assets/instagram/cm/reel17-loop-caption.txt",
       "approved": "2026-12-11 動画・表紙・キャプションを見せ、運営者「ALLOK 日付だけ明日明後日で出して」。時刻の指定はなかったので、これまでと同じ 18:00 にした（リール17 を 12/12、リール18 を 12/13）。同日 運営者「やっぱり今日明日にして」で1日ずつ前へ（リール17 を 12/11、リール18 を 12/12。中身は変えていない）",
-      "status": "posting",
-      "started_at": "2026-12-11T18:03+09:00"
+      "status": "posted",
+      "started_at": "2026-12-11T18:03+09:00",
+      "media_id": "18069454136521395",
+      "posted_at": "2026-12-11T18:04+09:00"
     },
     {
       "id": "reel18-find-v3",
