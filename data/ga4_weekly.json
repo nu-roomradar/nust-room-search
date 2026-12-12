@@ -10,7 +10,8 @@
   "lp": {
    "users": 1,
    "sessions": 3,
-   "page_views": 4
+   "page_views": 4,
+   "from_instagram": 0
   },
   "events": {
    "search": 7,
@@ -30,7 +31,8 @@
   "lp": {
    "users": 0,
    "sessions": 0,
-   "page_views": 0
+   "page_views": 0,
+   "from_instagram": 0
   },
   "events": {
    "search": 1,
@@ -50,7 +52,8 @@
   "lp": {
    "users": 15,
    "sessions": 21,
-   "page_views": 25
+   "page_views": 25,
+   "from_instagram": 10
   },
   "events": {
    "search": 29,
@@ -70,7 +73,8 @@
   "lp": {
    "users": 32,
    "sessions": 47,
-   "page_views": 50
+   "page_views": 50,
+   "from_instagram": 33
   },
   "events": {
    "search": 47,
@@ -90,7 +94,8 @@
   "lp": {
    "users": 28,
    "sessions": 43,
-   "page_views": 46
+   "page_views": 46,
+   "from_instagram": 35
   },
   "events": {
    "search": 48,
@@ -110,7 +115,8 @@
   "lp": {
    "users": 18,
    "sessions": 25,
-   "page_views": 27
+   "page_views": 27,
+   "from_instagram": 18
   },
   "events": {
    "search": 25,
@@ -130,7 +136,8 @@
   "lp": {
    "users": 16,
    "sessions": 20,
-   "page_views": 23
+   "page_views": 23,
+   "from_instagram": 17
   },
   "events": {
    "search": 31,
@@ -157,7 +164,8 @@
   "lp": {
    "users": 640,
    "sessions": 821,
-   "page_views": 889
+   "page_views": 889,
+   "from_instagram": 25
   },
   "events": {
    "search": 722,
@@ -184,7 +192,8 @@
   "lp": {
    "users": 221,
    "sessions": 364,
-   "page_views": 403
+   "page_views": 403,
+   "from_instagram": 36
   },
   "events": {
    "search": 383,
@@ -211,7 +220,8 @@
   "lp": {
    "users": 175,
    "sessions": 269,
-   "page_views": 299
+   "page_views": 299,
+   "from_instagram": 34
   },
   "events": {
    "search": 201,
@@ -224,7 +234,8 @@
    "purpose_meeting": 3,
    "purpose_break": 11,
    "purpose_other": 1,
-   "purpose_skip": 8
+   "purpose_skip": 8,
+   "results_view": 827
   }
  },
  {
@@ -238,7 +249,8 @@
   "lp": {
    "users": 158,
    "sessions": 231,
-   "page_views": 269
+   "page_views": 269,
+   "from_instagram": 29
   },
   "events": {
    "search": 67,
@@ -251,7 +263,8 @@
    "purpose_meeting": 4,
    "purpose_break": 6,
    "purpose_other": 0,
-   "purpose_skip": 6
+   "purpose_skip": 6,
+   "results_view": 824
   }
  },
  {
@@ -265,7 +278,8 @@
   "lp": {
    "users": 152,
    "sessions": 198,
-   "page_views": 218
+   "page_views": 218,
+   "from_instagram": 48
   },
   "events": {
    "search": 72,
@@ -278,7 +292,8 @@
    "purpose_meeting": 4,
    "purpose_break": 13,
    "purpose_other": 0,
-   "purpose_skip": 2
+   "purpose_skip": 2,
+   "results_view": 863
   }
  },
  {
@@ -292,10 +307,12 @@
   "lp": {
    "users": 134,
    "sessions": 177,
-   "page_views": 196
+   "page_views": 196,
+   "from_instagram": 33
   },
   "events": {
    "search": 57,
+   "results_view": 813,
    "report_room": 19,
    "report_cancel": 3,
    "reserve_room": 0,
