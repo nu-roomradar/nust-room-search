@@ -1,100 +1,5 @@
 [
  {
-  "date": "2026-11-09",
-  "active_users": 103,
-  "new_users": 58,
-  "page_views": 252,
-  "sessions": 152,
-  "app": {
-   "active_users": 54,
-   "new_users": 29,
-   "page_views": 177,
-   "sessions": 85
-  },
-  "lp": {
-   "active_users": 49,
-   "new_users": 29,
-   "page_views": 75,
-   "sessions": 67
-  }
- },
- {
-  "date": "2026-11-10",
-  "active_users": 9,
-  "new_users": 3,
-  "page_views": 23,
-  "sessions": 23,
-  "app": {
-   "active_users": 6,
-   "new_users": 1,
-   "page_views": 15,
-   "sessions": 15
-  },
-  "lp": {
-   "active_users": 3,
-   "new_users": 2,
-   "page_views": 8,
-   "sessions": 8
-  }
- },
- {
-  "date": "2026-11-11",
-  "active_users": 113,
-  "new_users": 62,
-  "page_views": 304,
-  "sessions": 164,
-  "app": {
-   "active_users": 61,
-   "new_users": 30,
-   "page_views": 228,
-   "sessions": 90
-  },
-  "lp": {
-   "active_users": 52,
-   "new_users": 32,
-   "page_views": 76,
-   "sessions": 74
-  }
- },
- {
-  "date": "2026-11-12",
-  "active_users": 90,
-  "new_users": 46,
-  "page_views": 265,
-  "sessions": 132,
-  "app": {
-   "active_users": 46,
-   "new_users": 18,
-   "page_views": 199,
-   "sessions": 74
-  },
-  "lp": {
-   "active_users": 44,
-   "new_users": 28,
-   "page_views": 66,
-   "sessions": 58
-  }
- },
- {
-  "date": "2026-11-13",
-  "active_users": 103,
-  "new_users": 52,
-  "page_views": 303,
-  "sessions": 147,
-  "app": {
-   "active_users": 58,
-   "new_users": 26,
-   "page_views": 238,
-   "sessions": 95
-  },
-  "lp": {
-   "active_users": 45,
-   "new_users": 26,
-   "page_views": 65,
-   "sessions": 53
-  }
- },
- {
   "date": "2026-11-14",
   "active_users": 7,
   "new_users": 3,
@@ -529,6 +434,101 @@
    "new_users": 1,
    "page_views": 8,
    "sessions": 4
+  }
+ },
+ {
+  "date": "2026-12-07",
+  "active_users": 70,
+  "new_users": 39,
+  "page_views": 230,
+  "sessions": 102,
+  "app": {
+   "active_users": 37,
+   "new_users": 18,
+   "page_views": 187,
+   "sessions": 62
+  },
+  "lp": {
+   "active_users": 33,
+   "new_users": 21,
+   "page_views": 43,
+   "sessions": 40
+  }
+ },
+ {
+  "date": "2026-12-08",
+  "active_users": 95,
+  "new_users": 56,
+  "page_views": 292,
+  "sessions": 136,
+  "app": {
+   "active_users": 54,
+   "new_users": 27,
+   "page_views": 236,
+   "sessions": 88
+  },
+  "lp": {
+   "active_users": 41,
+   "new_users": 29,
+   "page_views": 56,
+   "sessions": 48
+  }
+ },
+ {
+  "date": "2026-12-09",
+  "active_users": 78,
+  "new_users": 33,
+  "page_views": 277,
+  "sessions": 114,
+  "app": {
+   "active_users": 50,
+   "new_users": 17,
+   "page_views": 239,
+   "sessions": 77
+  },
+  "lp": {
+   "active_users": 28,
+   "new_users": 16,
+   "page_views": 38,
+   "sessions": 37
+  }
+ },
+ {
+  "date": "2026-12-10",
+  "active_users": 63,
+  "new_users": 27,
+  "page_views": 163,
+  "sessions": 94,
+  "app": {
+   "active_users": 39,
+   "new_users": 13,
+   "page_views": 136,
+   "sessions": 68
+  },
+  "lp": {
+   "active_users": 24,
+   "new_users": 14,
+   "page_views": 27,
+   "sessions": 26
+  }
+ },
+ {
+  "date": "2026-12-11",
+  "active_users": 75,
+  "new_users": 32,
+  "page_views": 237,
+  "sessions": 105,
+  "app": {
+   "active_users": 45,
+   "new_users": 16,
+   "page_views": 198,
+   "sessions": 74
+  },
+  "lp": {
+   "active_users": 30,
+   "new_users": 16,
+   "page_views": 39,
+   "sessions": 31
   }
  }
 ]
