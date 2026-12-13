@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import chibi_lib
 from chibi_lib import *
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
-OUT = os.path.join(HERE, "..", "frames15"); FPS = 24; F1 = 371
+OUT = os.environ.get("R15_OUT") or os.path.join(HERE, "..", "frames15"); FPS = 24; F1 = 371
 chibi_lib.QUALITY.update(pct=100, samples=16, world="#f2ede4", world_strength=0.22, exposure=-0.22)
 sc, M = init(FPS); rnd = random.Random(7); R = math.radians
 st = mat("studio", srgb("#e9e2d5"), rough=0.32, coat=0.35); navy = mat("navy", srgb("#0b1730"), rough=0.55)
@@ -23,7 +23,7 @@ def area(loc, rot, size, size_y, energy, color=(1, 0.97, 0.93)):
     L.data.shape = "RECTANGLE"; L.data.size = size; L.data.size_y = size_y; L.data.energy = energy; L.data.color = color
 area((4.2, -3.0, 5.0), (R(38), 0, 0), 20, 3.5, 1650)                              # 大きくやわらかい主の光（手前の上から）
 area((4.2, 3.6, 4.2), (R(-60), 0, 0), 20, 1.6, 520, (1.0, 0.93, 0.84))           # 後ろからのふちの光
-area((-3.5, -1.5, 2.2), (0, R(-75), 0), 3, 3, 160, (0.88, 0.93, 1.0))             # 左からのうすい青
+area((-3.5, -1.5, 2.2), (0, R(-75), 0), 3, 3, 90, (0.88, 0.93, 1.0))             # 左からのうすい青
 
 # ── 0. 出だし：台の上に、立体のロゴだけ（x=-2.3） ──
 HX = -2.3
@@ -95,8 +95,10 @@ lm = bpy.data.materials.new("logo"); lm.use_nodes = True; nt = lm.node_tree; pb 
 tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = img; tex.extension = "EXTEND"
 mp.inputs["Location"].default_value = ((x0 + bw / 2) / IW, 1 - (y0 + bh / 2) / IH, 0); mp.inputs["Scale"].default_value = (bw / IW, bw / IH, 1)
 nt.links.new(tc.outputs["Object"], mp.inputs["Vector"]); nt.links.new(mp.outputs["Vector"], tex.inputs["Vector"])
-nt.links.new(tex.outputs["Color"], pb.inputs["Base Color"]); nt.links.new(tex.outputs["Color"], pb.inputs["Emission Color"])
-pb.inputs["Emission Strength"].default_value = 0.5; pb.inputs["Roughness"].default_value = 0.3; pb.inputs["Coat Weight"].default_value = 0.3; pb.inputs["Coat Roughness"].default_value = 0.08
+gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = float(os.environ.get("R15_G", "1.75")); hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = float(os.environ.get("R15_S", "1.12"))   # 明るいスタジオで白く飛ぶので、濃くしておく
+nt.links.new(tex.outputs["Color"], gm.inputs["Color"]); nt.links.new(gm.outputs["Color"], hs.inputs["Color"])
+nt.links.new(hs.outputs["Color"], pb.inputs["Base Color"]); nt.links.new(hs.outputs["Color"], pb.inputs["Emission Color"])
+pb.inputs["Emission Strength"].default_value = float(os.environ.get("R15_EM", "0.0")); pb.inputs["Roughness"].default_value = 0.3; pb.inputs["Coat Weight"].default_value = float(os.environ.get("R15_C", "0.12")); pb.inputs["Coat Roughness"].default_value = 0.08
 logo.data.materials.append(lm)
 def lerp(a, b, u): return a + (b - a) * u
 def nrm(rx, rz): return (math.sin(R(rx)) * math.sin(R(rz)), -math.sin(R(rx)) * math.cos(R(rz)), math.cos(R(rx)))
