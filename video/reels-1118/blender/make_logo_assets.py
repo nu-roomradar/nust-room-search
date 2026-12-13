@@ -49,18 +49,29 @@ print('ok')
 # ── リール21（r16_cm.py）用：きれいな立体ロゴのもとと、iPhone 風の画面 ──
 #   blender/logo_shape2.json … 輪かくを3倍に拡大してなめらかにしたもの    assets/logo_tex.png … ふちの暗い色を消して色を外へのばした絵（側面まできれいに色がのる）
 #   assets/ip_home.png・ip_app.png … 720x1560 の画面（上に時計などの帯。実在の会社の印は描かない）
+def smooth_contour(P, s_hi=42.0, s_lo=4.0, span=40, ang=40.0):
+    """輪かくの点をならす。まっすぐな所・ゆるい曲線は強く、角のまわりは弱く（元の絵が小さく、ふちが階段のようになっているため）"""
+    def g(sig, V=None):
+        V = P if V is None else V; k = int(sig * 3); x = np.arange(-k, k + 1); wgt = np.exp(-x * x / (2 * sig * sig)); wgt /= wgt.sum()
+        return np.stack([np.convolve(np.concatenate([V[-k:, i], V[:, i], V[:k, i]]), wgt, 'valid') for i in range(V.shape[1])], 1)
+    hi, lo = g(s_hi), g(s_lo); m = g(12.0)
+    a = m - np.roll(m, span, 0); b = np.roll(m, -span, 0) - m
+    turn = np.degrees(np.abs(np.arctan2(a[:, 0] * b[:, 1] - a[:, 1] * b[:, 0], (a * b).sum(1))))
+    c = np.clip(g(span / 3.0, (turn > ang).astype(float)[:, None]) * 2.2, 0, 1)
+    return (c * lo + (1 - c) * hi)[::4]
 K3 = 3; a3 = cv2.resize(im[:, :, 3], None, fx=K3, fy=K3, interpolation=cv2.INTER_CUBIC); a3 = cv2.GaussianBlur(a3, (0, 0), 5.0)
 m3 = cv2.erode((a3 > 128).astype(np.uint8) * 255, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
 cs3, _ = cv2.findContours(m3, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE); polys = []
 for c in cs3:
     if cv2.contourArea(c) < 60 * K3 * K3: continue
-    p = cv2.approxPolyDP(c, 1.0, True)[:, 0, :].astype(float) / K3
-    for _ in range(2):                                           # 角を2回けずってなめらかに（Chaikin）
-        q = np.roll(p, -1, axis=0); p = np.stack([0.75 * p + 0.25 * q, 0.25 * p + 0.75 * q], 1).reshape(-1, 2)
+    p = smooth_contour(c[:, 0, :].astype(float)) / K3
     polys.append([[round((x - cx) / w, 5), round(-(y - cy) / w, 5)] for x, y in p.tolist()])
 json.dump(dict(polys=polys, bbox=[x0, y0, w, hh], size=[im.shape[1], im.shape[0]]), open('blender/logo_shape2.json', 'w'))
 hole = cv2.dilate((im[:, :, 3] < 235).astype(np.uint8) * 255, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))   # ふちの黒ずんだ線ごと消して、内がわの色をのばす
-tex = cv2.inpaint(im[:, :, :3], hole, 7, cv2.INPAINT_TELEA); tex = cv2.resize(tex, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
+tex = cv2.inpaint(im[:, :, :3], hole, 7, cv2.INPAINT_TELEA); tex = cv2.resize(tex, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
+for _ in range(6): tex = cv2.bilateralFilter(tex, 0, 16, 9)       # 元の絵のざらつき（圧縮のむら）をならす。輪の線の境目は残す
+b1 = cv2.GaussianBlur(tex, (0, 0), 4.5).astype(np.float32); b2 = cv2.GaussianBlur(tex, (0, 0), 9.0).astype(np.float32)   # 輪の線の階段をぼかして消し、少しだけ締め直す
+tex = np.clip(b1 + 0.6 * (b1 - b2), 0, 255).astype(np.uint8)
 cv2.imwrite('assets/logo_tex.png', tex)
 
 W, H = 720, 1560; FB = 'fonts/NotoSansCJKjp-Bold.otf'; FM = 'fonts/NotoSansCJKjp-Medium.otf'

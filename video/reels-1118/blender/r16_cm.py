@@ -11,7 +11,7 @@ import chibi_lib
 from chibi_lib import *
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 OUT = os.environ.get("R16_OUT") or os.path.join(HERE, "..", "frames16"); FPS = 24; F1 = 371
-chibi_lib.QUALITY.update(pct=int(os.environ.get("R16_PCT", "100")), samples=16, world="#f2ede4", world_strength=0.22, exposure=-0.22)
+chibi_lib.QUALITY.update(pct=int(os.environ.get("R16_PCT", "100")), samples=int(os.environ.get("R16_SMP", "40")), world="#f2ede4", world_strength=0.22, exposure=-0.22)
 sc, M = init(FPS); rnd = random.Random(7); R = math.radians
 st = mat("studio", srgb("#e9e2d5"), rough=0.32, coat=0.35); navy = mat("navy", srgb("#0b1730"), rough=0.55)
 white = mat("white", srgb("#f7f5f0"), rough=0.5); alu = mat("alu", srgb("#c3c9d2"), rough=0.3, metal=0.9); wood = mat("wood", srgb("#e2cba6"), rough=0.35, coat=0.3)
@@ -103,7 +103,7 @@ img = bpy.data.images.load(os.path.join(HERE, "..", "assets", "logo_tex.png")); 
 lm = bpy.data.materials.new("logo"); lm.use_nodes = True; nt = lm.node_tree; pb = nt.nodes["Principled BSDF"]
 tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = img; tex.extension = "EXTEND"; tex.interpolation = "Cubic"
 mp.inputs["Location"].default_value = ((x0 + bw / 2) / IW, 1 - (y0 + bh / 2) / IH, 0); mp.inputs["Scale"].default_value = (bw / IW, bw / IH, 1)
-gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = float(os.environ.get("R16_G", "1.95")); hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = float(os.environ.get("R16_S", "1.25"))
+gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = float(os.environ.get("R16_G", "1.85")); hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = float(os.environ.get("R16_S", "1.08"))
 sx_ = nt.nodes.new("ShaderNodeSeparateXYZ"); ab = nt.nodes.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"; mr = nt.nodes.new("ShaderNodeMapRange"); vm = nt.nodes.new("ShaderNodeVectorMath"); vm.operation = "SCALE"
 mr.inputs["From Min"].default_value = 0.35; mr.inputs["From Max"].default_value = 0.9; mr.inputs["To Min"].default_value = 0.42; mr.inputs["To Max"].default_value = 1.0
 L_ = nt.links.new
