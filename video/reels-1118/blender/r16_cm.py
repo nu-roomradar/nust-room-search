@@ -22,6 +22,15 @@ def area(loc, rot, size, size_y, energy, color=(1, 0.97, 0.93)):
     L.data.shape = "RECTANGLE"; L.data.size = size; L.data.size_y = size_y; L.data.energy = energy; L.data.color = color
 area((4.2, -3.0, 5.0), (R(38), 0, 0), 20, 3.5, 1650); area((4.2, 3.6, 4.2), (R(-60), 0, 0), 20, 1.6, 520, (1.0, 0.93, 0.84)); area((-3.5, -1.5, 2.2), (0, R(-75), 0), 3, 3, 90, (0.88, 0.93, 1.0))
 
+# つやの映りこみ用の光の帯（つやにだけ映る。カメラにも、ものの明るさにも出ない）
+def strip(z, w, e, y=-3.2, tilt=0.0):
+    m = bpy.data.materials.new("strip"); m.use_nodes = True; nt_ = m.node_tree; nt_.nodes.clear()
+    em_ = nt_.nodes.new("ShaderNodeEmission"); em_.inputs["Strength"].default_value = e; o_ = nt_.nodes.new("ShaderNodeOutputMaterial"); nt_.links.new(em_.outputs[0], o_.inputs[0])
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(4.2, y, z), rotation=(R(90), R(tilt), 0)); P = bpy.context.object; P.scale = (30, w, 1); P.data.materials.append(m)
+    P.visible_camera = False; P.visible_diffuse = False; P.visible_transmission = False; P.visible_shadow = False
+SE = float(os.environ.get("R16_SE", "5"))
+if SE > 0: strip(2.05, 0.22, SE); strip(0.55, 0.10, SE * 0.7); strip(3.2, 0.5, SE * 0.5)
+
 def curve_mesh(name, polys, extrude=0.0, bevel=0.0, res=4, parent=None):
     """閉じた線（XY 平面）を面にして、厚み（±extrude）と丸いふちを付ける"""
     cu = bpy.data.curves.new(name, "CURVE"); cu.dimensions = "2D"; cu.fill_mode = "BOTH"; cu.extrude = extrude; cu.bevel_depth = bevel; cu.bevel_resolution = res
@@ -94,14 +103,14 @@ img = bpy.data.images.load(os.path.join(HERE, "..", "assets", "logo_tex.png")); 
 lm = bpy.data.materials.new("logo"); lm.use_nodes = True; nt = lm.node_tree; pb = nt.nodes["Principled BSDF"]
 tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = img; tex.extension = "EXTEND"; tex.interpolation = "Cubic"
 mp.inputs["Location"].default_value = ((x0 + bw / 2) / IW, 1 - (y0 + bh / 2) / IH, 0); mp.inputs["Scale"].default_value = (bw / IW, bw / IH, 1)
-gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = float(os.environ.get("R16_G", "1.75")); hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = float(os.environ.get("R16_S", "1.15"))
+gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = float(os.environ.get("R16_G", "1.95")); hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = float(os.environ.get("R16_S", "1.15"))
 sx_ = nt.nodes.new("ShaderNodeSeparateXYZ"); ab = nt.nodes.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"; mr = nt.nodes.new("ShaderNodeMapRange"); vm = nt.nodes.new("ShaderNodeVectorMath"); vm.operation = "SCALE"
 mr.inputs["From Min"].default_value = 0.35; mr.inputs["From Max"].default_value = 0.9; mr.inputs["To Min"].default_value = 0.42; mr.inputs["To Max"].default_value = 1.0
 L_ = nt.links.new
 L_(tc.outputs["Object"], mp.inputs["Vector"]); L_(mp.outputs["Vector"], tex.inputs["Vector"]); L_(tex.outputs["Color"], gm.inputs["Color"]); L_(gm.outputs["Color"], hs.inputs["Color"])
 L_(tc.outputs["Normal"], sx_.inputs[0]); L_(sx_.outputs["Z"], ab.inputs[0]); L_(ab.outputs[0], mr.inputs["Value"]); L_(hs.outputs["Color"], vm.inputs[0]); L_(mr.outputs["Result"], vm.inputs["Scale"])
 L_(vm.outputs["Vector"], pb.inputs["Base Color"])
-pb.inputs["Roughness"].default_value = 0.24; pb.inputs["Coat Weight"].default_value = float(os.environ.get("R16_C", "0.3")); pb.inputs["Coat Roughness"].default_value = 0.05
+pb.inputs["Roughness"].default_value = float(os.environ.get("R16_R", "0.1")); pb.inputs["Coat Weight"].default_value = float(os.environ.get("R16_C", "1.0")); pb.inputs["Coat Roughness"].default_value = float(os.environ.get("R16_CR", "0.02"))
 logo.data.materials.append(lm)
 def lerp(a, b, u): return a + (b - a) * u
 def nrm(rx, rz): return (math.sin(R(rx)) * math.sin(R(rz)), -math.sin(R(rx)) * math.cos(R(rz)), math.cos(R(rx)))
