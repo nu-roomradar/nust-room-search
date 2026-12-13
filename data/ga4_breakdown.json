@@ -1,38 +1,38 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-14",
  "period": {
-  "start": "2026-11-14",
-  "end": "2026-12-11"
+  "start": "2026-11-16",
+  "end": "2026-12-13"
  },
  "totals": {
   "all": {
-   "active_users": 1067,
-   "new_users": 818,
-   "sessions": 2348,
-   "page_views": 4566,
-   "events": 18926
+   "active_users": 1086,
+   "new_users": 834,
+   "sessions": 2380,
+   "page_views": 4625,
+   "events": 19189
   },
   "app": {
-   "active_users": 558,
-   "new_users": 409,
-   "sessions": 1553,
-   "page_views": 3671,
-   "events": 15387
+   "active_users": 564,
+   "new_users": 413,
+   "sessions": 1567,
+   "page_views": 3702,
+   "events": 15547
   },
   "lp": {
-   "active_users": 509,
-   "new_users": 409,
-   "sessions": 796,
-   "page_views": 895,
-   "events": 3539
+   "active_users": 522,
+   "new_users": 421,
+   "sessions": 817,
+   "page_views": 923,
+   "events": 3642
   }
  },
  "events": {
-  "search": 249,
-  "results_view": 3503,
+  "search": 253,
+  "results_view": 3531,
   "report_room": 49,
   "report_cancel": 4,
-  "purpose_study": 99,
+  "purpose_study": 101,
   "purpose_group": 11,
   "purpose_meeting": 13,
   "purpose_break": 31,
@@ -42,7 +42,7 @@
  "purposes": [
   {
    "label": "study",
-   "count": 99
+   "count": 101
   },
   {
    "label": "group",
@@ -65,15 +65,15 @@
  "search_building": [
   {
    "label": "tower",
-   "count": 93
+   "count": 91
   },
   {
    "label": "all",
-   "count": 76
+   "count": 80
   },
   {
    "label": "main",
-   "count": 62
+   "count": 64
   },
   {
    "label": "funabashi",
@@ -83,15 +83,15 @@
  "search_period": [
   {
    "label": "3",
-   "count": 86
+   "count": 88
   },
   {
    "label": "4",
-   "count": 48
+   "count": 49
   },
   {
    "label": "2",
-   "count": 45
+   "count": 46
   },
   {
    "label": "5",
@@ -125,11 +125,11 @@
   },
   {
    "label": "月",
-   "count": 35
+   "count": 40
   },
   {
    "label": "土",
-   "count": 8
+   "count": 7
   }
  ],
  "report_rooms": [
@@ -269,15 +269,15 @@
  "channels": [
   {
    "label": "Referral",
-   "sessions": 1351
+   "sessions": 1370
   },
   {
    "label": "Direct",
-   "sessions": 812
+   "sessions": 814
   },
   {
    "label": "Organic Social",
-   "sessions": 151
+   "sessions": 163
   },
   {
    "label": "Organic Search",
