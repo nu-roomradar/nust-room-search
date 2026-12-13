@@ -812,5 +812,33 @@ def r15():
     master(m, "r15", fade_out=1.2)
 
 
+def r16():
+    """「アプリの CM」（18.0秒）。r15 と同じ明るい音。ロゴが飛ぶ／着く所とアプリが開く所を新しい流れに合わせ、画面に寄っている間（5〜9秒）は拍を足して前へ進む感じに"""
+    m = Mix(18.0); B = 0.5; t = 0.0; k = 0
+    for n in ("D3", "A3", "F#4", "A4"): m.add(soft(note(n), 2.6, 1.4), 0.05, 0.15)
+    m.add(bell(note("D6")), 0.2, 0.08); m.add(bell(note("A5")), 0.7, 0.06)
+    t = 1.5
+    while t < 15.0 - 1e-6:
+        ch = CHORDS[PROG[(k // 2) % 4]]
+        m.add(pluck(note(ch[0]) / 2, 0.5, 0.55), t, 0.45)
+        for j, n in enumerate([ch[1], ch[3], ch[2], ch[3]]): m.add(pluck(note(n) * 2, 0.35), t + j * B / 4, 0.12, (-0.4, 0.4)[j % 2])
+        if t >= 2.5: m.add(kick(), t, 0.6); m.add(hat(), t + B / 2, 0.13, -0.3)
+        if t >= 5.0 and k % 2: m.add(clap(), t, 0.16, 0.1)
+        k += 1; t += B
+    for t0 in (1.85, 9.35, 11.35): m.add(whoosh(0.85), t0, 0.25)                                    # 飛ぶ
+    for i, (t0, n) in enumerate(((3.0, "D5"), (10.33, "A5"), (12.5, "D6"))):                        # 着く
+        m.add(pop(620 + 120 * i), t0, 0.34); m.add(mallet(note(n), 0.7), t0 + 0.03, 0.25); m.add(bell(note(n) * 2), t0 + 0.05, 0.06)
+    m.add(tick(900), 3.9, 0.3); m.add(pop(990), 4.0, 0.3)                                          # アプリが開く
+    for i, n in enumerate(("A5", "D6", "F#6")): m.add(bell(note(n)), 4.04 + i * 0.07, 0.08)
+    m.add(whoosh(0.5), 4.3, 0.18)                                                                  # 画面へ寄る
+    for i, n in enumerate(("F#5", "A5", "D6")): m.add(bell(note(n)), 7.1 + i * 0.09, 0.07)          # 「ひと目でわかる」
+    m.add(pop(880), 8.85, 0.25)                                                                    # 画面からロゴが出る
+    for i, n in enumerate(("D5", "F#5", "A5", "D6")): m.add(bell(note(n)), 12.55 + i * 0.08, 0.1)   # 3人の上でひらく
+    m.add(whoosh(0.6), 14.6, 0.3); m.add(impact(), 15.25, 0.4)
+    for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 2.5, 1.6), 15.4, 0.17)
+    m.add(bell(note("F#6")), 15.7, 0.08); m.add(bell(note("D6")), 16.15, 0.06)
+    master(m, "r16", fade_out=1.2)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16}[sys.argv[1]]()

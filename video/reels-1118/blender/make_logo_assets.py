@@ -45,3 +45,54 @@ for c in range(4):
 bg.save('assets/phone_home.png')
 ap = Image.open('assets/app_main.png').convert('RGB'); ap.crop((0, 0, ap.width, int(ap.width * H / W))).resize((W, H)).save('assets/phone_app.png')
 print('ok')
+
+# ── リール21（r16_cm.py）用：きれいな立体ロゴのもとと、iPhone 風の画面 ──
+#   blender/logo_shape2.json … 輪かくを3倍に拡大してなめらかにしたもの    assets/logo_tex.png … ふちの暗い色を消して色を外へのばした絵（側面まできれいに色がのる）
+#   assets/ip_home.png・ip_app.png … 720x1560 の画面（上に時計などの帯。実在の会社の印は描かない）
+K3 = 3; a3 = cv2.resize(im[:, :, 3], None, fx=K3, fy=K3, interpolation=cv2.INTER_CUBIC); a3 = cv2.GaussianBlur(a3, (0, 0), 5.0)
+m3 = cv2.erode((a3 > 128).astype(np.uint8) * 255, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+cs3, _ = cv2.findContours(m3, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE); polys = []
+for c in cs3:
+    if cv2.contourArea(c) < 60 * K3 * K3: continue
+    p = cv2.approxPolyDP(c, 1.0, True)[:, 0, :].astype(float) / K3
+    for _ in range(2):                                           # 角を2回けずってなめらかに（Chaikin）
+        q = np.roll(p, -1, axis=0); p = np.stack([0.75 * p + 0.25 * q, 0.25 * p + 0.75 * q], 1).reshape(-1, 2)
+    polys.append([[round((x - cx) / w, 5), round(-(y - cy) / w, 5)] for x, y in p.tolist()])
+json.dump(dict(polys=polys, bbox=[x0, y0, w, hh], size=[im.shape[1], im.shape[0]]), open('blender/logo_shape2.json', 'w'))
+hole = cv2.dilate((im[:, :, 3] < 235).astype(np.uint8) * 255, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))   # ふちの黒ずんだ線ごと消して、内がわの色をのばす
+tex = cv2.inpaint(im[:, :, :3], hole, 7, cv2.INPAINT_TELEA); tex = cv2.resize(tex, None, fx=2, fy=2, interpolation=cv2.INTER_LANCZOS4)
+cv2.imwrite('assets/logo_tex.png', tex)
+
+W, H = 720, 1560; FB = 'fonts/NotoSansCJKjp-Bold.otf'; FM = 'fonts/NotoSansCJKjp-Medium.otf'
+def status(d, col):                                              # 上の帯：時計・電波・電池（形だけ）
+    d.text((112, 62), '13:40', font=ImageFont.truetype(FB, 34), fill=col, anchor='mm')
+    for i in range(4): d.rounded_rectangle((548 + i * 13, 72 - 8 - i * 6, 557 + i * 13, 74), 3, fill=col)
+    d.rounded_rectangle((618, 50, 672, 74), 8, outline=col, width=3); d.rounded_rectangle((623, 55, 660, 69), 4, fill=col)
+bg = Image.new('RGB', (W, H)); px = bg.load()
+for y in range(H):
+    for x in range(W):
+        t = y / H; u = x / W
+        px[x, y] = (int(30 + 150 * t * t + 40 * u), int(70 + 90 * t), int(170 + 50 * (1 - t) + 20 * u))
+bg = bg.filter(ImageFilter.GaussianBlur(3)); d = ImageDraw.Draw(bg, 'RGBA'); status(d, (255, 255, 255, 240))
+COL = ['#ff8a65', '#ffd54f', '#81c784', '#64b5f6', '#ba68c8', '#4dd0e1', '#f06292', '#a1887f', '#90a4ae', '#aed581', '#ffb74d', '#7986cb']
+S = 128; GX = (W - 4 * S) / 5; k = 0; IC = None
+for r in range(5):
+    for c in range(4):
+        x = GX + c * (S + GX); y = 170 + r * 208
+        if (r, c) == (2, 1):                                     # RoomRadar のアイコンの枠（中心は ip_shape.json に書き出す）
+            d.rounded_rectangle((x, y, x + S, y + S), 30, fill='#0b1730'); IC = [x + S / 2, y + S / 2]
+            d.text((x + S / 2, y + S + 28), 'RoomRadar', font=ImageFont.truetype(FM, 23), fill=(255, 255, 255, 245), anchor='mm')
+        else:
+            d.rounded_rectangle((x, y, x + S, y + S), 30, fill=COL[k % 12]); k += 1; sh = k % 3
+            if sh == 0: d.ellipse((x + 40, y + 40, x + S - 40, y + S - 40), fill=(255, 255, 255, 200))
+            elif sh == 1: d.rounded_rectangle((x + 36, y + 44, x + S - 36, y + S - 44), 10, fill=(255, 255, 255, 200))
+            else: d.polygon([(x + S / 2, y + 36), (x + S - 38, y + S - 40), (x + 38, y + S - 40)], fill=(255, 255, 255, 200))
+            d.rounded_rectangle((x + 26, y + S + 20, x + S - 26, y + S + 33), 6, fill=(255, 255, 255, 120))
+d.rounded_rectangle((34, H - 232, W - 34, H - 44), 60, fill=(255, 255, 255, 70))
+for c in range(4):
+    x = GX + c * (S + GX); d.rounded_rectangle((x, H - 202, x + S, H - 202 + S), 30, fill=COL[(c * 3 + 5) % 12])
+bg.save('assets/ip_home.png'); json.dump(dict(icon=IC, size=[W, H], icon_px=S), open('blender/ip_shape.json', 'w'))
+ap = Image.open('assets/app_main.png').convert('RGB'); TOP = 96; sc_ = W / ap.width
+ap = ap.resize((W, int(ap.height * sc_))); can = Image.new('RGB', (W, H), ap.getpixel((6, 6))); can.paste(ap.crop((0, 0, W, H - TOP)), (0, TOP))
+status(ImageDraw.Draw(can, 'RGBA'), (255, 255, 255, 240)); can.save('assets/ip_app.png')
+print('ok2', IC)
