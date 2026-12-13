@@ -787,23 +787,28 @@ def r14():
 
 
 def r15():
-    """「ロゴ、いろんな所へ」（13.5秒）。明るく軽く。ロゴが飛ぶ所で「しゅっ」、着く所で「ぽん」と1音ずつ上がっていき、3人の上で和音がひらく → 終わりの札"""
-    m = Mix(13.5); B = 0.5; t = 0.0; k = 0
-    while t < 10.5 - 1e-6:
+    """「ロゴ、いろんな所へ」（v2・18.0秒）。明るく軽く。出だしは和音だけで静かに → ロゴが飛ぶ所で「しゅっ」、着く所で「ぽん」と1音ずつ上がっていく
+    → スマホでアプリが開く所は「こつ・ぱっ」→ 3人の上で和音がひらく → 終わりの札"""
+    m = Mix(18.0); B = 0.5; t = 0.0; k = 0
+    for n in ("D3", "A3", "F#4", "A4"): m.add(soft(note(n), 2.6, 1.4), 0.05, 0.15)                 # 出だし：ロゴだけ
+    m.add(bell(note("D6")), 0.2, 0.08); m.add(bell(note("A5")), 0.7, 0.06)
+    t = 1.5
+    while t < 15.0 - 1e-6:
         ch = CHORDS[PROG[(k // 2) % 4]]
         m.add(pluck(note(ch[0]) / 2, 0.5, 0.55), t, 0.45)
         for j, n in enumerate([ch[1], ch[3], ch[2], ch[3]]): m.add(pluck(note(n) * 2, 0.35), t + j * B / 4, 0.12, (-0.4, 0.4)[j % 2])
-        if t >= 2.4: m.add(kick(), t, 0.6); m.add(hat(), t + B / 2, 0.13, -0.3)
-        if t >= 6.7 and k % 2: m.add(clap(), t, 0.16, 0.1)
+        if t >= 2.5: m.add(kick(), t, 0.6); m.add(hat(), t + B / 2, 0.13, -0.3)
+        if t >= 9.0 and k % 2: m.add(clap(), t, 0.16, 0.1)
         k += 1; t += B
-    m.add(bell(note("A5")), 0.15, 0.1)
-    for t0 in (1.42, 3.67, 5.83, 8.0): m.add(whoosh(0.8), t0, 0.26)                              # 飛ぶ
-    for i, (t0, n) in enumerate(((2.42, "D5"), (4.67, "F#5"), (6.75, "A5"), (9.17, "D6"))):       # 着く（だんだん上がる）
-        m.add(pop(660 + 110 * i), t0, 0.36); m.add(mallet(note(n), 0.7), t0 + 0.03, 0.26); m.add(bell(note(n) * 2), t0 + 0.05, 0.07)
-    for i, n in enumerate(("D5", "F#5", "A5", "D6")): m.add(bell(note(n)), 9.2 + i * 0.08, 0.1)    # 3人の上でひらく
-    m.add(whoosh(0.6), 10.25, 0.3); m.add(impact(), 10.72, 0.4)                                   # 手前へ → 札
-    for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 2.5, 1.6), 10.85, 0.17)
-    m.add(bell(note("F#6")), 11.15, 0.08); m.add(bell(note("D6")), 11.6, 0.06)
+    for t0 in (1.67, 3.58, 6.25, 8.17, 10.08, 12.08): m.add(whoosh(0.85), t0, 0.25)                # 飛ぶ
+    for i, (t0, n) in enumerate(((2.58, "D5"), (4.58, "E5"), (7.25, "F#5"), (9.08, "A5"), (11.08, "B5"), (13.25, "D6"))):   # 着く（だんだん上がる）
+        m.add(pop(620 + 80 * i), t0, 0.34); m.add(mallet(note(n), 0.7), t0 + 0.03, 0.25); m.add(bell(note(n) * 2), t0 + 0.05, 0.06)
+    m.add(tick(900), 5.1, 0.3); m.add(pop(990), 5.2, 0.3)                                         # アプリが開く
+    for i, n in enumerate(("A5", "D6", "F#6")): m.add(bell(note(n)), 5.24 + i * 0.07, 0.08)
+    for i, n in enumerate(("D5", "F#5", "A5", "D6")): m.add(bell(note(n)), 13.3 + i * 0.08, 0.1)   # 3人の上でひらく
+    m.add(whoosh(0.6), 14.6, 0.3); m.add(impact(), 15.25, 0.4)                                    # 手前へ → 札
+    for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 2.5, 1.6), 15.4, 0.17)
+    m.add(bell(note("F#6")), 15.7, 0.08); m.add(bell(note("D6")), 16.15, 0.06)
     master(m, "r15", fade_out=1.2)
 
 

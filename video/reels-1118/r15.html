@@ -1,37 +1,40 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
-<!-- リール20「ロゴ、いろんな所へ」（2026-12-13 運営「Apple くらいの高品質な1と2両方」の案2）。13.5秒・24コマ/秒。
-     絵は 3D（blender/r15_logo.py → frames15/ の 0〜263）。明るいスタジオで、ロゴが1回の流れで移っていく（カットなし）：
-     ポスター → 子の持つスマホ → ノートの表紙 → ノートパソコンのふた → 机を囲む3人の上に大きく → 手前へ来て、終わりの札。
+<!-- リール20「ロゴ、いろんな所へ」（2026-12-13 運営「Apple くらいの高品質な1と2両方」の案2）。18.0秒・24コマ/秒（v2：運営「もうちょっといろんな場面が欲しい。スマホにアプリが入ってる状態とか、ロゴを3D化するとか」）。
+     絵は 3D（blender/r15_logo.py → frames15/ の 0〜371）。明るいスタジオで、ロゴが1回の流れで移っていく（カットなし）：
+     立体のロゴだけの出だし → ポスター → スマホのホーム画面のアイコン（押すとアプリの実画面が開く）→ ノートの表紙 → ノートパソコンのふた → 胸のバッジ → 机を囲む3人の上に大きく → 手前へ来て、終わりの札。
      ステッカーやパソコンは見せ方の例（実物は作っていない）。人はデフォルメ。ロゴは自分たちのものだけ。
      書き出し： python3 render.py r15.html --fps 24 --out out-r15.mp4 --audio r15.wav -->
 <link rel="stylesheet" href="common.css">
 <style>
 body{background:#e9e4da}
 #bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
-.w{position:absolute;left:0;right:0;top:205px;text-align:center;font-weight:900;font-size:92px;letter-spacing:.02em;color:#0b1730;opacity:0}
+.w{position:absolute;left:0;right:0;top:205px;text-align:center;font-weight:900;font-size:92px;letter-spacing:.02em;color:#0b1730;text-shadow:0 0 24px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9);opacity:0}
 .w em{font-style:normal;background:linear-gradient(90deg,#2f6bff,#1fb7a6);-webkit-background-clip:text;background-clip:text;color:transparent}
 #dark{position:absolute;inset:0;background:#061026;opacity:0}
 </style></head><body>
 <canvas id="bg" width="1080" height="1920"></canvas>
-<div class="w" id="w0"><em>ポスター</em>にも。</div>
-<div class="w" id="w1"><em>スマホ</em>にも。</div>
-<div class="w" id="w2"><em>ノート</em>にも。</div>
-<div class="w" id="w3"><em>パソコン</em>にも。</div>
-<div class="w" id="w4">みんなの、<em>まん中</em>に。</div>
+<div class="w" id="w0">RoomRadar の<em>ロゴ</em>が、</div>
+<div class="w" id="w1"><em>ポスター</em>に。</div>
+<div class="w" id="w2"><em>スマホ</em>の中に。</div>
+<div class="w" id="w3">押すと、<em>空き教室</em>。</div>
+<div class="w" id="w4"><em>ノート</em>に。</div>
+<div class="w" id="w5"><em>パソコン</em>に。</div>
+<div class="w" id="w6"><em>胸もと</em>に。</div>
+<div class="w" id="w7">みんなの、<em>まん中</em>に。</div>
 <div id="dark"></div>
 <script src="vendor/gsap.min.js"></script>
 <script src="common.js"></script>
 <script>
-window.DURATION = 13.5;
+window.DURATION = 18.0;
 const bx = document.getElementById('bg').getContext('2d'), CACHE = {};
 const fr = f => CACHE[f] || (CACHE[f] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames15/f${String(f).padStart(4, '0')}.png`; }));
-window.BG3D = async t => { bx.drawImage(await fr(Math.min(263, Math.round(t * 24))), 0, 0, 1080, 1920); };
+window.BG3D = async t => { bx.drawImage(await fr(Math.min(371, Math.round(t * 24))), 0, 0, 1080, 1920); };
 const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } }); window.TL = tl;
-// ロゴが着いた所で一言、離れるときに消す（着く／離れるコマ：0/34・58/88・112/140・162/192・220/246）
-[['#w0', 0.15, 1.35], ['#w1', 2.5, 3.6], ['#w2', 4.75, 5.75], ['#w3', 6.85, 7.95], ['#w4', 9.3, 10.2]].forEach(([id, a, b]) =>
-  tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power3.out' }, a).to(id, { opacity: 0, y: -20, duration: 0.25, ease: 'power2.in' }, b));
-tl.to('#dark', { opacity: 1, duration: 0.3 }, 10.6);
-addEnd(tl, 10.85, '「開けたら、空いてる」を<br><span class="o">当たり前に。</span>');
+// ロゴが着いた所で一言、離れるときに消す（着く／離れるコマ：0/40・62/86・110/150（124 でアプリが開く）・174/196・218/242・266/290・318/350）
+[['#w0', 0.2, 1.55], ['#w1', 2.68, 3.5], ['#w2', 4.68, 5.1], ['#w3', 5.4, 6.2], ['#w4', 7.35, 8.1], ['#w5', 9.18, 10.0], ['#w6', 11.18, 12.0], ['#w7', 13.35, 14.5]].forEach(([id, a, b]) =>
+  tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, a).to(id, { opacity: 0, y: -20, duration: 0.22, ease: 'power2.in' }, b));
+tl.to('#dark', { opacity: 1, duration: 0.28 }, 15.15);
+addEnd(tl, 15.4, '「開けたら、空いてる」を<br><span class="o">当たり前に。</span>');
 tl.to({}, { duration: 0.01 }, window.DURATION);
 </script></body></html>
