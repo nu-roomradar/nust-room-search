@@ -19,7 +19,7 @@ ti = mat("ti", srgb("#9a9ba0"), rough=0.3, metal=1.0); glass = mat("glass", srgb
 box("floor", (80, 24, 0.1), (4.2, 2, -0.05), st); box("back", (80, 0.1, 9), (4.2, 5.5, 4.4), st)
 def area(loc, rot, size, size_y, energy, color=(1, 0.97, 0.93)):
     bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot); L = bpy.context.object
-    L.data.shape = "RECTANGLE"; L.data.size = size; L.data.size_y = size_y; L.data.energy = energy; L.data.color = color
+    L.data.shape = "RECTANGLE"; L.data.size = size; L.data.size_y = size_y; L.data.energy = energy; L.data.color = color; L.visible_glossy = os.environ.get("R16_LG", "0") == "1"
 area((4.2, -3.0, 5.0), (R(38), 0, 0), 20, 3.5, 1650); area((4.2, 3.6, 4.2), (R(-60), 0, 0), 20, 1.6, 520, (1.0, 0.93, 0.84)); area((-3.5, -1.5, 2.2), (0, R(-75), 0), 3, 3, 90, (0.88, 0.93, 1.0))
 
 # つやの映りこみ用の光の帯（つやにだけ映る。カメラにも、ものの明るさにも出ない）
@@ -103,7 +103,7 @@ img = bpy.data.images.load(os.path.join(HERE, "..", "assets", "logo_tex.png")); 
 lm = bpy.data.materials.new("logo"); lm.use_nodes = True; nt = lm.node_tree; pb = nt.nodes["Principled BSDF"]
 tc = nt.nodes.new("ShaderNodeTexCoord"); mp = nt.nodes.new("ShaderNodeMapping"); tex = nt.nodes.new("ShaderNodeTexImage"); tex.image = img; tex.extension = "EXTEND"; tex.interpolation = "Cubic"
 mp.inputs["Location"].default_value = ((x0 + bw / 2) / IW, 1 - (y0 + bh / 2) / IH, 0); mp.inputs["Scale"].default_value = (bw / IW, bw / IH, 1)
-gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = float(os.environ.get("R16_G", "1.95")); hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = float(os.environ.get("R16_S", "1.15"))
+gm = nt.nodes.new("ShaderNodeGamma"); gm.inputs["Gamma"].default_value = float(os.environ.get("R16_G", "1.95")); hs = nt.nodes.new("ShaderNodeHueSaturation"); hs.inputs["Saturation"].default_value = float(os.environ.get("R16_S", "1.25"))
 sx_ = nt.nodes.new("ShaderNodeSeparateXYZ"); ab = nt.nodes.new("ShaderNodeMath"); ab.operation = "ABSOLUTE"; mr = nt.nodes.new("ShaderNodeMapRange"); vm = nt.nodes.new("ShaderNodeVectorMath"); vm.operation = "SCALE"
 mr.inputs["From Min"].default_value = 0.35; mr.inputs["From Max"].default_value = 0.9; mr.inputs["To Min"].default_value = 0.42; mr.inputs["To Max"].default_value = 1.0
 L_ = nt.links.new
