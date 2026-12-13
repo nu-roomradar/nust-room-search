@@ -756,5 +756,35 @@ def r13():
     master(m, "r13", fade_out=1.2)
 
 
+def r14():
+    """「1つの輪から」（9.0秒。切れ目なくくり返す）。静かで上品に：やわらかい和音が1.5秒ごとに変わり、形が変わる所にだけ音を置く。
+    輪の「ぽーん」→ ボタンになる「しゅっ」→ 押す「こつ」→ 札が並ぶ上がる音 → 画面に集まる「しゅっ・とん」→ ロゴで鐘。終わりの余韻を頭に重ねる（r12 と同じやり方）"""
+    L = 9.0; m = Mix(L + 3.5); B = 0.5
+    prog = ["D", "A", "Bm", "G", "D", "A"]
+    for k, cn in enumerate(prog):
+        t0 = k * 1.5; ch = CHORDS[cn]
+        for n in ch: m.add(soft(note(n), 2.4, 1.3), t0, 0.11)
+        m.add(soft(note(ch[0]) / 2, 2.2, 1.2), t0, 0.16)
+        for j in range(3):
+            t = t0 + j * B
+            if 2.7 <= t < 6.5:
+                m.add(kick(), t, 0.5); m.add(hat(), t + B / 2, 0.1, -0.3)
+            for q, n in enumerate([ch[1], ch[3], ch[2], ch[3]]): m.add(pluck(note(n) * 2, 0.35), t + q * B / 4, 0.085 if t < 2.7 or t >= 6.5 else 0.12, (-0.4, 0.4)[q % 2])
+    m.add(bell(note("A5")), 0.1, 0.1); m.add(bell(note("D6")), 0.46, 0.07)                       # 輪と波紋
+    m.add(whoosh(0.7), 1.3, 0.22)                                                              # 輪 → ボタン
+    m.add(tick(900), 2.6, 0.35); m.add(pop(880), 2.72, 0.32)                                   # 押す → はじける
+    for i, n in enumerate(("D5", "F#5", "A5", "B5", "D6", "F#6", "A6", "B6", "D7")): m.add(mallet(note(n), 0.5), 2.76 + i * 0.045, 0.12, (-0.5 + i / 8))   # 札が並ぶ
+    m.add(whoosh(0.8), 4.9, 0.24); m.add(thud(), 5.72, 0.22)                                   # 画面に集まる
+    m.add(whoosh(0.6), 6.5, 0.2)                                                               # 画面 → 輪
+    m.add(impact(), 7.2, 0.3)
+    for i, n in enumerate(("D5", "A5", "D6", "F#6")): m.add(bell(note(n)), 7.22 + i * 0.1, 0.11)  # ロゴ
+    m.add(whoosh(0.5), 8.35, 0.14)
+    n = int(L * SR)
+    for ch_ in ("L", "R"):
+        x = getattr(m, ch_); x[: len(x) - n] += x[n:]; setattr(m, ch_, x[:n])
+    m.n = n
+    master(m, "r14", fade_out=0)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14}[sys.argv[1]]()

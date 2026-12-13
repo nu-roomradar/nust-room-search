@@ -156,15 +156,19 @@ def ez(k):
     k = min(1.0, max(0.0, k)); return k * k * (3 - 2 * k)
 
 
+QUALITY = dict(pct=75, samples=12, world="#30405c", world_strength=0.2, exposure=-0.1)      # 場面ごとに変えられる（r15_logo.py は大きく・明るく）
+
+
 def render(sc, mode, out, f1, args):
+    Q = QUALITY
     w = bpy.data.worlds.new("w"); sc.world = w; w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = (*srgb("#30405c"), 1); w.node_tree.nodes["Background"].inputs[1].default_value = 0.2
+    w.node_tree.nodes["Background"].inputs[0].default_value = (*srgb(Q["world"]), 1); w.node_tree.nodes["Background"].inputs[1].default_value = Q["world_strength"]
     sc.render.engine = "CYCLES"; sc.cycles.device = "CPU"
-    sc.cycles.samples = 12; sc.cycles.adaptive_threshold = 0.05; sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
+    sc.cycles.samples = Q["samples"]; sc.cycles.adaptive_threshold = 0.05; sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"
     sc.cycles.max_bounces = 5; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 3; sc.cycles.transmission_bounces = 0
     sc.cycles.sample_clamp_indirect = 6.0; sc.render.use_persistent_data = True
-    sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = -0.1
-    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 720, 1280, 75
+    sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"; sc.view_settings.exposure = Q["exposure"]
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 720, 1280, Q["pct"]
     sc.render.image_settings.file_format = "PNG"; os.makedirs(out, exist_ok=True)
     if mode == "preview":
         sc.render.resolution_percentage = 50; sc.cycles.samples = 12
