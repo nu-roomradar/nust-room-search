@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リール22 の作り直し「レーダーのループ」（2026-12-14 運営「まえのものと内容が被ってる気がするから、他の内容考えてループで」）。
+     16.0秒・24コマ/秒。絵は 3D（blender/r18_loop.py → frames18/ の 0〜191）で、8秒で1周するものを2回つなぐ。
+     終わりのコマが始まりのコマにそのままつながるので、くり返し再生で切れ目が見えない。終わりの札は入れず、
+     「試験運用中・大学公式ではない」と「ドア越しに確認」は下にずっと出しておく。スマホ・アプリの画面・人は出さない。
+     書き出し： python3 render.py r18.html --fps 24 --out out-r18.mp4 --audio r18.wav -->
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#0a1226}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.w{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:900;font-size:88px;line-height:1.3;letter-spacing:.02em;color:#fff;text-shadow:0 0 26px rgba(4,10,26,.95),0 0 8px rgba(4,10,26,.9);opacity:0}
+.w em{font-style:normal;color:#5fe3a6}
+.w small{display:block;margin-top:26px;font-size:44px;font-weight:700;color:#cfe0ff}
+#shade{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(to top,rgba(6,12,30,.96) 42%,rgba(6,12,30,0))}
+#foot{position:absolute;left:0;right:0;bottom:400px;text-align:center;color:#dfe8fb;text-shadow:0 0 14px rgba(4,10,26,.95)}
+#foot b{display:block;font-size:38px;font-weight:800;color:#ffd9a8;margin-bottom:20px}
+#foot p{margin:0;font-size:26px;line-height:1.6;font-weight:500;opacity:.92}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div class="w" id="w0">歩いて<br>さがすまえに。</div>
+<div class="w" id="w1"><em>空いてる教室</em>を、<br>見つける。</div>
+<div class="w" id="w2">時間割から、<br><em>ひと目</em>で。</div>
+<div class="w" id="w3" style="font-size:76px">空き教室検索<br>RoomRadar<small>プロフィールのリンクから</small></div>
+<div id="shade"></div>
+<div id="foot"><b>使う前に、ドア越しに確認を。</b>
+<p>本サービスは、学生が「自主創造プロジェクト」の一環として<br>開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</p></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+window.DURATION = 16.0;
+const bx = document.getElementById('bg').getContext('2d'), CACHE = {};
+const fr = f => CACHE[f] || (CACHE[f] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames18/f${String(f).padStart(4, '0')}.png`; }));
+window.BG3D = async t => { bx.drawImage(await fr(Math.round(t * 24) % 192), 0, 0, 1080, 1920); };
+const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } }); window.TL = tl;
+[['#w0', 0.4, 3.6], ['#w1', 4.2, 7.6], ['#w2', 8.4, 11.6], ['#w3', 12.2, 15.6]].forEach(([id, a, b]) =>
+  tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, a).to(id, { opacity: 0, y: -20, duration: 0.22, ease: 'power2.in' }, b));
+tl.to({}, { duration: 0.01 }, window.DURATION);
+</script></body></html>
