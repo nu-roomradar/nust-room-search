@@ -99,7 +99,8 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/e85e34bfc1064d2e0fae24dd76c3fab5368b7e6e/assets/instagram/cm/reel21-appcm-cover.jpg",
       "caption_file": "assets/instagram/cm/reel21-appcm-caption.txt",
       "approved": "2026-12-14 動画（v2）とキャプション全文を見せ、運営者「ALLOK 1のほうは今日投稿しちゃっていいよ」。時刻の指定はなかったので、これまでと同じ 18:00 にした。表紙は動画の 3.5 秒のコマ",
-      "status": "pending"
+      "status": "posting",
+      "started_at": "2026-12-14T18:03+09:00"
     }
   ],
   "kick": "2026-12-14T18:03:30+09:00"
