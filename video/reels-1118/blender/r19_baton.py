@@ -70,14 +70,14 @@ for F in range(0, 3 * SEG + 1):
     for k in range(3):
         st = STAND[k]["root"]; loc, rz = HIDE, 0.0
         if u < COR and k == prv:                                                         # 前の子：ドアから出て、すれ違い、右へ去る
-            if u < 14: loc, rz = mix((0.05, 0.95, 0.7), (0.42, -0.85, 0.7), ez(u / 14)), 180 - 55 * ez(u / 14)
-            elif u < 28: loc, rz = (0.42, -0.85, 0.7 + 0.14 * abs(math.sin((u - 16) * 0.52)) * (1 if 16 <= u <= 28 else 0)), 125 - 35 * ez((u - 14) / 5)
-            else: loc, rz = mix((0.42, -0.85, 0.7), (2.6, -1.15, 0.7), ez((u - 28) / 24)), 90 - 180 * ez((u - 28) / 5)
+            if u < 14: loc, rz = mix((0.05, 0.95, 0.7), (0.5, -0.8, 0.7), ez(u / 14)), 180 - 55 * ez(u / 14)
+            elif u < 28: loc, rz = (0.5, -0.8, 0.7 + 0.14 * abs(math.sin((u - 16) * 0.52)) * (1 if 16 <= u <= 28 else 0)), 125 - 35 * ez((u - 14) / 5)
+            else: loc, rz = mix((0.5, -0.8, 0.7), (2.6, -1.15, 0.7), ez((u - 28) / 24)), 90 - 180 * ez((u - 28) / 5)
             if u < 14 or u >= 28: loc = (loc[0], loc[1], loc[2] + walk(u))
         if u < COR and k == g:                                                           # 次の子：左から来て、すれ違い、教室へ入る
-            if u < 15: loc, rz = mix((-1.7, -1.0, 0.7), (-0.5, -0.9, 0.7), ez(u / 15)), -90
-            elif u < 28: loc, rz = (-0.5, -0.9, 0.7 + 0.14 * abs(math.sin((u - 16) * 0.52)) * (1 if 16 <= u <= 28 else 0)), -90
-            else: loc, rz = mix((-0.5, -0.9, 0.7), (0.05, 1.0, 0.7), ez((u - 30) / 16)), -90 + 90 * ez((u - 28) / 6)
+            if u < 15: loc, rz = mix((-1.7, -1.0, 0.7), (-0.55, -0.95, 0.7), ez(u / 15)), -90
+            elif u < 28: loc, rz = (-0.55, -0.95, 0.7 + 0.14 * abs(math.sin((u - 16) * 0.52)) * (1 if 16 <= u <= 28 else 0)), -90
+            else: loc, rz = mix((-0.55, -0.95, 0.7), (0.05, 1.0, 0.7), ez((u - 30) / 16)), -90 + 90 * ez((u - 28) / 6)
             if u < 15 or 30 <= u < 46: loc = (loc[0], loc[1], loc[2] + walk(u))
         if loc is not HIDE: loc = (loc[0] + dx, loc[1], loc[2])
         st.location = loc; st.rotation_euler = (0, 0, Rd(rz)); st.keyframe_insert("location", frame=F); st.keyframe_insert("rotation_euler", frame=F)
@@ -98,7 +98,7 @@ INS = [((1.15, 2.1, 1.25), 30), ((-0.55, 2.3, 1.05), 28), ((1.6, 1.5, 1.45), 34)
 for F in range(0, 3 * SEG + 1):
     g = (F // SEG) % 3; u = F % SEG; dx = g * P
     if u < COR:
-        k = u / (COR - 1); key_cam(cam, focus, F, (dx - 0.55 + 0.25 * k, -3.05, 1.2), (dx - 0.02, -0.3, 0.98), 24)
+        k = u / (COR - 1); key_cam(cam, focus, F, (dx - 0.5 + 0.25 * k, -3.05, 1.25), (dx - 0.02, -0.3, 1.02), 21)
     else:
         (ox, oy, oz), lens = INS[g]; k = (u - COR) / (SEG - COR - 1)
         key_cam(cam, focus, F, (dx + SX + ox - 0.15 * k, SY + oy - 0.2 * k, oz), (dx + SX + 0.05, SY, 0.92), lens)

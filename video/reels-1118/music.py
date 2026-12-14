@@ -867,5 +867,32 @@ def r17():
     master(m, "r17", fade_out=1.2)
 
 
+def r19():
+    """「バトン」（18.0秒。切れ目なくくり返す）。120 拍/分で、1人が6秒＝12拍。和音は3拍ごとに D→A→Bm→G。
+    廊下（はじめの 2.67秒）は太鼓と刻みで歩く感じ、すれ違いで はねる所に高い2音、ドアが閉まる音。
+    教室（のこり）は太鼓を抜いて、やわらかい和音と少しの刻みだけ（ひと息）。終わりからはみ出た余韻は頭に重ねる"""
+    L = 18.0; m = Mix(L + 3.0); B = 0.5
+    for seg in range(3):
+        t0 = seg * 6.0
+        for i in range(12):
+            b = t0 + i * B; ch = CHORDS[PROG[i // 3]]; hall = i < 5
+            m.add(pluck(note(ch[0]) / 2, 0.45, 0.55), b, 0.5 if hall else 0.3)
+            if hall:
+                m.add(kick(), b, 0.7); m.add(hat(), b + B / 2, 0.15, -0.3)
+                for j, n in enumerate([ch[1], ch[2], ch[3], ch[2]]): m.add(pluck(note(n) * 2, 0.35), b + j * B / 4, 0.14, (-0.4, 0.4)[j % 2])
+            else:
+                if i % 3 == 0 or i == 5:
+                    for n in ch[1:]: m.add(soft(note(n), 1.6, 0.9), b, 0.09)
+                m.add(pluck(note(ch[(i % 3) + 1]) * 2, 0.5), b + B / 2, 0.12, (-0.3, 0.3)[i % 2])
+        hi = (("A5", "D6"), ("B5", "E6"), ("C#6", "F#6"))[seg]                        # はねる所（1人ごとに少し上がる）
+        m.add(mallet(note(hi[0]), 0.5), t0 + 0.72, 0.3); m.add(mallet(note(hi[1]), 0.6), t0 + 0.98, 0.32)
+        m.add(thud(), t0 + 2.2, 0.32); m.add(clap(), t0 + 5.75, 0.16, 0.1)            # ドアが閉まる／次の子へ
+    n = int(L * SR)
+    for ch_ in ("L", "R"):
+        x = getattr(m, ch_); x[: len(x) - n] += x[n:]; setattr(m, ch_, x[:n])
+    m.n = n
+    master(m, "r19", fade_out=0)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r17": r17}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r17": r17, "r19": r19}[sys.argv[1]]()
