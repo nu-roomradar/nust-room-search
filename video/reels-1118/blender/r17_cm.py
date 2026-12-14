@@ -20,10 +20,10 @@ box("floor", (80, 30, 0.1), (6, 2, -0.05), floor_m); box("back", (80, 0.1, 12), 
 def area(loc, rot, size, size_y, energy, color=(1, 0.97, 0.93), glossy=False):
     bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot); L = bpy.context.object
     L.data.shape = "RECTANGLE"; L.data.size = size; L.data.size_y = size_y; L.data.energy = energy; L.data.color = color; L.visible_glossy = glossy
-area((6, -3.0, 5.0), (R(38), 0, 0), 26, 3.0, 900)                                          # 上の手前から（物の色を出す）
+area((6, -3.0, 5.0), (R(38), 0, 0), 26, 3.0, 2300)                                          # 上の手前から（物の色を出す）
 area((6, 4.2, 3.4), (R(-70), 0, 0), 26, 1.2, 900, (0.45, 0.65, 1.0))                        # うしろから青いふち光
 def glow(x, col, e):                                                                       # うしろの壁の青い光のにじみ（場面ごと）
-    bpy.ops.object.light_add(type="POINT", location=(x, 5.6, 1.6)); L = bpy.context.object; L.data.energy = e; L.data.color = col; L.data.shadow_soft_size = 1.2
+    bpy.ops.object.light_add(type="POINT", location=(x, 5.6, 1.6)); L = bpy.context.object; L.data.energy = e; L.data.color = col; L.data.shadow_soft_size = 1.2; L.visible_glossy = False
 def strip(z, w, e, y=-3.2):
     m = bpy.data.materials.new("strip"); m.use_nodes = True; nt_ = m.node_tree; nt_.nodes.clear()
     em_ = nt_.nodes.new("ShaderNodeEmission"); em_.inputs["Strength"].default_value = e; o_ = nt_.nodes.new("ShaderNodeOutputMaterial"); nt_.links.new(em_.outputs[0], o_.inputs[0])
@@ -101,15 +101,15 @@ for k, (dx, dy, rz, scr, pw) in enumerate(((-0.52, 0.22, 22, "ip_rooms.png", 0.3
     for f in range(230, 316):
         up = ez((f - 237 - k * 4) / 14.0); ph.location = (DX + dx, dy, 1.30 - 0.5 * (1 - up) + 0.006 * math.sin(f * 0.1 + k)); ph.keyframe_insert("location", frame=f)
 # E：ロゴ（上）とスマホ（下）
-lgE = make_logo("lgE"); phE, _ = phone("e", 0.30, (EX, 0, 0.98), 88, 0, "ip_app.png")
-for f in range(306, F1 + 1): put(lgE, f, (EX, -0.05, 1.86 + 0.012 * math.sin(f * 0.12)), 12 * math.sin((f - 313) * 0.07), 0.86 * (1 + 0.08 * math.exp(-(max(f, 313) - 313) / 4.0) * math.cos((f - 313) * 0.8)))
+lgE = make_logo("lgE"); phE, _ = phone("e", 0.36, (EX, 0, 0.92), 88, 0, "ip_app.png")
+for f in range(306, F1 + 1): put(lgE, f, (EX, -0.05, 1.80 + 0.012 * math.sin(f * 0.12)), 12 * math.sin((f - 313) * 0.07), 0.86 * (1 + 0.08 * math.exp(-(max(f, 313) - 313) / 4.0) * math.cos((f - 313) * 0.8)))
 
 # ── カメラ：場面ごとに (はじめのコマ, おわりのコマ, 位置0, 位置1, 見る所0, 見る所1, レンズ) ──
-K = [(0,   66,  (AX - 0.25, -3.5, 1.22), (AX + 0.1, -2.9, 1.28), (AX, 0, 1.30), (AX, 0, 1.30), 50),
+K = [(0,   66,  (AX - 0.12, -3.3, 1.24), (AX + 0.06, -2.75, 1.28), (AX, 0, 1.30), (AX, 0, 1.30), 50),
      (67,  150, (BX + 0.5, -2.6, 1.42), (BX, -2.25, 1.32), (BX, 0, 1.30), (BX, 0, 1.30), 50),
      (151, 236, (BX, -1.05, 1.52), (BX, -1.0, 1.16), (BX, 0, 1.52), (BX, 0, 1.14), 50),
-     (237, 312, (DX - 0.35, -3.0, 1.36), (DX + 0.25, -2.8, 1.36), (DX, 0.1, 1.30), (DX, 0.1, 1.30), 50),
-     (313, 371, (EX, -3.5, 1.38), (EX, -3.25, 1.42), (EX, 0, 1.42), (EX, 0, 1.44), 50)]
+     (237, 312, (DX - 0.28, -2.35, 1.34), (DX + 0.2, -2.2, 1.34), (DX, 0.1, 1.30), (DX, 0.1, 1.30), 50),
+     (313, 371, (EX, -3.0, 1.36), (EX, -2.8, 1.38), (EX, 0, 1.36), (EX, 0, 1.37), 50)]
 cam, focus = camera(sc, fstop=2.8)
 for a, b, c0, c1, f0, f1_, lens in K:
     for f in range(a, b + 1):
