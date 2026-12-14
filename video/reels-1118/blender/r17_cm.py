@@ -96,7 +96,7 @@ for f in range(60, 240):
     phB.rotation_euler = (R(88), 0, R(-62 * (1 - ez((f - 67) / 54.0)))); phB.location = (BX, 0, 1.30 + 0.008 * math.sin(f * 0.1))
     phB.keyframe_insert("rotation_euler", frame=f); phB.keyframe_insert("location", frame=f)
 # D：3台（左＝教室の一覧、まん中＝1週間、右＝検索）
-for k, (dx, dy, rz, scr, pw) in enumerate(((-0.52, 0.22, 22, "ip_rooms.png", 0.34), (0, 0, 0, "ip_week.png", 0.40), (0.52, 0.22, -22, "ip_app.png", 0.34))):
+for k, (dx, dy, rz, scr, pw) in enumerate(((-0.36, 0.2, 20, "ip_rooms.png", 0.29), (0, 0, 0, "ip_week.png", 0.36), (0.36, 0.2, -20, "ip_app.png", 0.29))):
     ph, _ = phone(f"d{k}", pw, (DX + dx, dy, 1.30), 88, rz, scr)
     for f in range(230, 316):
         up = ez((f - 237 - k * 4) / 14.0); ph.location = (DX + dx, dy, 1.30 - 0.5 * (1 - up) + 0.006 * math.sin(f * 0.1 + k)); ph.keyframe_insert("location", frame=f)
@@ -108,7 +108,7 @@ for f in range(306, F1 + 1): put(lgE, f, (EX, -0.05, 1.80 + 0.012 * math.sin(f *
 K = [(0,   66,  (AX - 0.12, -3.3, 1.24), (AX + 0.06, -2.75, 1.28), (AX, 0, 1.30), (AX, 0, 1.30), 50),
      (67,  150, (BX + 0.5, -2.6, 1.42), (BX, -2.25, 1.32), (BX, 0, 1.30), (BX, 0, 1.30), 50),
      (151, 236, (BX, -1.05, 1.52), (BX, -1.0, 1.16), (BX, 0, 1.52), (BX, 0, 1.14), 50),
-     (237, 312, (DX - 0.28, -2.35, 1.34), (DX + 0.2, -2.2, 1.34), (DX, 0.1, 1.30), (DX, 0.1, 1.30), 50),
+     (237, 312, (DX - 0.12, -2.75, 1.33), (DX + 0.1, -2.6, 1.33), (DX, 0.1, 1.30), (DX, 0.1, 1.30), 50),
      (313, 371, (EX, -3.0, 1.36), (EX, -2.8, 1.38), (EX, 0, 1.36), (EX, 0, 1.37), 50)]
 cam, focus = camera(sc, fstop=2.8)
 for a, b, c0, c1, f0, f1_, lens in K:
