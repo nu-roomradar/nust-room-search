@@ -48,43 +48,23 @@
   },
   {
    "hostName": "nu-roomradar.github.io",
-   "newVsReturning": "",
-   "activeUsers": 0.0,
-   "sessions": 1.0,
-   "engagedSessions": 0.0,
-   "userEngagementDuration": 0.0,
-   "screenPageViews": 1.0,
-   "eventCount": 2.0
-  },
-  {
-   "hostName": "nu-roomradar.github.io",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 85.0,
+   "sessions": 86.0,
    "engagedSessions": 0.0,
    "userEngagementDuration": 0.0,
-   "screenPageViews": 85.0,
-   "eventCount": 170.0
-  },
-  {
-   "hostName": "nust-room-search.onrender.com",
-   "newVsReturning": "",
-   "activeUsers": 0.0,
-   "sessions": 6.0,
-   "engagedSessions": 0.0,
-   "userEngagementDuration": 0.0,
-   "screenPageViews": 6.0,
-   "eventCount": 18.0
+   "screenPageViews": 86.0,
+   "eventCount": 172.0
   },
   {
    "hostName": "nust-room-search.onrender.com",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 132.0,
+   "sessions": 138.0,
    "engagedSessions": 9.0,
    "userEngagementDuration": 0.0,
-   "screenPageViews": 131.0,
-   "eventCount": 452.0
+   "screenPageViews": 137.0,
+   "eventCount": 470.0
   }
  ],
  "app_daily_nvr": [
@@ -576,7 +556,7 @@
   },
   {
    "date": "20261213",
-   "newVsReturning": "",
+   "newVsReturning": "(not set)",
    "activeUsers": 0.0,
    "sessions": 6.0
   }
@@ -1058,7 +1038,7 @@
   },
   {
    "date": "20261213",
-   "newVsReturning": "",
+   "newVsReturning": "(not set)",
    "activeUsers": 0.0,
    "sessions": 1.0
   }
@@ -1163,19 +1143,19 @@
   {
    "eventName": "session_start",
    "newVsReturning": "(not set)",
-   "eventCount": 133.0,
+   "eventCount": 139.0,
    "totalUsers": 69.0
   },
   {
    "eventName": "page_view",
    "newVsReturning": "(not set)",
-   "eventCount": 131.0,
+   "eventCount": 137.0,
    "totalUsers": 67.0
   },
   {
    "eventName": "results_view",
    "newVsReturning": "(not set)",
-   "eventCount": 96.0,
+   "eventCount": 99.0,
    "totalUsers": 55.0
   },
   {
@@ -1193,7 +1173,7 @@
   {
    "eventName": "a2hs_shown",
    "newVsReturning": "(not set)",
-   "eventCount": 87.0,
+   "eventCount": 90.0,
    "totalUsers": 50.0
   },
   {
@@ -1293,22 +1273,10 @@
    "totalUsers": 8.0
   },
   {
-   "eventName": "page_view",
-   "newVsReturning": "",
-   "eventCount": 6.0,
-   "totalUsers": 4.0
-  },
-  {
    "eventName": "purpose_group",
    "newVsReturning": "returning",
    "eventCount": 6.0,
    "totalUsers": 6.0
-  },
-  {
-   "eventName": "session_start",
-   "newVsReturning": "",
-   "eventCount": 6.0,
-   "totalUsers": 4.0
   },
   {
    "eventName": "click",
@@ -1321,18 +1289,6 @@
    "newVsReturning": "new",
    "eventCount": 5.0,
    "totalUsers": 5.0
-  },
-  {
-   "eventName": "a2hs_shown",
-   "newVsReturning": "",
-   "eventCount": 3.0,
-   "totalUsers": 1.0
-  },
-  {
-   "eventName": "results_view",
-   "newVsReturning": "",
-   "eventCount": 3.0,
-   "totalUsers": 1.0
   },
   {
    "eventName": "stale_refresh",
@@ -1462,7 +1418,7 @@
    "sessionDefaultChannelGroup": "Referral",
    "sessionSource": "nu-roomradar.github.io",
    "newVsReturning": "(not set)",
-   "sessions": 121.0,
+   "sessions": 127.0,
    "activeUsers": 0.0,
    "engagedSessions": 9.0
   },
@@ -1479,14 +1435,6 @@
    "sessionSource": "(direct)",
    "newVsReturning": "(not set)",
    "sessions": 10.0,
-   "activeUsers": 0.0,
-   "engagedSessions": 0.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Referral",
-   "sessionSource": "nu-roomradar.github.io",
-   "newVsReturning": "",
-   "sessions": 6.0,
    "activeUsers": 0.0,
    "engagedSessions": 0.0
   },
@@ -1560,7 +1508,7 @@
    "sessionDefaultChannelGroup": "Direct",
    "sessionSource": "(direct)",
    "newVsReturning": "(not set)",
-   "sessions": 70.0,
+   "sessions": 71.0,
    "activeUsers": 0.0,
    "engagedSessions": 0.0
   },
@@ -1642,14 +1590,6 @@
    "newVsReturning": "new",
    "sessions": 3.0,
    "activeUsers": 3.0,
-   "engagedSessions": 0.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Direct",
-   "sessionSource": "(direct)",
-   "newVsReturning": "",
-   "sessions": 1.0,
-   "activeUsers": 0.0,
    "engagedSessions": 0.0
   },
   {
@@ -2681,17 +2621,9 @@
   {
    "deviceCategory": "desktop",
    "operatingSystem": "Macintosh",
-   "newVsReturning": "",
-   "activeUsers": 0.0,
-   "sessions": 1.0,
-   "engagedSessions": 0.0
-  },
-  {
-   "deviceCategory": "desktop",
-   "operatingSystem": "Macintosh",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 4.0,
+   "sessions": 5.0,
    "engagedSessions": 0.0
   },
   {
@@ -2705,17 +2637,9 @@
   {
    "deviceCategory": "mobile",
    "operatingSystem": "iOS",
-   "newVsReturning": "",
-   "activeUsers": 0.0,
-   "sessions": 5.0,
-   "engagedSessions": 0.0
-  },
-  {
-   "deviceCategory": "mobile",
-   "operatingSystem": "iOS",
    "newVsReturning": "(not set)",
    "activeUsers": 0.0,
-   "sessions": 113.0,
+   "sessions": 118.0,
    "engagedSessions": 7.0
   }
  ],
@@ -2737,7 +2661,7 @@
   {
    "landingPage": "/",
    "newVsReturning": "(not set)",
-   "sessions": 129.0,
+   "sessions": 135.0,
    "engagedSessions": 9.0,
    "activeUsers": 0.0
   },
@@ -2747,13 +2671,6 @@
    "sessions": 44.0,
    "engagedSessions": 1.0,
    "activeUsers": 39.0
-  },
-  {
-   "landingPage": "/",
-   "newVsReturning": "",
-   "sessions": 6.0,
-   "engagedSessions": 0.0,
-   "activeUsers": 0.0
   },
   {
    "landingPage": "(not set)",
@@ -2987,7 +2904,8 @@
     "5": 1,
     "8": 1,
     "9": 0,
-    "10": 0
+    "10": 0,
+    "11": 0
    },
    "scope": "app"
   },
@@ -3014,7 +2932,8 @@
     "5": 1,
     "8": 1,
     "2": 0,
-    "6": 0
+    "6": 0,
+    "9": 0
    },
    "scope": "app"
   },
@@ -3050,7 +2969,8 @@
     "1": 3,
     "3": 3,
     "2": 2,
-    "4": 2
+    "4": 2,
+    "5": 0
    },
    "scope": "app"
   },
