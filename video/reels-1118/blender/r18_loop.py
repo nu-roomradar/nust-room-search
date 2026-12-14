@@ -3,7 +3,8 @@
   <blendervenv>/bin/python blender/r18_loop.py -- preview 0.5,2.5,4.5,6.5     # 絵コンテ
   <blendervenv>/bin/python blender/r18_loop.py -- render [はじめ おわり]       # 本番 → frames18/
 中身：まん中に立体ロゴ、まわりに教室に見立てた小さな箱が輪になって並ぶ。光の線がレーダーのように1周し、
-通った所の箱のいくつかが緑に灯って、ゆっくり消える。スマホもアプリの画面も人も出さない（リール21・前の案と重ならないように）。
+通った所の箱のいくつかが緑に灯って、ゆっくり消える。スマホもアプリの画面も出さない（リール21・前の案と重ならないように）。
+運営「人は出てくる方がいい」で、輪のあいだに顔のない こけし形の子を6人立たせた（線が通ると はねて、灯った箱のほうを見る）。
 箱は見立てで、実際の教室の並びや空きを表すものではない。"""
 import bpy, math, os, sys, json
 from mathutils import Euler, Vector
@@ -97,7 +98,7 @@ def em_mat(name, color, strength, alpha=1.0):
     o_ = nt_.nodes.new("ShaderNodeOutputMaterial"); nt_.links.new(t_.outputs[0], x_.inputs[1]); nt_.links.new(e_.outputs[0], x_.inputs[2]); nt_.links.new(x_.outputs[0], o_.inputs[0]); return m, e_
 # まん中のロゴ（左右にゆっくり首をふる。1周で元に戻る）
 lg = make_logo("lg")
-for f in range(0, N): put(lg, f, (0, -0.15, 0.95 + 0.02 * math.sin(TAU * f / N)), 14 * math.sin(TAU * f / N), 1.7, 52)
+for f in range(0, N): put(lg, f, (0, -0.15, 0.95 + 0.02 * math.sin(TAU * f / N)), 14 * math.sin(TAU * f / N), 1.5, 52)
 # レーダーの線：床すれすれの光る線と、うしろに引く尾。反時計回りに1周
 piv = empty((0, 0, 0.012))
 def fan(a0, a1, r0, r1, m):
@@ -124,8 +125,19 @@ for ring, (rad, cnt) in enumerate(((0.95, 8), (1.65, 14), (2.4, 23))):
         for f in range(0, N + 1):
             dt = ((f - f_hit) % N) / FPS; s = (2.4 * math.exp(-dt / 1.0) + 0.02) if on else (0.25 * math.exp(-dt / 0.3) + 0.0)
             p.inputs["Emission Strength"].default_value = s; p.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+# 人（顔のない こけし形の子）：輪のあいだに立って、こちらを向いている。線が通ると ぴょんと はねて、近くの灯った箱のほうを見る
+PS = 0.62
+for i, (rad, deg) in enumerate(((1.3, 222), (1.3, 318), (2.03, 188), (2.03, 352), (2.03, 252), (2.03, 290))):
+    a = R(deg); q = person(i, rad * math.cos(a), rad * math.sin(a), 0.70 * PS, rnd, M, standing=True); rt = q["root"]; rt.scale = (PS, PS, PS)
+    f_hit = ((a - R(100)) % TAU) / TAU * N; side = 1 if i % 2 else -1
+    for f in range(0, N + 1):
+        dt = ((f - f_hit) % N) / FPS
+        hop = 0.16 * abs(math.sin(dt * 9.0)) * math.exp(-dt * 3.2) if dt < 1.2 else 0.0
+        look = side * 38 * math.exp(-((dt - 1.3) / 1.1) ** 2) if dt < 6 else 0.0
+        rt.location = (rad * math.cos(a), rad * math.sin(a), 0.70 * PS + hop); rt.rotation_euler = (0, 0, R(180 + look + 5 * math.sin(TAU * f / N + i)))
+        rt.keyframe_insert("location", frame=f); rt.keyframe_insert("rotation_euler", frame=f)
 # カメラ：ななめ上から。少しだけ左右にゆれて、1周で元に戻る
-cam, focus = camera(sc, fstop=4.0)
+cam, focus = camera(sc, fstop=9.0)
 for f in range(0, N + 1):
-    u = TAU * f / N; key_cam(cam, focus, f, (0.25 * math.sin(u), -3.9, 5.6 + 0.08 * math.cos(u)), (0, -0.25, 0.3), 30)
+    u = TAU * f / N; key_cam(cam, focus, f, (0.25 * math.sin(u), -5.3, 3.5 + 0.06 * math.cos(u)), (0, -0.78, 0.35), 36)
 render(sc, args[0], OUT, F1, args)
