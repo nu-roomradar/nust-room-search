@@ -107,3 +107,11 @@ ap = Image.open('assets/app_main.png').convert('RGB'); TOP = 96; sc_ = W / ap.wi
 ap = ap.resize((W, int(ap.height * sc_))); can = Image.new('RGB', (W, H), ap.getpixel((6, 6))); can.paste(ap.crop((0, 0, W, H - TOP)), (0, TOP))
 status(ImageDraw.Draw(can, 'RGBA'), (255, 255, 255, 240)); can.save('assets/ip_app.png')
 print('ok2', IC)
+
+# ── リール22（r17_cm.py）用：アプリのほかの実画面（教室ごとの1週間・教室の一覧）を同じ形で ──
+#   もとの絵は、手もとで動かしたアプリを幅390・4倍で撮ったもの（assets/week_main.png＝/room/132、assets/rooms_main.png＝/room）。無ければ作らない
+import os
+for src, dst in (('week_main.png', 'ip_week.png'), ('rooms_main.png', 'ip_rooms.png')):
+    if not os.path.exists('assets/' + src): continue
+    a_ = Image.open('assets/' + src).convert('RGB'); a_ = a_.resize((W, int(a_.height * W / a_.width))); c_ = Image.new('RGB', (W, H), a_.getpixel((6, 6))); c_.paste(a_.crop((0, 0, W, H - TOP)), (0, TOP))
+    status(ImageDraw.Draw(c_, 'RGBA'), (255, 255, 255, 240)); c_.save('assets/' + dst)
