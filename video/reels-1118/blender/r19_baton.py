@@ -50,7 +50,15 @@ def phone(parent, loc, rot):
     b = box("ph", (0.115, 0.014, 0.2), loc, body_m, bevel=0.006, rot=rot, parent=parent); s = box("phs", (0.098, 0.004, 0.18), (loc[0], loc[1] + (0.009 if rot is None else 0), loc[2] + (0 if rot is None else 0.009)), screen_m, rot=rot, parent=parent); return b, s
 STAND, SIT = [], []
 for g, seed in enumerate((21, 34, 47)):
-    st = person(g, 0, 0, 0.70, random.Random(seed), M, standing=True); phone(st["root"], (0.0, 0.2, 0.3), None); STAND.append(st)
+    st = person(g, 0, 0, 0.70, random.Random(seed), M, standing=True); phone(st["root"], (0.15, 0.3, 0.3), None); STAND.append(st)
+    # 下半身はデフォルメの作り直し：長い卵1つをやめ、短い足2本＋丸いくつ＋小さな腕（歩くと前後にふれる）
+    bpy.data.objects.remove(bpy.data.objects[f"leg{g}"], do_unlink=True)
+    R0 = st["root"]; pm = bpy.data.materials[f"lg{g}"]; sh = mat(f"shoe{g}", srgb("#f4f1ea"), rough=0.6)
+    ball(f"hip{g}", (0.185, 0.16, 0.13), (0, 0, -0.07), pm, R0)
+    st["legs"], st["arms"] = [], []
+    for sx in (-1, 1):
+        lp = empty((sx * 0.085, 0, -0.14), R0); ball(f"lg{g}{sx}", (0.07, 0.075, 0.17), (0, 0, -0.15), pm, lp); ball(f"sh{g}{sx}", (0.08, 0.12, 0.055), (0, 0.035, -0.31), sh, lp); st["legs"].append(lp)
+        ap = empty((sx * 0.2, 0, 0.38), R0); ball(f"ar{g}{sx}", (0.05, 0.055, 0.14), (0, 0, -0.12), bpy.data.materials[f"cl{g}"], ap); ball(f"hd{g}{sx}", (0.048, 0.048, 0.048), (0, 0, -0.26), bpy.data.materials[f"sk{g}"], ap); st["arms"].append(ap)
     si = person(10 + g, SX, SY, 0.445, random.Random(seed), M, parent=RM); SIT.append(si)
 for g, (cl, hr) in enumerate((("#b9e6c9", "#4a3428"), ("#ffc9de", "#2b2630"), ("#ffe08a", "#8a5a3c"))):          # 3人を見分けられるよう、服と髪の色を決めておく（緑・ピンク・黄）
     for i in (g, 10 + g):
@@ -79,7 +87,14 @@ for F in range(0, 3 * SEG + 1):
             elif u < 28: loc, rz = (-0.55, -0.95, 0.7 + 0.14 * abs(math.sin((u - 16) * 0.52)) * (1 if 16 <= u <= 28 else 0)), -90
             else: loc, rz = mix((-0.55, -0.95, 0.7), (0.05, 1.0, 0.7), ez((u - 30) / 16)), -90 + 90 * ez((u - 28) / 6)
             if u < 15 or 30 <= u < 46: loc = (loc[0], loc[1], loc[2] + walk(u))
-        if loc is not HIDE: loc = (loc[0] + dx, loc[1], loc[2])
+        wk = loc is not HIDE and ((k == prv and (u < 14 or u >= 28)) or (k == g and (u < 15 or 30 <= u < 46)))
+        hop = max(0.0, (loc[2] - 0.7) / 0.14) if (loc is not HIDE and not wk) else 0.0
+        sw = 34 * math.cos(u * 0.75) if wk else 0.0
+        L0, L1 = STAND[k]["legs"]; A0, A1 = STAND[k]["arms"]
+        L0.rotation_euler = (Rd(sw), 0, 0); L1.rotation_euler = (Rd(-sw), 0, 0)
+        A0.rotation_euler = (Rd(-sw * 0.8), Rd(12 + 95 * hop), 0); A1.rotation_euler = (Rd(62), Rd(8), 0)     # 左腕はふる（ジャンプで上げる）。右腕はスマホを持つ
+        for o in (L0, L1, A0, A1): o.keyframe_insert("rotation_euler", frame=F)
+        if loc is not HIDE: loc = (loc[0] + dx, loc[1], loc[2] - 0.195)
         st.location = loc; st.rotation_euler = (0, 0, Rd(rz)); st.keyframe_insert("location", frame=F); st.keyframe_insert("rotation_euler", frame=F)
         si = SIT[k]; v = u - COR
         on = (k == g and u >= COR)
