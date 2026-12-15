@@ -59,7 +59,9 @@ def arms(i, R0, z):
     return out
 def stand(i, seed, with_phone=True):
     st = person(i, 0, 0, 0.70, random.Random(seed), M, standing=True)
-    if with_phone: phone(st["root"], (0.15, 0.3, 0.3), None)
+    if with_phone:                                                   # 画面は自分のほう（内側）へ。少し顔に向けてかたむける（2026-12-15 運営）
+        pb, ps = phone(st["root"], (0.2, 0.2, 0.5), None); ps.location.y -= 0.018
+        for o in (pb, ps): o.rotation_euler = (Rd(-22), 0, 0)
     bpy.data.objects.remove(bpy.data.objects[f"leg{i}"], do_unlink=True)
     R0 = st["root"]; pm = bpy.data.materials[f"lg{i}"]; sh = mat(f"shoe{i}", srgb("#f4f1ea"), rough=0.6)
     ball(f"hip{i}", (0.185, 0.16, 0.13), (0, 0, -0.07), pm, R0); st["legs"] = []
@@ -115,7 +117,7 @@ for F in range(0, F1 + 1):
     sw = 34 * math.cos(F * 0.75) if wk else 0.0
     L0, L1 = ST["legs"]; A0, A1 = ST["arms"]
     L0.rotation_euler = (Rd(sw), 0, 0); L1.rotation_euler = (Rd(-sw), 0, 0)
-    A0.rotation_euler = (Rd(-sw * 0.8), Rd(12 + 100 * hop), 0); A1.rotation_euler = (Rd(62), Rd(8), 0)
+    A0.rotation_euler = (Rd(-sw * 0.8), Rd(12 + 100 * hop), 0); A1.rotation_euler = (Rd(80), Rd(4), 0)
     for o in (L0, L1, A0, A1): kf(o, "rotation_euler", F)
     for e in ST["eyes"]: e.scale = (0.022 * (1 + 0.5 * big), 0.012, 0.03 * (1 + 0.6 * big)); kf(e, "scale", F)   # びっくりで目が大きく
     r = ST["root"]; r.location = loc if loc is HIDE else (loc[0], loc[1], loc[2] - 0.195); r.rotation_euler = (0, 0, Rd(rz)); kf(r, "location", F); kf(r, "rotation_euler", F)
