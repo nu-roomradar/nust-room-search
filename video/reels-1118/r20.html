@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リール23「時間割だけじゃ、分からない。」（2026-12-15 運営の指示）。16.0秒・24コマ/秒。
+     絵は 3D（blender/r20_used.py → frames20/ の 0〜288）。6〜10秒は 144コマ目を止めて、アプリの実画面（教室の1週間の「使用あり」）を重ねる。
+     実画面は手元で作った見本の1件を入れて撮ったもの（assets/r20-room.png。本物の使用予定は入れていない）。
+     「予約」「リアルタイム」「公式」とは書かない。データの出どころも書かない。
+     書き出し： python3 render.py r20.html --fps 24 --out out-r20.mp4 --audio r20.wav -->
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#dfe3ea}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.w{position:absolute;left:0;right:0;top:215px;text-align:center;font-weight:900;font-size:88px;line-height:1.3;letter-spacing:.02em;color:#fff;text-shadow:0 0 30px rgba(4,10,26,.85),0 0 10px rgba(4,10,26,.9),0 4px 0 rgba(4,10,26,.35);opacity:0}
+.w em{font-style:normal;color:#7df0b8}
+#top{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(to bottom,rgba(6,12,30,.72) 40%,rgba(6,12,30,0))}
+.w small{display:block;margin-top:26px;font-size:44px;font-weight:700;color:#cfe0ff}
+#shade{position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(to top,rgba(6,12,30,.88) 35%,rgba(6,12,30,.6) 72%,rgba(6,12,30,0))}
+#foot{position:absolute;left:0;right:0;bottom:400px;text-align:center;color:#dfe8fb;text-shadow:0 0 14px rgba(4,10,26,.95)}
+#foot b{display:block;font-size:38px;font-weight:800;color:#ffd9a8;margin-bottom:20px}
+#foot p{margin:0;font-size:26px;line-height:1.6;font-weight:500;opacity:.92}
+#dim{position:absolute;inset:0;background:rgba(6,12,30,.72);opacity:0}
+#card{position:absolute;left:140px;top:500px;width:800px;height:790px;border-radius:36px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 3px rgba(255,255,255,.14);opacity:0}
+#shot{position:absolute;left:0;top:0;width:800px;height:2203px;background:url(assets/r20-room.png) 0 0/800px auto;transform:translateY(-503px)}
+#ring{position:absolute;left:212px;top:330px;width:124px;height:248px;border-radius:22px;border:7px solid #ffd35a;box-shadow:0 0 34px rgba(255,211,90,.8);opacity:0}
+#tag{position:absolute;left:0;right:0;bottom:0;padding:20px 0 24px;text-align:center;font-size:34px;font-weight:800;color:#fff;background:rgba(6,12,30,.9)}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="top"></div>
+<div class="w" id="w0">時間割では、<br><em>空いてる</em>はず。</div>
+<div class="w" id="w1">…あれ、<br><em>使われてる</em>。</div>
+<div id="dim"></div>
+<div class="w" id="w2">時間割だけじゃ、<br><em>分からない</em>。</div>
+<div class="w" id="w3" style="font-size:70px"><em>授業以外</em>で使う時間も、<br>空きから外します。</div>
+<div id="card"><div id="shot"></div><div id="ring"></div><div id="tag">今日と明日のぶんが分かります</div></div>
+<div class="w" id="w4">となりは、<br><em>空いてた</em>。</div>
+<div class="w" id="w5" style="font-size:76px">空き教室検索<br>RoomRadar<small>プロフィールのリンクから</small></div>
+<div id="shade"></div>
+<div id="foot"><b>使う前に、ドア越しに確認を。</b>
+<p>本サービスは、学生が「自主創造プロジェクト」の一環として<br>開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</p></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+window.DURATION = 16.0;
+const bx = document.getElementById('bg').getContext('2d'), CACHE = {};
+const fr = f => CACHE[f] || (CACHE[f] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames20/f${String(f).padStart(4, '0')}.png`; }));
+const FR = t => t < 6 ? Math.min(143, Math.round(t * 24)) : t < 10 ? 144 : Math.min(288, 145 + Math.round((t - 10) * 24));
+window.BG3D = async t => { bx.drawImage(await fr(FR(t)), 0, 0, 1080, 1920); };
+const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } }); window.TL = tl;
+// 場面：廊下 0〜3 ／ 使われている教室 3〜6 ／ 実画面 6〜10 ／ となりへ 10〜12.67 ／ 空いた教室 12.67〜16
+[['#w0', 0.25, 2.7], ['#w1', 3.2, 5.75], ['#w2', 6.1, 7.7], ['#w3', 7.95, 9.8], ['#w4', 10.3, 12.4], ['#w5', 12.9, 15.8]].forEach(([id, a, b]) =>
+  tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, a).to(id, { opacity: 0, y: -20, duration: 0.22, ease: 'power2.in' }, b));
+tl.fromTo('#dim', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.0).to('#dim', { opacity: 0, duration: 0.25 }, 9.8);
+tl.fromTo('#card', { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, 6.35).to('#card', { opacity: 0, y: 60, duration: 0.25, ease: 'power2.in' }, 9.75);
+tl.fromTo('#ring', { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 7.3)
+  .to('#ring', { scale: 1.07, duration: 0.4, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 7.7);
+tl.to({}, { duration: 0.01 }, window.DURATION);
+</script></body></html>
