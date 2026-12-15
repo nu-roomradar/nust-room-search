@@ -867,5 +867,38 @@ def r19():
     master(m, "r19", fade_out=0)
 
 
+def r20():
+    """「時間割だけじゃ、分からない。」（18.5秒）。120 拍/分。
+    廊下（0〜3）は歩くリズム → 使われている教室（3〜5）で止まる → 先生がにらむ（5〜7）は低い音だけ →
+    びっくり（7〜8.5）で高い2音と下りる音 → 実画面（8.5〜12.5）は落ち着いた刻み、枠が出る所に鈴 →
+    となりへ（12.5〜15.2）でまた歩く → ひと息（15.2〜）はやわらかい和音だけ"""
+    m = Mix(18.5); B = 0.5
+    def walk(t0, t1):
+        i = 0; t = t0
+        while t < t1 - 0.01:
+            ch = CHORDS[PROG[(i // 3) % 4]]
+            m.add(pluck(note(ch[0]) / 2, 0.45, 0.55), t, 0.5); m.add(kick(), t, 0.65); m.add(hat(), t + B / 2, 0.14, -0.3)
+            for j, n in enumerate([ch[1], ch[2], ch[3], ch[2]]): m.add(pluck(note(n) * 2, 0.35), t + j * B / 4, 0.13, (-0.4, 0.4)[j % 2])
+            i += 1; t += B
+    walk(0.0, 2.5); m.add(thud(), 2.3, 0.3)                                        # ドアを開ける
+    for n in ("D3", "A3", "E4"): m.add(soft(note(n), 2.2, 1.2), 3.0, 0.12)          # あれ…
+    m.add(pluck(note("A4"), 0.6), 3.3, 0.14); m.add(pluck(note("E4"), 0.6), 3.9, 0.12)
+    for k, n in enumerate(("D2", "D2", "C#2", "C#2")): m.add(pluck(note(n), 0.9, 0.7), 5.0 + k * 0.5, 0.5)   # じろり
+    m.add(impact(), 5.7, 0.32); m.add(soft(note("D2"), 1.6, 1.0), 5.7, 0.2); m.add(soft(note("G#2"), 1.6, 1.0), 5.7, 0.1)
+    m.add(mallet(note("A5"), 0.4), 7.1, 0.3); m.add(mallet(note("D6"), 0.5), 7.24, 0.32)                     # びっくり
+    for k, n in enumerate(("B5", "A5", "F#5", "E5", "D5", "B4")): m.add(pluck(note(n), 0.3), 7.55 + k * 0.11, 0.16, (-0.4, 0.4)[k % 2])
+    for i in range(8):                                                             # 実画面
+        t = 8.5 + i * B; ch = CHORDS[PROG[(i // 2) % 4]]
+        m.add(pluck(note(ch[0]) / 2, 0.5, 0.5), t, 0.32); m.add(pluck(note(ch[(i % 3) + 1]) * 2, 0.4), t + B / 2, 0.12, (-0.3, 0.3)[i % 2])
+        if i % 2 == 0:
+            for n in ch[1:]: m.add(soft(note(n), 1.3, 0.8), t, 0.08)
+    m.add(bell(note("F#6")), 9.8, 0.09); m.add(bell(note("A6")), 9.95, 0.07)
+    walk(12.5, 15.0); m.add(thud(), 15.0, 0.26)
+    for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 3.0, 1.8), 15.3, 0.16)   # ひと息
+    m.add(pluck(note("F#5"), 0.7), 15.9, 0.12); m.add(pluck(note("A5"), 0.7), 16.4, 0.1)
+    m.add(bell(note("D6")), 17.0, 0.08); m.add(bell(note("A5")), 17.5, 0.06)
+    master(m, "r20", fade_out=1.2)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r19": r19}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r19": r19, "r20": r20}[sys.argv[1]]()
