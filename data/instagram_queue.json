@@ -103,6 +103,16 @@
       "started_at": "2026-12-14T18:03+09:00",
       "media_id": "18465771934122247",
       "posted_at": "2026-12-14T18:04+09:00"
+    },
+    {
+      "id": "reel22-baton-v2",
+      "at": "2026-12-16T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel22-baton-v2.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/88974001f0b9a0bbb3ae393234985ebbbef51922/assets/instagram/cm/reel22-baton-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel22-baton-caption.txt",
+      "approved": "2026-12-15 動画（v2）・表紙（動画の 1.0 秒のコマ）・キャプション全文・日時 12/16（水）18:00 を一式で見せ、運営者「ALLOK」",
+      "status": "pending"
     }
   ],
   "kick": "2026-12-14T18:03:30+09:00"
