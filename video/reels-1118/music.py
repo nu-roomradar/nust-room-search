@@ -840,33 +840,6 @@ def r16():
     master(m, "r16", fade_out=1.2)
 
 
-def r17():
-    """「アプリの CM 2」（18.0秒）。暗いスタジオの絵に合わせて、r16 より静かで低め。場面の切り替え（2.8・6.3・9.9・13.0秒）ごとに低い一打、あいだは細かい刻みだけ"""
-    m = Mix(18.0); CUTS = (2.79, 6.29, 9.88, 13.04)
-    for n in ("D2", "A2", "D3", "A3"): m.add(soft(note(n), 3.2, 1.8), 0.0, 0.16)
-    m.add(bell(note("A5")), 0.35, 0.07); m.add(bell(note("F#6")), 1.5, 0.05)
-    m.add(whoosh(0.7), 2.2, 0.2)
-    for i, t0 in enumerate(CUTS):
-        ch = CHORDS[PROG[i % 4]]
-        m.add(impact(), t0 - 0.02, 0.3); m.add(pluck(note(ch[0]) / 2, 0.9, 0.6), t0, 0.5)
-        for n in ch[:3]: m.add(soft(note(n), 3.2, 1.2), t0, 0.1)
-        m.add(mallet(note(ch[2]) * 2, 0.7), t0 + 0.04, 0.16)
-    t = 2.79; k = 0
-    while t < 15.2:
-        m.add(hat(), t, 0.09 if k % 2 else 0.13, (-0.35, 0.35)[k % 2])
-        if k % 4 == 0 and t > 6.2: m.add(kick(), t, 0.5)
-        if k % 8 == 4 and t > 9.8: m.add(clap(), t, 0.12, 0.1)
-        ch = CHORDS[PROG[min(3, sum(t >= c for c in CUTS) - 1)]]
-        if k % 2 == 0: m.add(pluck(note(ch[(k // 2) % 4]) * 2, 0.3), t, 0.09, (-0.4, 0.4)[(k // 2) % 2])
-        k += 1; t += 0.25
-    for i, n in enumerate(("F#5", "A5", "D6")): m.add(bell(note(n)), 8.3 + i * 0.1, 0.06)            # 空き教室の札
-    for j in range(3): m.add(pop(560 + 110 * j), 9.95 + j * 0.17, 0.24)                              # 3台が上がってくる
-    m.add(whoosh(0.6), 14.7, 0.26); m.add(impact(), 15.3, 0.36)
-    for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 2.5, 1.6), 15.4, 0.17)
-    m.add(bell(note("A5")), 15.75, 0.08); m.add(bell(note("D6")), 16.3, 0.06)
-    master(m, "r17", fade_out=1.2)
-
-
 def r19():
     """「バトン」（18.0秒。切れ目なくくり返す）。120 拍/分で、1人が6秒＝12拍。和音は3拍ごとに D→A→Bm→G。
     廊下（はじめの 2.67秒）は太鼓と刻みで歩く感じ、すれ違いで はねる所に高い2音、ドアが閉まる音。
@@ -895,4 +868,4 @@ def r19():
 
 
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r17": r17, "r19": r19}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r19": r19}[sys.argv[1]]()
