@@ -868,35 +868,50 @@ def r19():
 
 
 def r20():
-    """「時間割だけじゃ、分からない。」（18.5秒）。120 拍/分。
-    廊下（0〜3）は歩くリズム → 使われている教室（3〜5）で止まる → 先生がにらむ（5〜7）は低い音だけ →
-    びっくり（7〜8.5）で高い2音と下りる音 → 実画面（8.5〜12.5）は落ち着いた刻み、枠が出る所に鈴 →
-    となりへ（12.5〜15.2）でまた歩く → ひと息（15.2〜）はやわらかい和音だけ"""
-    m = Mix(18.5); B = 0.5
-    def walk(t0, t1):
-        i = 0; t = t0
-        while t < t1 - 0.01:
-            ch = CHORDS[PROG[(i // 3) % 4]]
-            m.add(pluck(note(ch[0]) / 2, 0.45, 0.55), t, 0.5); m.add(kick(), t, 0.65); m.add(hat(), t + B / 2, 0.14, -0.3)
-            for j, n in enumerate([ch[1], ch[2], ch[3], ch[2]]): m.add(pluck(note(n) * 2, 0.35), t + j * B / 4, 0.13, (-0.4, 0.4)[j % 2])
-            i += 1; t += B
-    walk(0.0, 2.5); m.add(thud(), 2.3, 0.3)                                        # ドアを開ける
-    for n in ("D3", "A3", "E4"): m.add(soft(note(n), 2.2, 1.2), 3.0, 0.12)          # あれ…
-    m.add(pluck(note("A4"), 0.6), 3.3, 0.14); m.add(pluck(note("E4"), 0.6), 3.9, 0.12)
-    for k, n in enumerate(("D2", "D2", "C#2", "C#2")): m.add(pluck(note(n), 0.9, 0.7), 5.0 + k * 0.5, 0.5)   # じろり
-    m.add(impact(), 5.7, 0.32); m.add(soft(note("D2"), 1.6, 1.0), 5.7, 0.2); m.add(soft(note("G#2"), 1.6, 1.0), 5.7, 0.1)
-    m.add(mallet(note("A5"), 0.4), 7.1, 0.3); m.add(mallet(note("D6"), 0.5), 7.24, 0.32)                     # びっくり
-    for k, n in enumerate(("B5", "A5", "F#5", "E5", "D5", "B4")): m.add(pluck(note(n), 0.3), 7.55 + k * 0.11, 0.16, (-0.4, 0.4)[k % 2])
-    for i in range(8):                                                             # 実画面
-        t = 8.5 + i * B; ch = CHORDS[PROG[(i // 2) % 4]]
-        m.add(pluck(note(ch[0]) / 2, 0.5, 0.5), t, 0.32); m.add(pluck(note(ch[(i % 3) + 1]) * 2, 0.4), t + B / 2, 0.12, (-0.3, 0.3)[i % 2])
-        if i % 2 == 0:
-            for n in ch[1:]: m.add(soft(note(n), 1.3, 0.8), t, 0.08)
-    m.add(bell(note("F#6")), 9.8, 0.09); m.add(bell(note("A6")), 9.95, 0.07)
-    walk(12.5, 15.0); m.add(thud(), 15.0, 0.26)
-    for n in ("D3", "A3", "F#4", "A4", "D5"): m.add(soft(note(n), 3.0, 1.8), 15.3, 0.16)   # ひと息
-    m.add(pluck(note("F#5"), 0.7), 15.9, 0.12); m.add(pluck(note("A5"), 0.7), 16.4, 0.1)
-    m.add(bell(note("D6")), 17.0, 0.08); m.add(bell(note("A5")), 17.5, 0.06)
+    """「時間割だけじゃ、分からない。」（18.5秒）。2026-12-15 に作り直した2つ目の曲（運営者「音楽だけ新しいのに」）。
+    はねるリズムの、ぬき足さし足のコメディ調（ハ長調、120 拍/分、8分音符は 2:1 ではねる）。
+    廊下（0〜2.5）は木琴のメロディと はじく低音・指ぱっちん → あれ…（3〜5）は弦がふるえて半音ずつ上がる →
+    じろり（5.7）でティンパニと低い弦 → びっくり（7.15）で木琴がかけ下りる →
+    実画面（8.5〜12.5）はチェレスタのメロディ、枠（9.8）に鈴 → となりへ（12.5〜15）は廊下のメロディを高く →
+    ひと息（15.3〜）は弦のあたたかい和音とチェレスタ"""
+    m = Mix(18.5); B = 0.5; S = B * 2 / 3                                         # S＝はねた裏拍の位置
+    def bass(n, t, g=0.5): m.add(pluck(note(n), 0.5, 0.5), t, g)
+    def xyl(n, t, g=0.26, pan=0.15): m.add(mallet(note(n), 0.5), t, g, pan)
+    def snap(t): m.add(clap(), t, 0.1, -0.25)
+    def tiptoe(t0, tune, line, up=0):
+        k = 2 ** (up / 12)
+        for i, n in enumerate(line):                                               # 低音：1拍ごと
+            m.add(pluck(note(n) * k, 0.5, 0.5), t0 + i * B, 0.5)
+            if i % 2 == 1: snap(t0 + i * B)
+            m.add(hat(), t0 + i * B + S, 0.1, 0.3)
+        for n, beat, sw in tune:                                                   # メロディ：(音, 拍, 裏拍か)
+            m.add(mallet(note(n) * k, 0.5), t0 + beat * B + (S if sw else 0), 0.26, 0.15)
+    LINE = ["C2", "E2", "G2", "A2", "C3"]
+    TUNE = [("E5", 0, 0), ("G5", 0, 1), ("E5", 1, 0), ("C5", 1, 1), ("D5", 2, 0), ("E5", 2, 1), ("G5", 3, 0), ("C6", 4, 0)]
+    tiptoe(0.0, TUNE, LINE); m.add(thud(), 2.3, 0.3)                               # 廊下 → ドア
+    for k, ch in enumerate((("D3", "A3", "D4"), ("Eb3", "Bb3", "Eb4"), ("E3", "B3", "E4"), ("F3", "C4", "F4"))):   # あれ…
+        s_ = strings(ch, 0.62, att=0.08, rel=0.12, cutoff=1800)
+        t_ = np.arange(len(s_)) / SR
+        m.add(s_ * (0.6 + 0.4 * np.sin(2 * np.pi * 11 * t_)), 3.0 + k * 0.6, 0.15)
+    xyl("A4", 3.3, 0.16, -0.2); xyl("G#4", 4.5, 0.14, -0.2)
+    for k in range(3): m.add(pluck(note("C#2"), 0.4, 0.6), 5.1 + k * 0.2, 0.3 + 0.08 * k)               # じろり
+    m.add(timp(note("D2")), 5.7, 0.5); m.add(strings(("D2", "A2", "D3", "G#3"), 1.5, att=0.03, rel=0.6, cutoff=900), 5.7, 0.2)
+    m.add(timp(note("D2")), 6.5, 0.22)
+    xyl("G5", 7.1, 0.3); xyl("C6", 7.22, 0.32)                                     # びっくり
+    for k, n in enumerate(("B5", "A5", "G5", "F5", "E5", "D5", "C5", "G4")): xyl(n, 7.5 + k * 0.09, 0.2, (-0.4, 0.4)[k % 2])
+    m.add(pluck(note("C2"), 0.6, 0.6), 8.25, 0.45)
+    CH = [("C3", "G3", "E4"), ("A2", "E3", "C4"), ("F2", "C3", "A3"), ("G2", "D3", "B3")]               # 実画面
+    for i, ch in enumerate(CH):
+        t = 8.5 + i * 2 * B
+        m.add(strings(ch, 1.05, att=0.15, rel=0.3, cutoff=1600), t, 0.1); bass(ch[0].replace("3", "2") if ch[0][1] == "3" else ch[0], t, 0.34)
+        m.add(hat(), t + B + S, 0.07, 0.3)
+    for n, t in (("E5", 8.5), ("G5", 9.0), ("C6", 9.5), ("A5", 10.0), ("C6", 10.5 + S), ("A5", 11.0), ("G5", 11.5), ("D5", 12.0)):
+        m.add(celesta(note(n), 1.2), t, 0.13, -0.15)
+    m.add(bell(note("E6")), 9.8, 0.09); m.add(bell(note("G6")), 9.95, 0.07)
+    tiptoe(12.5, TUNE, LINE, up=2); m.add(thud(), 15.0, 0.26)                      # となりへ（全音上）
+    m.add(strings(("C3", "G3", "E4", "G4", "C5"), 3.2, att=0.5, rel=1.4, cutoff=2000), 15.3, 0.15)     # ひと息
+    for k, n in enumerate(("G4", "C5", "E5", "G5")): m.add(celesta(note(n)), 15.6 + k * 0.22, 0.12, (-0.3, 0.3)[k % 2])
+    m.add(celesta(note("C6"), 2.0), 17.0, 0.14); m.add(bell(note("C7")), 17.0, 0.04)
     master(m, "r20", fade_out=1.2)
 
 
