@@ -15,6 +15,8 @@ body{background:#dfe3ea}
 #foot{position:absolute;left:0;right:0;bottom:400px;text-align:center;color:#dfe8fb;text-shadow:0 0 14px rgba(4,10,26,.95)}
 #foot b{display:block;font-size:38px;font-weight:800;color:#ffd9a8;margin-bottom:20px}
 #foot p{margin:0;font-size:26px;line-height:1.6;font-weight:500;opacity:.92}
+#logo{position:absolute;left:540px;top:860px;width:620px;margin:-181px 0 0 -310px;opacity:0;filter:drop-shadow(0 20px 60px rgba(74,222,196,.35))}
+#lname{position:absolute;left:0;right:0;top:1065px;text-align:center;font-weight:900;font-size:84px;letter-spacing:.04em;color:#fff;text-shadow:0 0 30px rgba(4,10,26,.85);opacity:0}
 </style></head><body>
 <canvas id="bg" width="1080" height="1920"></canvas>
 <div id="top"></div>
@@ -24,6 +26,7 @@ body{background:#dfe3ea}
 <div class="w" id="w3" style="font-size:74px">検索<em>1,000回</em>。<br>使ってくれて、ありがとう。</div>
 <div class="w" id="w4" style="font-size:80px">テスト運用は、<br>12/19 で<em>ひと区切り</em>。</div>
 <div class="w" id="w5" style="font-size:120px;top:250px">…またね。</div>
+<img id="logo" src="assets/logo.png"><div id="lname">RoomRadar</div>
 <div id="shade"></div>
 <div id="foot"><b>使う前に、ドア越しに確認を。</b>
 <p>本サービスは、学生が「自主創造プロジェクト」の一環として<br>開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</p></div>
@@ -37,5 +40,8 @@ window.BG3D = async t => { bx.drawImage(await fr(Math.min(383, Math.round(t * 24
 const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } }); window.TL = tl;
 [['#w0', 0.3, 3.75], ['#w1', 4.1, 5.25], ['#w2', 5.6, 6.85], ['#w3', 7.3, 9.8], ['#w4', 10.4, 12.8], ['#w5', 14.6, 15.85]].forEach(([id, a, b]) =>
   tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, a).to(id, { opacity: 0, y: -20, duration: 0.22, ease: 'power2.in' }, b));
+// あかりが消えていく所で、ロゴを出す（2026-12-16 運営）
+tl.fromTo('#logo', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' }, 11.1).to('#logo', { opacity: 0, duration: 0.3 }, 12.75);
+tl.fromTo('#lname', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 11.35).to('#lname', { opacity: 0, duration: 0.3 }, 12.75);
 tl.to({}, { duration: 0.01 }, window.DURATION);
 </script></body></html>

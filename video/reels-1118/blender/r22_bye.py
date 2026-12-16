@@ -5,7 +5,7 @@ A   0〜95 ：教室にみんなが集合。手をふる。黒板に「ありが
 B  96〜167：先生に寄る。「じろり…」→ まゆがゆるんで、にこっ。手をふる
 C 168〜239：みんなでおじぎ
 D 240〜311：だれもいない教室。あかりが順に消えて、夜の色になる
-E 312〜383：暗い教室で、模型にゆっくり寄る。窓がひとつ、ぽっと灯り、少しずつ増える。屋上の小さな子が手をふる
+E 312〜383：暗い教室で、模型にゆっくり寄る。窓がひとつだけ、ぽっと灯る
           （これからへの伏線。2026-12-16 運営「もうちょっと強い伏線」。約束の言葉は入れない）
 文字は HTML（r22.html）で重ねる。"""
 import bpy, math, os, sys, random
@@ -27,7 +27,7 @@ t.data.body = "ありがとう！"; t.data.font = bpy.data.fonts.load(FONT); t.d
 LX, LY = CX + 2.9, RD - 1.2
 MS, MA = 0.8, Rd(180 + 14); C0 = empty((LX - 0.02, LY, 1.0)); C0.scale = (MS, MS, MS); C0.rotation_euler = (0, 0, MA); G = mini_campus(C0); W = G["W"]
 def mw(p): return (LX - 0.02 + MS * (p[0] * math.cos(MA) - p[1] * math.sin(MA)), LY + MS * (p[0] * math.sin(MA) + p[1] * math.cos(MA)), 1.0 + MS * p[2])   # 模型の中の位置 → 教室の位置
-GLOWS = [(("T", 12), 0, 9.0), (("T", 8), 22, 6.0), (("I", "g"), 34, 4.0)]                 # 灯る窓：(どこ, 何コマ目から, 強さ)。1つ灯って、少しずつ増える
+GLOWS = [(("T", 12), 0, 9.0)]                 # 灯る窓：(どこ, 何コマ目から, 強さ)。1つだけ（2026-12-16 運営「1個のライトがつくだけでいい」。はじめは3つに増やしていた）
 GL = []
 for key, v0, st_ in GLOWS:
     q = (TX, 0.16, G["fz"][key]) if key[0] == "T" else (IX + 0.02, 0.14, 0.025 + 15 * K)
@@ -78,7 +78,7 @@ for F in range(0, F1 + 1):
     for (key, v0, st_), L_ in zip(GLOWS, GL):
         v = F - E - 14 - v0; g = 0.0 if v < 0 else (0.5 if v in (0, 1, 4, 5) else 0.0) if v < 9 else ez((v - 9) / 10)
         emit_key(W[key], st_ * g, F); L_.data.energy = 0.18 * st_ * g; L_.data.keyframe_insert("energy", frame=F)
-    wv = ez((F - E - 40) / 8)
+    wv = 0.0                                                         # 屋上の子は手をふらない（あかり1つだけを見せる）
     TN["arms"][0].rotation_euler = (0, Rd(12 + wv * (140 + 22 * math.sin(F * 0.55))), 0); TN["arms"][1].rotation_euler = (0, Rd(-12), 0)
     for o in TN["arms"]: kf(o, "rotation_euler", F)
 
