@@ -5,7 +5,8 @@ A   0〜95 ：教室にみんなが集合。手をふる。黒板に「ありが
 B  96〜167：先生に寄る。「じろり…」→ まゆがゆるんで、にこっ。手をふる
 C 168〜239：みんなでおじぎ
 D 240〜311：だれもいない教室。あかりが順に消えて、夜の色になる
-E 312〜383：暗い教室で、模型にゆっくり寄る。窓がひとつだけ、ぽっと灯る（これからへの伏線。約束の言葉は入れない）
+E 312〜383：暗い教室で、模型にゆっくり寄る。窓がひとつ、ぽっと灯り、少しずつ増える。屋上の小さな子が手をふる
+          （これからへの伏線。2026-12-16 運営「もうちょっと強い伏線」。約束の言葉は入れない）
 文字は HTML（r22.html）で重ねる。"""
 import bpy, math, os, sys, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,16 +25,22 @@ bpy.ops.object.text_add(location=(CX - 0.75, RD - 0.03, 1.62), rotation=(Rd(90),
 t.data.body = "ありがとう！"; t.data.font = bpy.data.fonts.load(FONT); t.data.size = 0.72; t.data.align_x = "CENTER"; t.data.align_y = "CENTER"; t.data.extrude = 0.002; t.data.materials.append(M["chalk"])
 # 教卓の上の模型（リール24と同じ）
 LX, LY = CX + 2.9, RD - 1.2
-C0 = empty((LX - 0.05, LY, 1.0)); C0.scale = (0.9, 0.9, 0.9); C0.rotation_euler = (0, 0, Rd(180 + 18)); G = mini_campus(C0); W = G["W"]
-glow = W[("T", 12)]
-bpy.ops.object.light_add(type="POINT", location=(LX - 0.05, LY - 0.25, 1.0 + 0.9 * (G["zp"] + 6.5 * FH))); GL = bpy.context.object; GL.data.color = (1.0, 0.78, 0.45); GL.data.shadow_soft_size = 0.05
+MS, MA = 0.8, Rd(180 + 14); C0 = empty((LX - 0.02, LY, 1.0)); C0.scale = (MS, MS, MS); C0.rotation_euler = (0, 0, MA); G = mini_campus(C0); W = G["W"]
+def mw(p): return (LX - 0.02 + MS * (p[0] * math.cos(MA) - p[1] * math.sin(MA)), LY + MS * (p[0] * math.sin(MA) + p[1] * math.cos(MA)), 1.0 + MS * p[2])   # 模型の中の位置 → 教室の位置
+GLOWS = [(("T", 12), 0, 9.0), (("T", 8), 22, 6.0), (("I", "g"), 34, 4.0)]                 # 灯る窓：(どこ, 何コマ目から, 強さ)。1つ灯って、少しずつ増える
+GL = []
+for key, v0, st_ in GLOWS:
+    q = (TX, 0.16, G["fz"][key]) if key[0] == "T" else (IX + 0.02, 0.14, 0.025 + 15 * K)
+    bpy.ops.object.light_add(type="POINT", location=mw(q)); L_ = bpy.context.object; L_.data.color = (1.0, 0.78, 0.45); L_.data.shadow_soft_size = 0.05; GL.append(L_)
+TN = tiny(70, 33, M, C0, (TX - 0.05, 0.085, G["tt"] + 0.004), s=0.045)                     # タワーの屋上の小さな子（最後に手をふる）
 
 # みんな（顔は -y＝カメラのほう）。3列に8人。前のまん中がいつもの子、右はしが先生
 POS = [(CX - 0.9, 7.0), (CX - 0.25, 6.95), (CX + 0.4, 7.0), (CX - 1.2, 7.6), (CX - 0.55, 7.65), (CX + 0.1, 7.6), (CX - 0.9, 8.25), (CX - 0.2, 8.3)]
 CAST = []
 for n, (x, y) in enumerate(POS):
     st = stand(n, 40 + n * 7, M); st["p"] = (x, y); CAST.append(st)
-tint("cl1", "#b9e6c9"); tint("hr1", "#4a3428")
+for n, c in enumerate(["#a9d4ff", "#b9e6c9", "#ffb3a7", "#ffe08a", "#d6c2ff", "#ffc9de", "#9fdcd6", "#a9d4ff"]): tint(f"cl{n}", c)   # 服の色をばらけさせる（まん中の子はいつもの緑）
+tint("hr1", "#4a3428")
 PX, PY = CX + 1.05, 7.45
 PR = teacher(60, M); PR["p"] = (PX, PY)
 PR["smile"] = ball("psmile", (0.03, 0.008, 0.01), (0, 0.2 * 0.955, -0.105), mat("mouth", srgb("#b8505a"), rough=0.6), PR["head"])
@@ -61,24 +68,28 @@ for F in range(0, F1 + 1):
     PR["head"].rotation_euler = (Rd(-10 * lean + 5 * math.sin(F * 0.3) * sm), 0, 0); kf(PR["head"], "rotation_euler", F)
     # あかり：D で奥から順に消える。窓の外は夕方 → 夜
     for o in LIGHTS:
-        if o is GL: continue
+        if o in GL: continue
         k = ez((F - D - 14 - (10 * (2 - min(2, int(o.location.y // 3.2))) if o.data.size < 1.5 else 34)) / (6 if o.data.size < 1.5 else 30))
-        o.data.energy = E0[o.name] * (1 - k) + (10.0 if o.data.size >= 1.5 else 0.0) * k; o.data.keyframe_insert("energy", frame=F)
+        o.data.energy = E0[o.name] * (1 - k) + (34.0 if o.data.size >= 1.5 else 0.0) * k; o.data.keyframe_insert("energy", frame=F)
     night = ez((F - D - 14) / 44)
-    emit_key(M["panel"], 2.5 * (1 - ez((F - D - 14) / 30)), F); emit_key(M["sky"], 1.2 - 1.05 * night, F)
+    emit_key(M["panel"], 2.5 * (1 - ez((F - D - 14) / 30)), F); emit_key(M["sky"], 1.2 - 0.75 * night, F)
     pc = M["sky"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"]; a, b_ = srgb("#ffd9a0"), srgb("#5f7fd0"); pc.default_value = (*[u + (v - u) * night for u, v in zip(a, b_)], 1); pc.keyframe_insert("default_value", frame=F)
     # 模型の窓がひとつ灯る（ちらちらっ → ぽっ）
-    v = F - E - 26; g = 0.0 if v < 0 else (0.5 if v in (0, 1, 4, 5) else 0.0) if v < 9 else ez((v - 9) / 10)
-    emit_key(glow, 9.0 * g, F); GL.data.energy = 1.6 * g; GL.data.keyframe_insert("energy", frame=F)
+    for (key, v0, st_), L_ in zip(GLOWS, GL):
+        v = F - E - 14 - v0; g = 0.0 if v < 0 else (0.5 if v in (0, 1, 4, 5) else 0.0) if v < 9 else ez((v - 9) / 10)
+        emit_key(W[key], st_ * g, F); L_.data.energy = 0.18 * st_ * g; L_.data.keyframe_insert("energy", frame=F)
+    wv = ez((F - E - 40) / 8)
+    TN["arms"][0].rotation_euler = (0, Rd(12 + wv * (140 + 22 * math.sin(F * 0.55))), 0); TN["arms"][1].rotation_euler = (0, Rd(-12), 0)
+    for o in TN["arms"]: kf(o, "rotation_euler", F)
 
 cam, focus = camera(sc, fstop=4.0)
-MX, MY, MZ = LX - 0.05, LY, 1.0 + 0.9 * (G["zp"] + 6.5 * FH)
+MC = mw((0.0, 0.0, 0.3)); MT = mw((TX, 0.0, G["fz"][("T", 12)]))
 for F in range(0, F1 + 1):
-    if F < B: k = F / 95; key_cam(cam, focus, F, (CX + 0.0, 4.0 + 0.35 * k, 1.25), (CX - 0.05, 7.5, 0.98), 24)
+    if F < B: k = F / 95; key_cam(cam, focus, F, (CX - 0.1, 4.0 + 0.35 * k, 1.62), (CX - 0.1, 7.5, 0.98), 24)
     elif F < C: k = (F - B) / 71; key_cam(cam, focus, F, (PX - 0.2, PY - 2.3 + 0.3 * ez(k * 1.4), 1.2), (PX, PY, 1.12), 62)
-    elif F < D: k = (F - C) / 71; key_cam(cam, focus, F, (CX + 0.0, 4.35 - 0.25 * k, 1.25), (CX - 0.05, 7.5, 0.95), 24)
-    elif F < E: k = (F - D) / 71; key_cam(cam, focus, F, (CX + 0.0, 4.1 - 0.3 * k, 1.25), (CX + 0.3, 7.5, 1.05), 24)
-    else: k = ez((F - E) / 71); key_cam(cam, focus, F, (MX - 0.55 + 0.1 * k, MY - 1.9 + 0.55 * k, 1.38), (MX, MY, MZ - 0.05), 50)
+    elif F < D: k = (F - C) / 71; key_cam(cam, focus, F, (CX - 0.1, 4.35 - 0.25 * k, 1.62), (CX - 0.1, 7.5, 0.95), 24)
+    elif F < E: k = (F - D) / 71; key_cam(cam, focus, F, (CX - 0.1, 4.1 - 0.3 * k, 1.62), (CX + 0.3, 7.5, 1.05), 24)
+    else: k = ez((F - E) / 71); key_cam(cam, focus, F, (MC[0] - 0.25 + 0.2 * k, MC[1] - 1.75 + 0.4 * k, 1.42), (MC[0] + (MT[0] - MC[0]) * 0.5 * k, MC[1], MC[2] + 0.02), 40)
 for o in (cam, focus):
     for fc in o.animation_data.action.fcurves:
         for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
