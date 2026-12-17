@@ -125,7 +125,8 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/f37e2800766a1ca768c2fe183779461986185432/assets/instagram/cm/reel23-used-cover.jpg",
       "caption_file": "assets/instagram/cm/reel23-used-caption.txt",
       "approved": "2026-12-15 動画（v2・新しい曲）・表紙（動画の 6.5 秒のコマ）・キャプション全文・日時 12/17（木）18:00 を一式で見せ、運営者「ALLOK」",
-      "status": "pending"
+      "status": "posting",
+      "started_at": "2026-12-17T18:21+09:00"
     },
     {
       "id": "reel24-tour-v1",
