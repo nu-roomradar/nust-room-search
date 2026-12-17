@@ -18,6 +18,8 @@ OUT = os.environ.get("R22_OUT") or os.path.join(HERE, "..", "frames22"); FPS = 2
 chibi_lib.QUALITY.update(pct=int(os.environ.get("R22_PCT", "100")), samples=int(os.environ.get("R22_SMP", "16")))
 sc, M = init(FPS)
 classroom(M, back_wall=True, rows=3)
+for k in range(3):                                                # 黒板の横線がふちにはみ出すので、短くして内側へ（2026-12-17 運営）
+    o = bpy.data.objects[f"ch{k}"]; o.scale.x = 0.7; o.location.x = 0.72   # box() は位置を形に焼きこむので、原点は教室の原点。0.7倍にちぢめてから 0.72 右へ＝中心 x 2.75、幅は元の7割
 LIGHTS = [o for o in bpy.data.objects if o.type == "LIGHT"]; E0 = {o.name: o.data.energy for o in LIGHTS}
 CX = 1.6
 # 黒板の文字
