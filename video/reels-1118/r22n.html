@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- 【注意書きなしの版。2026-12-17 運営の指示で、文字と余白を整えたもの。元は r22.html】リール25「またね」（2026-12-16 運営の指示。テスト運用の最終日 12/19 に出す）。19.0秒・24コマ/秒。絵は 3D（blender/r22_bye.py → frames22/ の 0〜383）。
+     「続けます」とは書かない（公開の決まり）。暗い教室で模型の窓が灯る絵だけで、これからへの含みを持たせる。数字は「最大で、512人」（キャプションで「週に」と添える）（2026-12-17 運営の指示。GA4 の週の利用者数＝端末の数のいちばん多い週 10/26〜11/1。聞かれたら端末の数だと説明する）。
+     書き出し： python3 render.py r22.html --fps 24 --out out-r22.mp4 --audio r22.wav -->
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#dfe3ea}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.w{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:900;font-size:88px;line-height:1.3;letter-spacing:.02em;color:#fff;text-shadow:0 0 30px rgba(4,10,26,.85),0 0 10px rgba(4,10,26,.9),0 4px 0 rgba(4,10,26,.35);opacity:0}
+.w em{font-style:normal;color:#7df0b8}
+#top{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(to bottom,rgba(6,12,30,.72) 40%,rgba(6,12,30,0))}
+.w small{display:block;margin-top:26px;font-size:44px;font-weight:700;color:#cfe0ff}
+#shade{display:none;position:absolute;left:0;right:0;bottom:0;height:640px;background:linear-gradient(to top,rgba(6,12,30,.88) 35%,rgba(6,12,30,.6) 72%,rgba(6,12,30,0))}
+#foot{display:none;position:absolute;left:0;right:0;bottom:400px;text-align:center;color:#dfe8fb;text-shadow:0 0 14px rgba(4,10,26,.95)}
+#foot b{display:block;font-size:38px;font-weight:800;color:#ffd9a8;margin-bottom:20px}
+#foot p{margin:0;font-size:26px;line-height:1.6;font-weight:500;opacity:.92}
+#black{position:absolute;inset:0;background:#05070d;opacity:0}
+#logo{position:absolute;left:540px;top:1010px;width:560px;margin:-164px 0 0 -280px;opacity:0;filter:drop-shadow(0 20px 60px rgba(74,222,196,.35))}
+#lname{position:absolute;left:0;right:0;top:1215px;text-align:center;font-weight:900;font-size:84px;letter-spacing:.04em;color:#fff;text-shadow:0 0 30px rgba(4,10,26,.85);opacity:0}
+</style></head><body>
+<canvas id="bg" width="1080" height="1920"></canvas>
+<div id="top"></div>
+<div id="black"></div>
+<div class="w" id="w0" style="font-size:80px">テスト運用、<br><em>ありがとう</em>ございました。<small>10/13〜12/19 駿河台キャンパス</small></div>
+<div class="w" id="w1" style="font-size:128px;top:270px">じろり…</div>
+<div class="w" id="w2" style="font-size:128px;top:270px">…にこっ。</div>
+<div class="w" id="w3" style="font-size:78px">最大で、<em>512人</em>。<br>使ってくれて、ありがとう。</div>
+<div class="w" id="w4" style="font-size:88px">テスト運用は、<br>12/19 で<em>ひと区切り</em>。</div>
+<div class="w" id="w5" style="font-size:128px;top:560px">…またね。</div>
+<img id="logo" src="assets/logo.png"><div id="lname">RoomRadar</div>
+<div id="shade"></div>
+<div id="foot"><b>使う前に、ドア越しに確認を。</b>
+<p>本サービスは、学生が「自主創造プロジェクト」の一環として<br>開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</p></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+window.DURATION = 19.0;
+const bx = document.getElementById('bg').getContext('2d'), CACHE = {};
+const fr = f => CACHE[f] || (CACHE[f] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames22/f${String(f).padStart(4, '0')}.png`; }));
+// 0〜13秒は 0〜311コマ。13〜15.6秒は真っ暗な終わりの画面（下の絵は 311コマのまま）。15.6秒から模型の場面（312〜383コマ）、最後は止める
+const FR = t => t < 13 ? Math.min(311, Math.round(t * 24)) : t < 15.6 ? 311 : Math.min(383, 312 + Math.round((t - 15.6) * 24));
+window.BG3D = async t => { bx.drawImage(await fr(FR(t)), 0, 0, 1080, 1920); };
+const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } }); window.TL = tl;
+[['#w0', 0.3, 3.75], ['#w1', 4.1, 5.25], ['#w2', 5.6, 6.85], ['#w3', 7.3, 9.8], ['#w4', 10.4, 12.1], ['#w5', 12.85, 14.9]].forEach(([id, a, b]) =>
+  tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, a).to(id, { opacity: 0, y: -20, duration: 0.22, ease: 'power2.in' }, b));
+// 2026-12-16 運営「部屋が完全に暗くなって、またね…とロゴが出て終わった感じを出してから、注意書き等もなくして光る演出」
+// 12.0〜12.8：真っ暗に → 12.9〜14.9：「…またね。」が上に出て、その下にロゴ・名前（ここで終わったように見せる） → 14.9〜15.3：注意書きもふくめて全部消える
+// → 15.6〜：何も文字のない暗い教室で、模型の窓がひとつ灯る（おまけの場面）
+tl.fromTo('#black', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power1.in' }, 12.0).to('#black', { opacity: 0, duration: 0.5 }, 15.6);
+tl.fromTo('#logo', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' }, 13.2).to('#logo', { opacity: 0, duration: 0.35 }, 14.9);
+tl.fromTo('#lname', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 13.4).to('#lname', { opacity: 0, duration: 0.35 }, 14.9);
+tl.to(['#foot', '#shade', '#top'], { opacity: 0, duration: 0.35 }, 14.9);
+tl.to({}, { duration: 0.01 }, window.DURATION);
+</script></body></html>
