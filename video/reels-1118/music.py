@@ -959,7 +959,7 @@ def r22():
     for t in (16.18, 16.35): m.add(bell(note("G6")), t, 0.04)                                       # ちらちら
     m.add(bell(note("G6")), 16.56, 0.1); m.add(celesta(note("G5"), 2.2), 16.56, 0.16)                # ぽっ
     m.add(strings(("G2", "D3", "B3", "D4", "G4"), 2.5, att=0.9, rel=0.6, cutoff=2000), 16.5, 0.11)   # 終わりきらない和音
-    master(m, "r22", fade_out=0.5)
+    master(m, "r22", fade_out=1.3)
 
 
 if __name__ == "__main__":

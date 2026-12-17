@@ -51,5 +51,7 @@ tl.fromTo('#black', { opacity: 0 }, { opacity: 1, duration: 0.8, ease: 'power1.i
 tl.fromTo('#logo', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'power3.out' }, 13.2).to('#logo', { opacity: 0, duration: 0.35 }, 14.9);
 tl.fromTo('#lname', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' }, 13.4).to('#lname', { opacity: 0, duration: 0.35 }, 14.9);
 tl.to(['#foot', '#shade', '#top'], { opacity: 0, duration: 0.35 }, 14.9);
+// さいごは、灯ったあかりごと ゆっくり暗くなって終わる（2026-12-17 運営「終わりのフェードアウトも」）
+tl.to('#black', { opacity: 1, duration: 1.1, ease: 'power1.in' }, 17.8);
 tl.to({}, { duration: 0.01 }, window.DURATION);
 </script></body></html>
