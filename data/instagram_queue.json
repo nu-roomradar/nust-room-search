@@ -139,6 +139,16 @@
       "caption_file": "assets/instagram/cm/reel24-tour-caption.txt",
       "approved": "2026-12-16 動画（v1）・表紙（動画の 12.6 秒のコマ）・キャプション全文・日時 12/18（金）18:00 を一式で見せ、運営者「ALLOK」",
       "status": "pending"
+    },
+    {
+      "id": "reel25-bye-v7",
+      "at": "2026-12-19T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel25-bye-v7.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/9a3fac6cefdeab4c9312e35dcf8652c89db7541c/assets/instagram/cm/reel25-bye-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel25-bye-caption.txt",
+      "approved": "2026-12-18 動画（v7・注意書きなし）・表紙（動画の 1.6 秒のコマ）・キャプション全文・日時 12/19（土）18:00 を一式で見せ、運営者「ALLOK」",
+      "status": "pending"
     }
   ],
   "kick": "2026-12-17T18:21:00+09:00"
