@@ -373,6 +373,24 @@ def season_choices(now=None):
     return [n for n in names[:names.index(season) + 1] if n in SEASON_READY]
 
 
+# 終了の案内（2026-12-18、念のための用意。ふだんは出ない）。Render の環境変数 SERVICE_ENDED に何か入れると、
+# 検索の画面3つ（/・/room・/room/<教室>）が「テスト運用は終了しました」の1枚に替わる。消せば元に戻る。
+# /healthz・報告の API・static はそのまま（docs/OPERATIONS.md 4.13）
+ENDED_PAGES = {"index", "room_search", "room_week"}
+
+
+def service_ended():
+    return bool(os.environ.get("SERVICE_ENDED", "").strip())
+
+
+@app.before_request
+def show_ended_page():
+    if request.endpoint in ENDED_PAGES and service_ended():
+        resp = app.make_response(render_template("ended.html", asset_version=ASSET_VERSION))
+        resp.headers["Cache-Control"] = "no-store"
+        return resp
+
+
 @app.context_processor
 def inject_service_version():
     return {"rr_version": SERVICE_VERSION}

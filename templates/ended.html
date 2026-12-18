@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+{% include "_head_icons.html" %}
+    <title>テスト運用は終了しました — RoomRadar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v={{ asset_version }}">
+    <style>
+        /* 終了の案内（環境変数 SERVICE_ENDED があるときだけ出る。docs/OPERATIONS.md 4.13） */
+        .ended { max-width: 560px; margin: 0 auto; padding: 56px 20px 24px; text-align: center; }
+        .ended .logo { font-size: 30px; }
+        .ended-moon { font-size: 44px; margin: 30px 0 6px; }
+        .ended h1 { font-size: 24px; line-height: 1.5; margin: 0 0 6px; color: #fff; }
+        .ended .period { font-size: 13px; color: #9a9ab0; margin-bottom: 26px; }
+        .ended-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+                      border-radius: 16px; padding: 20px 18px; text-align: left; font-size: 15px; line-height: 1.9; color: #d8d8e6; }
+        .ended-card p { margin: 0 0 12px; } .ended-card p:last-child { margin-bottom: 0; }
+        .ended-links { display: flex; flex-direction: column; gap: 10px; margin: 22px 0 6px; }
+        .ended-links a { display: block; padding: 13px 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; }
+        .ended-links .primary { background: #5b8cff; color: #fff; }
+        .ended-links .ghost { border: 1px solid rgba(255,255,255,.2); color: #d8d8e6; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div class="ended">
+        <a href="https://nu-roomradar.github.io/nust-room-search/" class="logo-link"><div class="logo">RoomRadar <span>β</span></div></a>
+        <div class="ended-moon" aria-hidden="true">🌙</div>
+        <h1>テスト運用は終了しました</h1>
+        <div class="period">2026年10月13日〜12月19日・駿河台キャンパス</div>
+
+        <div class="ended-card">
+            <p>使ってくださったみなさん、ありがとうございました。</p>
+            <p>いまは空き教室の検索を止めています。これからのことは、理工学部学生課と相談しているところです。決まったら、Instagram でお知らせします。</p>
+        </div>
+
+        <div class="ended-links">
+            <a class="primary" href="https://www.instagram.com/roomradar_nust/">Instagram でお知らせを見る</a>
+            <a class="ghost" href="https://nu-roomradar.github.io/nust-room-search/about.html">このサービスについて</a>
+        </div>
+    </div>
+
+    <!-- 公式サービスとの誤認防止のための常設表記 -->
+    <div class="compliance-footer">
+        © 2026 RoomRadar — 本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。大学が公式に提供するサービスではありません。
+        <div class="app-ver-row">{% include "_version.html" %}</div>
+    </div>
+</div>
+</body>
+</html>
