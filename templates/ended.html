@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 {% include "_head_icons.html" %}
     <title>テスト運用は終了しました — RoomRadar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Noto+Sans+JP:wght@400;500;700&family=Yusei+Magic&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}?v={{ asset_version }}">
     <style>
         /* 終了の案内（環境変数 SERVICE_ENDED があるときだけ出る。docs/OPERATIONS.md 4.13） */
@@ -14,8 +16,9 @@
         .ended h1 { font-size: 24px; line-height: 1.5; margin: 0 0 6px; color: #fff; }
         .ended .period { font-size: 13px; color: #9a9ab0; margin-bottom: 26px; }
         .ended-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
-                      border-radius: 16px; padding: 20px 18px; text-align: left; font-size: 15px; line-height: 1.9; color: #d8d8e6; }
-        .ended-card p { margin: 0 0 12px; } .ended-card p:last-child { margin-bottom: 0; }
+                      border-radius: 16px; padding: 20px 18px; text-align: left; font-size: 17px; line-height: 1.9; color: #e6e6f0;
+                      font-family: 'Yusei Magic', 'Noto Sans JP', sans-serif; letter-spacing: .02em; }  /* お知らせは手書き風（2026-12-18 運営） */
+        .ended-card p { margin: 0 0 12px; } .ended-card span { display: inline-block; } .ended-card p:last-child { margin-bottom: 0; }
         .ended-links { display: flex; flex-direction: column; gap: 10px; margin: 22px 0 6px; }
         .ended-links a { display: block; padding: 13px 16px; border-radius: 12px; text-decoration: none; font-weight: 700; font-size: 15px; }
         .ended-links .primary { background: #5b8cff; color: #fff; }
@@ -31,8 +34,9 @@
         <div class="period">2026年10月13日〜12月19日・駿河台キャンパス</div>
 
         <div class="ended-card">
-            <p>使ってくださったみなさん、ありがとうございました。</p>
-            <p>いまは空き教室の検索を止めています。これからのことは、理工学部学生課と相談しているところです。決まったら、Instagram でお知らせします。</p>
+            {# 文節の途中で折り返さないよう、まとまりごとに区切る #}
+            <p><span>使ってくださったみなさん、</span><span>ありがとうございました。</span></p>
+            <p><span>いまは空き教室の検索を</span><span>止めています。</span><span>これからのことは、</span><span>理工学部学生課と</span><span>相談しているところです。</span><span>決まったら、</span><span>Instagram でお知らせします。</span></p>
         </div>
 
         <div class="ended-links">
