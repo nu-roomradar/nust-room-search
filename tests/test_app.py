@@ -1167,3 +1167,27 @@ class TrialImprovementTests(unittest.TestCase):
         html = self.client.get("/?day=<b>&period=99").get_data(as_text=True)
         self.assertNotIn("<b>&", html)
         self.assertEqual(self.client.get("/?day=木&period=x").status_code, 200)
+
+
+class EndedPageTest(unittest.TestCase):
+    """終了の案内（SERVICE_ENDED）。ふだんは出ず、入れたときだけ検索の画面が1枚に替わる"""
+
+    NOTICE = "大学が公式に提供するサービスではありません"
+
+    def test_off_by_default(self):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("SERVICE_ENDED", None)
+            body = rr.app.test_client().get("/").get_data(as_text=True)
+        self.assertNotIn("テスト運用は終了しました", body)
+
+    def test_on_replaces_search_pages_and_keeps_notice(self):
+        with mock.patch.dict(os.environ, {"SERVICE_ENDED": "1"}):
+            c = rr.app.test_client()
+            for path in ("/", "/room", "/room/141"):
+                r = c.get(path)
+                body = r.get_data(as_text=True)
+                self.assertEqual(r.status_code, 200, path)
+                self.assertIn("テスト運用は終了しました", body, path)
+                self.assertIn(self.NOTICE, body, path)
+                self.assertNotIn("予約", body, path)
+            self.assertEqual(c.get("/healthz").status_code, 200)
