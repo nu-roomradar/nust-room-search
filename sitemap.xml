@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 検索エンジンに知らせるページの一覧（紹介ページの3つ。dashboard.html は運営用なので入れない） -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://nu-roomradar.github.io/nust-room-search/</loc></url>
+  <url><loc>https://nu-roomradar.github.io/nust-room-search/about.html</loc></url>
+  <url><loc>https://nu-roomradar.github.io/nust-room-search/intro.html</loc></url>
+</urlset>
