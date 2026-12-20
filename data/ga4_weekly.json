@@ -353,5 +353,34 @@
    "purpose_other": 0,
    "purpose_skip": 9
   }
+ },
+ {
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-20",
+  "app": {
+   "users": 259,
+   "sessions": 490,
+   "page_views": 1224
+  },
+  "lp": {
+   "users": 214,
+   "sessions": 268,
+   "page_views": 297,
+   "from_instagram": 67
+  },
+  "events": {
+   "search": 99,
+   "results_view": 1161,
+   "report_room": 9,
+   "report_cancel": 2,
+   "reserve_room": 0,
+   "feedback_submit": 1,
+   "purpose_study": 16,
+   "purpose_group": 2,
+   "purpose_meeting": 4,
+   "purpose_break": 8,
+   "purpose_other": 1,
+   "purpose_skip": 4
+  }
  }
 ]
