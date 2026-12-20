@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGO = ROOT / "video/reels-1118/assets/logo.png"     # 背景が透明のロゴ
+LOGO = ROOT / "video/cm-ai/rr_logo_hd.png"     # 背景が透明のロゴ（1636×956。リポジトリに入っているもの）
 BG = (10, 10, 15, 255)
 GLOW = (90, 200, 170)
 
