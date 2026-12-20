@@ -296,5 +296,21 @@
     "saves_7d": 2,
     "shares_7d": 0,
     "period": "2026-12-07〜2026-12-13"
+  },
+  {
+    "date": "2026-12-21",
+    "followers_count": 57,
+    "follows_count": 8,
+    "media_count": 47,
+    "reach_7d": 1870,
+    "views_7d": 3078,
+    "accounts_engaged_7d": 12,
+    "total_interactions_7d": 12,
+    "profile_views_7d": 135,
+    "likes_7d": 7,
+    "comments_7d": 0,
+    "saves_7d": 2,
+    "shares_7d": 0,
+    "period": "2026-12-14〜2026-12-20"
   }
 ]
