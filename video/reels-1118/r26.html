@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<!-- リール29「まちがい探し」（2026-12-21 運営「営業してる感なしの面白いリール」「難しいのも入れて」）。14.0秒・24コマ/秒。
+     絵は動かない2枚（blender/r26_diff.py → frames26/A.png・B.png、ちがいの場所は B.json）。上がもと、下がちがい5つ。
+     書き出し： python3 render.py r26.html --fps 24 --out out-r26.mp4 --audio r26.wav -->
+<link rel="stylesheet" href="common.css">
+<style>
+body{background:#0e1730}
+.pic{position:absolute;left:0;width:1080px;height:780px;background-size:1080px 960px;background-position:0 -150px}
+#pa{top:170px;background-image:url(frames26/A.png)}#pb{top:960px;background-image:url(frames26/B.png)}
+#ttl{position:absolute;left:0;right:0;top:34px;text-align:center;color:#fff;font-weight:900;font-size:72px;letter-spacing:.04em}
+#ttl em{font-style:normal;color:#ffd45a}
+#sub{position:absolute;right:40px;top:62px;font-size:40px;font-weight:800;color:#7df0b8;opacity:0}
+#bar{position:absolute;left:0;top:950px;height:10px;width:1080px;background:#ffd45a;transform-origin:0 50%}
+.c{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border:9px solid #ff5a5a;border-radius:50%;opacity:0;box-shadow:0 0 0 3px rgba(255,255,255,.9),0 0 18px rgba(0,0,0,.4)}
+#ans{position:absolute;left:0;right:0;top:34px;text-align:center;color:#fff;font-weight:900;font-size:72px;opacity:0}
+#ans em{font-style:normal;color:#7df0b8}
+#foot{position:absolute;left:0;right:0;top:1762px;text-align:center;color:#dfe8fb}
+#foot p{margin:0;font-size:24px;line-height:1.55;font-weight:500;opacity:.92}
+</style></head><body>
+<div class="pic" id="pa"></div><div class="pic" id="pb"></div><div id="bar"></div>
+<div id="ttl">まちがい探し <em>5</em>つ</div>
+<div id="ans">こたえ　<em>何個わかった？</em></div>
+<div class="c" id="c0" style="left:116px;top:1576px"></div><div class="c" id="c1" style="left:314px;top:1471px"></div><div class="c" id="c2" style="left:754px;top:1030px"></div><div class="c" id="c3" style="left:992px;top:1585px"></div><div class="c" id="c4" style="left:580px;top:1442px"></div>
+<div id="foot"><p>本サービスは、学生が「自主創造プロジェクト」の一環として<br>開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</p></div>
+<script src="vendor/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+window.DURATION = 14.0;
+const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } }); window.TL = tl;
+tl.fromTo('#ttl', { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 0.15);
+tl.fromTo('#bar', { scaleX: 1 }, { scaleX: 0, duration: 8.8, ease: 'none' }, 1.2);
+tl.to('#ttl', { opacity: 0, duration: 0.2 }, 10.0).fromTo('#ans', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3 }, 10.2);
+[0, 1, 2, 3, 4].forEach(i => tl.fromTo('#c' + i, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'power3.out' }, 10.5 + i * 0.55));
+tl.to({}, { duration: 0.01 }, window.DURATION);
+</script></body></html>
