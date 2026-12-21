@@ -24,7 +24,7 @@ body{background:#dfe3ea}
 <div class="w" id="w0" style="top:250px;font-size:80px">ちいさな駿河台の、<em style="color:#cfe6ff">冬</em>。</div>
 <div class="w" id="w1" style="top:250px;font-size:80px">できた！</div>
 <div class="w" id="w2" style="top:250px;font-size:80px">…つるっ。</div>
-<div id="lname" style="top:250px;font-size:56px">RoomRadar</div>
+<img id="logo" src="assets/logo.png" style="top:250px;width:300px;margin:-88px 0 0 -150px"><div id="lname" style="top:350px;font-size:56px">RoomRadar</div>
 <div id="shade"></div>
 <div id="foot"><p>本サービスは、学生が「自主創造プロジェクト」の一環として<br>開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</p></div>
 <script src="vendor/gsap.min.js"></script>
@@ -37,6 +37,7 @@ window.BG3D = async t => { bx.drawImage(await fr(Math.min(263, Math.round(t * 24
 const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } }); window.TL = tl;
 [['#w0', 0.4, 2.8], ['#w1', 7.0, 8.4], ['#w2', 8.8, 10.0]].forEach(([id, a, b]) =>
   tl.fromTo(id, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: 'power3.out' }, a).to(id, { opacity: 0, y: -20, duration: 0.22, ease: 'power2.in' }, b));
+tl.fromTo('#logo', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4 }, 10.049999999999999);
 tl.fromTo('#lname', { opacity: 0, y: 20 }, { opacity: 0.95, y: 0, duration: 0.4 }, 10.2);
 tl.to({}, { duration: 0.01 }, window.DURATION);
 </script></body></html>

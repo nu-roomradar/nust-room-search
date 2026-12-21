@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="UTF-8">
-<!-- リール28「机の上のピタゴラ装置」（2026-12-21 運営「営業してる感なしの面白いリール」）。12.5秒・24コマ/秒。絵は 3D（blender/r25_pita.py → frames25/ の 0〜299）。
+<!-- リール28「机の上のピタゴラ装置」（2026-12-21 運営「営業してる感なしの面白いリール」）。10.6秒（v2：物理の計算で動かす）・24コマ/秒。絵は 3D（blender/r25_pita.py → frames25/ の 0〜254）。
      窓のあかりは出さない（再開の日まで取っておく）。アプリの話はしない（最後に名前だけ小さく）。
      書き出し： python3 render.py r25.html --fps 24 --out out-r25.mp4 --audio r25.wav -->
 <link rel="stylesheet" href="common.css">
@@ -21,17 +21,18 @@ body{background:#dfe3ea}
 #lname small{display:block;font-family:'NotoJP';font-size:40px;font-weight:700;margin-top:10px;color:#ffe3c2}
 </style></head><body>
 <canvas id="bg" width="1080" height="1920"></canvas>
-<div id="lname" style="top:250px;font-size:56px">RoomRadar</div>
+<img id="logo" src="assets/logo.png" style="top:250px;width:300px;margin:-88px 0 0 -150px"><div id="lname" style="top:350px;font-size:56px">RoomRadar</div>
 <div id="shade"></div>
 <div id="foot"><p>本サービスは、学生が「自主創造プロジェクト」の一環として<br>開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</p></div>
 <script src="vendor/gsap.min.js"></script>
 <script src="common.js"></script>
 <script>
-window.DURATION = 12.5;
+window.DURATION = 10.6;
 const bx = document.getElementById('bg').getContext('2d'), CACHE = {};
 const fr = f => CACHE[f] || (CACHE[f] = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = `frames25/f${String(f).padStart(4, '0')}.png`; }));
-window.BG3D = async t => { bx.drawImage(await fr(Math.min(299, Math.round(t * 24))), 0, 0, 1080, 1920); };
+window.BG3D = async t => { bx.drawImage(await fr(Math.min(254, Math.round(t * 24))), 0, 0, 1080, 1920); };
 const tl = gsap.timeline({ paused: true, defaults: { immediateRender: false } }); window.TL = tl;
-tl.fromTo('#lname', { opacity: 0, y: 20 }, { opacity: 0.95, y: 0, duration: 0.4 }, 11.2);
+tl.fromTo('#logo', { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.4 }, 9.25);
+tl.fromTo('#lname', { opacity: 0, y: 20 }, { opacity: 0.95, y: 0, duration: 0.4 }, 9.4);
 tl.to({}, { duration: 0.01 }, window.DURATION);
 </script></body></html>

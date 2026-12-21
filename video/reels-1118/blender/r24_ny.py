@@ -4,6 +4,7 @@
 A   0〜95 ：夜明け前。机の上の駿河台の模型のうしろから、初日の出がのぼりはじめる
 B  96〜191：日がのぼり、模型に朝の光。屋上と広場の小さな子が出てくる
 C 192〜287：小さな子たちが、そろっておじぎ。入口の両わきに門松
+v2（2026-12-21 運営「富士山を背景にして、来年度の干支も」）：うしろに富士山、広場に小さなひつじ（2027年は未年）。
 窓のあかりは出さない（あかりは再開の日まで取っておく。2026-12-21 運営）。文字は HTML（r24.html）で重ねる。"""
 import bpy, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,10 +36,29 @@ tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXY
 nt.links.new(tc.outputs["Generated"], sp.inputs[0]); nt.links.new(sp.outputs["Z"], rp.inputs[0]); nt.links.new(rp.outputs[0], em.inputs[0]); nt.links.new(em.outputs[0], ou.inputs[0])
 el = rp.color_ramp.elements; el[0].position = 0.12; el[0].color = (*srgb("#ffb46e"), 1); el[1].position = 0.62; el[1].color = (*srgb("#1c2a5a"), 1)
 e2 = rp.color_ramp.elements.new(0.3); e2.color = (*srgb("#e8788a"), 1)
-box("dawn", (40, 0.1, 9), (0, -6.3, 3.4), skym)
-halo = mat("halo", srgb("#ffb070"), emit=srgb("#ff8a4a"), strength=1.2); ball("halo", (1.15, 0.05, 1.15), (-0.2, -6.0, 0), halo).parent = None
+box("dawn", (40, 0.1, 9), (0, -7.0, 3.4), skym)
+halo = mat("halo", srgb("#ffb070"), emit=srgb("#ff8a4a"), strength=1.2); ball("halo", (1.15, 0.05, 1.15), (-0.2, -6.6, 0), halo).parent = None
 HALO = bpy.data.objects["halo"]
-SUN = ball("sun", (0.62, 0.1, 0.62), (-0.2, -5.6, 0), sunm)
+# 富士山（うしろ。左手＝+x に置いて、日は肩のあたりからのぼる）。すそは青むらさき、上は雪
+fujim = mat("fuji", srgb("#3b4a86"), rough=0.9, emit=srgb("#3b4a86"), strength=0.35); fsnow = mat("fsnow", srgb("#f4f6fb"), rough=0.8, emit=srgb("#ffe9dc"), strength=1.1)
+def cone(name, r1, r2, h, loc, m, sy=0.08):
+    bpy.ops.mesh.primitive_cone_add(vertices=64, radius1=r1, radius2=r2, depth=h, location=loc); o = bpy.context.object; o.name = name; o.scale = (1, sy, 1); o.data.materials.append(m); bpy.ops.object.shade_smooth(); return o
+FX, FY, FB, FH = 0.95, -5.9, -0.55, 2.15
+cone("fuji", 2.5, 0.3, FH, (FX, FY, FB + FH / 2), fujim)
+cone("fujicap", 0.3 + (2.5 - 0.3) * 0.3, 0.305, FH * 0.3, (FX, FY + 0.03, FB + FH - FH * 0.15), fsnow)
+for k in range(9):                                                            # 雪のふちのぎざぎざ
+    a = -1 + k * 0.25; cone(f"fz{k}", 0.12, 0.0, 0.3 + 0.1 * (k % 2), (FX + a * 0.9, FY + 0.05, FB + FH * 0.7 - 0.05), fsnow).rotation_euler = (0, math.pi, 0)
+# ひつじ（2027年の干支）：広場の手前。白いもこもこの体、こい色の顔と足
+wool = mat("wool", srgb("#f6f1e6"), rough=0.95); dark = mat("sdark", srgb("#3a3440"), rough=0.7); horn = mat("horn", srgb("#d9b98a"), rough=0.6)
+SH = empty((PLX + 0.0, 0.215, Z0 + 0.002), C0); SH.scale = (1.5, 1.5, 1.5)
+ball("sb", (0.02, 0.026, 0.018), (0, 0, 0.026), wool, SH)
+for k in range(9): ball("sw", (0.009, 0.009, 0.009), (0.016 * math.cos(k * 0.7), 0.02 * math.sin(k * 1.3) - 0.004, 0.03 + 0.008 * math.sin(k * 2.1)), wool, SH)
+SHD = empty((0, 0.026, 0.036), SH); ball("sf", (0.01, 0.012, 0.011), (0, 0.004, 0), dark, SHD); ball("st", (0.011, 0.008, 0.008), (0, -0.004, 0.009), wool, SHD)
+for sx in (-1, 1):
+    ball("se", (0.004, 0.003, 0.006), (sx * 0.011, 0.0, 0.003), dark, SHD); ball("sh", (0.004, 0.004, 0.006), (sx * 0.008, -0.004, 0.011), horn, SHD)
+    ball("sy", (0.0018, 0.0012, 0.0022), (sx * 0.0045, 0.0145, 0.003), mat(f"sye{sx}", srgb("#ffffff"), rough=0.4), SHD)
+    for sy in (-0.014, 0.014): box("sl", (0.005, 0.005, 0.014), (sx * 0.011, sy, 0.007), dark, bevel=0.0015, parent=SH)
+SUN = ball("sun", (0.62, 0.1, 0.62), (-0.2, -6.4, 0), sunm)
 bpy.ops.object.light_add(type="SUN", location=(0, -4, 2)); SL = bpy.context.object; SL.data.color = (1.0, 0.72, 0.45); SL.data.angle = Rd(6)
 bpy.ops.object.light_add(type="AREA", location=(0.2, 2.2, 1.3), rotation=(Rd(-62), 0, 0)); FL = bpy.context.object; FL.data.size = 2.5; FL.data.color = (0.75, 0.82, 1.0)
 
@@ -48,12 +68,16 @@ def kids(o): return [o] + [c for ch in o.children for c in kids(ch)]
 B, C = 96, 192
 for F in range(0, F1 + 1):
     r = ez(F / 170)                                               # 日の出の進みぐあい
-    SUN.location = (-0.2, -5.6, -0.55 + 1.45 * r); kf(SUN, "location", F); HALO.location = (-0.2, -6.0, -0.55 + 1.45 * r); kf(HALO, "location", F)
+    SUN.location = (0.15, -6.4, -0.6 + 1.5 * r); kf(SUN, "location", F); HALO.location = (0.15, -6.6, -0.6 + 1.5 * r); kf(HALO, "location", F)
     em.inputs[1].default_value = 0.35 + 0.75 * r; em.inputs[1].keyframe_insert("default_value", frame=F)
     el = 3 + 15 * r; SL.rotation_euler = (Rd(90 + el), 0, Rd(4)); kf(SL, "rotation_euler", F)      # 低い所からの逆光
     SL.data.energy = 0.3 + 3.2 * r; SL.data.keyframe_insert("energy", frame=F)
     FL.data.energy = 18 + 60 * r; FL.data.keyframe_insert("energy", frame=F)
     emit_key(sunm, 3.0 + 2.5 * r, F)
+    k = (F - (B + 60)) / 9; bw = ez((F - (C + 14)) / 12) * (1 - ez((F - (C + 52)) / 12))                # ひつじ：ぴょんと出てきて、いっしょにおじぎ
+    for o in kids(SH): hide(o, k <= 0, F)
+    SH.location = (PLX, 0.215, Z0 + 0.002 + 0.03 * (1 - ez(k)) + 0.006 * abs(math.sin(F * 0.3)) * (1 - bw) * (k > 1)); kf(SH, "location", F)
+    SHD.rotation_euler = (Rd(-40 * bw), 0, 0); kf(SHD, "rotation_euler", F)
     for n, t in enumerate(TINY):
         f0 = B + 10 + n * 9; k = (F - f0) / 9; hp = t["holder"]; z0 = hp.get("z0", hp.location.z); hp["z0"] = z0
         for o in kids(hp): hide(o, k <= 0, F)
