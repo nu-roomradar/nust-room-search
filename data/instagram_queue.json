@@ -155,6 +155,16 @@
       "started_at": "2026-12-19T18:21+09:00",
       "media_id": "17936479359163290",
       "posted_at": "2026-12-19T18:22+09:00"
+    },
+    {
+      "id": "reel26-how-v1",
+      "at": "2026-12-25T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel26-how-v1.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/877f949654578a75ddf13d0d08f02c6c29becf36/assets/instagram/cm/reel26-how-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel26-how-caption.txt",
+      "approved": "2026-12-21 動画（v1）・表紙（動画の 1.2 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」",
+      "status": "pending"
     }
   ],
   "kick": "2026-12-19T18:21:00+09:00"
