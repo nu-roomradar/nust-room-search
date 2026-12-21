@@ -1,0 +1,66 @@
+"""リール27「あけましておめでとうございます」（2026-12-21 運営。1/1 に出す年賀のあいさつ）の 3D。24コマ/秒、0〜287コマ（12.0秒）。
+  <blendervenv>/bin/python blender/r24_ny.py preview 0.6,2.6,4.6,6.6,9.0,11.4
+  <blendervenv>/bin/python blender/r24_ny.py render [はじめ おわり]        # → frames24/
+A   0〜95 ：夜明け前。机の上の駿河台の模型のうしろから、初日の出がのぼりはじめる
+B  96〜191：日がのぼり、模型に朝の光。屋上と広場の小さな子が出てくる
+C 192〜287：小さな子たちが、そろっておじぎ。入口の両わきに門松
+窓のあかりは出さない（あかりは再開の日まで取っておく。2026-12-21 運営）。文字は HTML（r24.html）で重ねる。"""
+import bpy, math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chibi_lib
+from chibi_lib import *
+from story_lib import *
+args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
+OUT = os.environ.get("R24_OUT") or os.path.join(HERE, "..", "frames24"); FPS = 24; F1 = 287
+chibi_lib.QUALITY.update(pct=int(os.environ.get("R24_PCT", "100")), samples=int(os.environ.get("R24_SMP", "16")), world="#e8a070", world_strength=0.5, exposure=-0.4)
+Rd = math.radians
+sc, M = init(FPS)
+box("ground", (14, 9, 0.2), (0, -1.5, -0.1), mat("gwood", srgb("#b99a72"), rough=0.35, coat=0.3))
+C0 = empty((0, 0, 0)); G = mini_campus(C0); Z0 = G["Z0"]
+# 門松（入口の両わき。竹3本と、わらの台）
+bamboo = mat("bamboo", srgb("#5f9d55"), rough=0.5); straw = mat("straw", srgb("#d8b675"), rough=0.8); pine = mat("pine", srgb("#2f6b3c"), rough=0.9); red = mat("kred", srgb("#d6453d"), rough=0.6)
+for sx in (-1, 1):
+    x, y = TX + sx * 0.085, 0.2
+    box("kbase", (0.032, 0.032, 0.022), (x, y, Z0 + 0.011), straw, bevel=0.004, parent=C0); box("kband", (0.034, 0.034, 0.004), (x, y, Z0 + 0.013), red, parent=C0)
+    for n, (dx, h) in enumerate(((0, 0.07), (-0.008, 0.055), (0.008, 0.045))): box("ktake", (0.007, 0.007, h), (x + dx, y + (0 if n == 0 else 0.005), Z0 + 0.022 + h / 2), bamboo, bevel=0.002, parent=C0)
+    for dx in (-0.012, 0.012): ball("kmatsu", (0.008, 0.008, 0.012), (x + dx, y, Z0 + 0.03), pine, C0)
+# 小さな子たち（顔はカメラ＝+y のほう）
+TINY = [tiny(1, 41, M, C0, (TX - 0.04, 0.06, G["tt"] + 0.004)), tiny(2, 42, M, C0, (TX + 0.05, 0.06, G["tt"] + 0.004)),
+        tiny(3, 43, M, C0, (PLX - 0.03, 0.17, Z0 + 0.002)), tiny(4, 44, M, C0, (PLX + 0.05, 0.16, Z0 + 0.002)), tiny(5, 45, M, C0, (IX - 0.02, 0.05, G["it"] + 0.003))]
+# 初日の出：うしろ（-y）の地平からのぼる円と、同じ向きからの光
+sunm = mat("sun", srgb("#ffd9a0"), emit=srgb("#ffb347"), strength=9.0)
+SUN = ball("sun", (0.62, 0.1, 0.62), (-0.2, -5.6, 0), sunm)
+bpy.ops.object.light_add(type="SUN", location=(0, -4, 2)); SL = bpy.context.object; SL.data.color = (1.0, 0.72, 0.45); SL.data.angle = Rd(6)
+bpy.ops.object.light_add(type="AREA", location=(0.2, 2.2, 1.3), rotation=(Rd(-62), 0, 0)); FL = bpy.context.object; FL.data.size = 2.5; FL.data.color = (0.75, 0.82, 1.0)
+
+def kf(o, path, F): o.keyframe_insert(path, frame=F)
+def hide(o, h, F): o.hide_render = bool(h); o.keyframe_insert("hide_render", frame=F)
+def kids(o): return [o] + [c for ch in o.children for c in kids(ch)]
+B, C = 96, 192
+for F in range(0, F1 + 1):
+    r = ez(F / 170)                                               # 日の出の進みぐあい
+    SUN.location = (-0.2, -5.6, -0.55 + 1.45 * r); kf(SUN, "location", F)
+    el = 3 + 15 * r; SL.rotation_euler = (Rd(90 + el), 0, Rd(4)); kf(SL, "rotation_euler", F)      # 低い所からの逆光
+    SL.data.energy = 0.3 + 3.2 * r; SL.data.keyframe_insert("energy", frame=F)
+    FL.data.energy = 18 + 60 * r; FL.data.keyframe_insert("energy", frame=F)
+    emit_key(sunm, 5.0 + 6.0 * r, F)
+    for n, t in enumerate(TINY):
+        f0 = B + 10 + n * 9; k = (F - f0) / 9; hp = t["holder"]; z0 = hp.get("z0", hp.location.z); hp["z0"] = z0
+        for o in kids(hp): hide(o, k <= 0, F)
+        bow = ez((F - (C + 14)) / 12) * (1 - ez((F - (C + 52)) / 12))           # そろって、おじぎ
+        hp.location.z = z0 + 0.03 * (1 - ez(k)) + 0.006 * math.sin(min(1.0, max(0.0, k - 1)) * math.pi); kf(hp, "location", F)
+        hp.rotation_euler = (Rd(-42 * bow), 0, 0); kf(hp, "rotation_euler", F)
+        wv = ez((F - (f0 + 16)) / 8) * (1 - ez((F - (C + 4)) / 8)) + ez((F - (C + 66)) / 8)   # 出てきて手をふる → おじぎ → もういちど手をふる
+        t["arms"][0].rotation_euler = (0, Rd(12 + wv * (140 + 22 * math.sin(F * 0.55 + n))), 0); t["arms"][1].rotation_euler = (0, Rd(-12), 0)
+        for o in t["arms"]: kf(o, "rotation_euler", F)
+
+cam, focus = camera(sc, fstop=11.0)
+def mixp(p, q, k): return tuple(a + (b - a) * k for a, b in zip(p, q))
+for F in range(0, F1 + 1):
+    k = F / F1; k2 = ez((F - B) / 110)
+    cl = mixp((-0.1, 2.25, 0.2), (-0.02, 2.05, 0.46), k2); fl = mixp((-0.12, 0, 0.4), (-0.06, 0, 0.3), k2)
+    key_cam(cam, focus, F, (cl[0] + 0.03 * k, cl[1], cl[2]), fl, 40)
+for o in (cam, focus):
+    for fc in o.animation_data.action.fcurves:
+        for kp in fc.keyframe_points: kp.interpolation = "LINEAR"
+render(sc, args[0], OUT, F1, args)
