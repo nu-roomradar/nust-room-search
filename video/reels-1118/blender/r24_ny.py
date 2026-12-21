@@ -12,7 +12,7 @@ from chibi_lib import *
 from story_lib import *
 args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
 OUT = os.environ.get("R24_OUT") or os.path.join(HERE, "..", "frames24"); FPS = 24; F1 = 287
-chibi_lib.QUALITY.update(pct=int(os.environ.get("R24_PCT", "100")), samples=int(os.environ.get("R24_SMP", "16")), world="#e8a070", world_strength=0.5, exposure=-0.4)
+chibi_lib.QUALITY.update(pct=int(os.environ.get("R24_PCT", "100")), samples=int(os.environ.get("R24_SMP", "16")), world="#6a6f95", world_strength=0.35, exposure=-0.3)
 Rd = math.radians
 sc, M = init(FPS)
 box("ground", (14, 9, 0.2), (0, -1.5, -0.1), mat("gwood", srgb("#b99a72"), rough=0.35, coat=0.3))
@@ -28,7 +28,16 @@ for sx in (-1, 1):
 TINY = [tiny(1, 41, M, C0, (TX - 0.04, 0.06, G["tt"] + 0.004)), tiny(2, 42, M, C0, (TX + 0.05, 0.06, G["tt"] + 0.004)),
         tiny(3, 43, M, C0, (PLX - 0.03, 0.17, Z0 + 0.002)), tiny(4, 44, M, C0, (PLX + 0.05, 0.16, Z0 + 0.002)), tiny(5, 45, M, C0, (IX - 0.02, 0.05, G["it"] + 0.003))]
 # 初日の出：うしろ（-y）の地平からのぼる円と、同じ向きからの光
-sunm = mat("sun", srgb("#ffd9a0"), emit=srgb("#ffb347"), strength=9.0)
+sunm = mat("sun", srgb("#ffd9a0"), emit=srgb("#ff9a3c"), strength=4.0)
+# 空：上は紺、下は朝焼け（うしろに立てた大きな板。高さで色を変える）
+skym = bpy.data.materials.new("dawn"); skym.use_nodes = True; nt = skym.node_tree; nt.nodes.clear()
+tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); rp = nt.nodes.new("ShaderNodeValToRGB"); em = nt.nodes.new("ShaderNodeEmission"); ou = nt.nodes.new("ShaderNodeOutputMaterial")
+nt.links.new(tc.outputs["Generated"], sp.inputs[0]); nt.links.new(sp.outputs["Z"], rp.inputs[0]); nt.links.new(rp.outputs[0], em.inputs[0]); nt.links.new(em.outputs[0], ou.inputs[0])
+el = rp.color_ramp.elements; el[0].position = 0.12; el[0].color = (*srgb("#ffb46e"), 1); el[1].position = 0.62; el[1].color = (*srgb("#1c2a5a"), 1)
+e2 = rp.color_ramp.elements.new(0.3); e2.color = (*srgb("#e8788a"), 1)
+box("dawn", (40, 0.1, 9), (0, -6.3, 3.4), skym)
+halo = mat("halo", srgb("#ffb070"), emit=srgb("#ff8a4a"), strength=1.2); ball("halo", (1.15, 0.05, 1.15), (-0.2, -6.0, 0), halo).parent = None
+HALO = bpy.data.objects["halo"]
 SUN = ball("sun", (0.62, 0.1, 0.62), (-0.2, -5.6, 0), sunm)
 bpy.ops.object.light_add(type="SUN", location=(0, -4, 2)); SL = bpy.context.object; SL.data.color = (1.0, 0.72, 0.45); SL.data.angle = Rd(6)
 bpy.ops.object.light_add(type="AREA", location=(0.2, 2.2, 1.3), rotation=(Rd(-62), 0, 0)); FL = bpy.context.object; FL.data.size = 2.5; FL.data.color = (0.75, 0.82, 1.0)
@@ -39,11 +48,12 @@ def kids(o): return [o] + [c for ch in o.children for c in kids(ch)]
 B, C = 96, 192
 for F in range(0, F1 + 1):
     r = ez(F / 170)                                               # 日の出の進みぐあい
-    SUN.location = (-0.2, -5.6, -0.55 + 1.45 * r); kf(SUN, "location", F)
+    SUN.location = (-0.2, -5.6, -0.55 + 1.45 * r); kf(SUN, "location", F); HALO.location = (-0.2, -6.0, -0.55 + 1.45 * r); kf(HALO, "location", F)
+    em.inputs[1].default_value = 0.35 + 0.75 * r; em.inputs[1].keyframe_insert("default_value", frame=F)
     el = 3 + 15 * r; SL.rotation_euler = (Rd(90 + el), 0, Rd(4)); kf(SL, "rotation_euler", F)      # 低い所からの逆光
     SL.data.energy = 0.3 + 3.2 * r; SL.data.keyframe_insert("energy", frame=F)
     FL.data.energy = 18 + 60 * r; FL.data.keyframe_insert("energy", frame=F)
-    emit_key(sunm, 5.0 + 6.0 * r, F)
+    emit_key(sunm, 3.0 + 2.5 * r, F)
     for n, t in enumerate(TINY):
         f0 = B + 10 + n * 9; k = (F - f0) / 9; hp = t["holder"]; z0 = hp.get("z0", hp.location.z); hp["z0"] = z0
         for o in kids(hp): hide(o, k <= 0, F)
@@ -58,7 +68,7 @@ cam, focus = camera(sc, fstop=11.0)
 def mixp(p, q, k): return tuple(a + (b - a) * k for a, b in zip(p, q))
 for F in range(0, F1 + 1):
     k = F / F1; k2 = ez((F - B) / 110)
-    cl = mixp((-0.1, 2.25, 0.2), (-0.02, 2.05, 0.46), k2); fl = mixp((-0.12, 0, 0.4), (-0.06, 0, 0.3), k2)
+    cl = mixp((-0.1, 2.1, 0.2), (-0.04, 1.85, 0.44), k2); fl = mixp((-0.12, 0, 0.4), (-0.06, 0, 0.3), k2)
     key_cam(cam, focus, F, (cl[0] + 0.03 * k, cl[1], cl[2]), fl, 40)
 for o in (cam, focus):
     for fc in o.animation_data.action.fcurves:

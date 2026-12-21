@@ -86,10 +86,10 @@ def mixp(p, q, k): return tuple(a + (b - a) * k for a, b in zip(p, q))
 NEAR, NFL = (DX + 0.02, DY + 0.5, 1.72), (DX + 0.02, DY - 0.02, ZT)
 for F in range(0, F1 + 1):
     if F < C: k = F / C; cl, fl, ln = (NEAR[0], NEAR[1] + 0.05 * (1 - k), NEAR[2] + 0.06 * (1 - k)), NFL, 40
-    elif F < D: k = ez((F - C) / 60); cl, fl, ln = mixp(NEAR, (DX + 0.02, DY + 0.5, 1.2), k), mixp(NFL, (cell(NOW, 2)[0], DY + 0.03, ZT + 0.03), k), 40 + 14 * k
+    elif F < D: k = ez((F - C) / 60); cl, fl, ln = mixp(NEAR, (DX + 0.02, DY + 0.44, 1.36), k), mixp(NFL, (cell(NOW, 2)[0], DY + 0.03, ZT + 0.03), k), 40 + 14 * k
     else:
         k = ez((F - D) / 50); k2 = (F - D) / 83
-        cl = mixp((DX + 0.02, DY + 0.5, 1.2), (DX + 0.12 - 0.06 * k2, DY + 1.95 + 0.1 * k2, 1.25), k); fl = mixp((cell(NOW, 2)[0], DY + 0.03, ZT + 0.03), (DX, DY - 0.1, 1.0), k); ln = 54 - 22 * k
+        cl = mixp((DX + 0.02, DY + 0.44, 1.36), (DX + 0.12 - 0.06 * k2, DY + 1.95 + 0.1 * k2, 1.25), k); fl = mixp((cell(NOW, 2)[0], DY + 0.03, ZT + 0.03), (DX, DY - 0.1, 1.0), k); ln = 54 - 22 * k
     key_cam(cam, focus, F, cl, fl, ln)
     cam.data.dof.aperture_fstop = 11.0 if F < D else 11.0 - 6.0 * ez((F - D) / 50); cam.data.dof.keyframe_insert("aperture_fstop", frame=F)
 for o in (cam, focus):
