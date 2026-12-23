@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>リール31 空きコマ、あるある。（空きコマの住人たち版）</title>
+<!-- いちばん見られたリール17（12/11、閲覧 4,674）の型＝題を出しっぱなし・ドア1つ3秒・開けた1秒後に振り向く・切れ目なくくり返す、を
+     オリジナルキャラ「空きコマの住人たち」で作り直したもの（2026-12-23 運営）。12.0秒・30コマ/秒。4つ目のドアの次は1つ目に戻る。
+     窓のあかりは出さない／「予約」「船橋」は出さない／注意書きは題の札に常時。
+     部品： python3 sprites.py ／ 書き出し： python3 render.py ／ 音： ../../reels-1118/music.py r31 -->
+<style>*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#efe8d8}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="sp/meta.js"></script><script>
+const X = document.getElementById('c').getContext('2d'), IM = {}; X.imageSmoothingQuality = 'high';
+window.READY = Promise.all(Object.keys(META).map(n => new Promise(r => { const i = new Image(); i.onload = () => { IM[n] = i; r(); }; i.onerror = () => { throw new Error('なし ' + n); }; i.src = `sp/${n}.png`; })));
+window.DURATION = 12; const SEG = 3, D = 900, ZM = 2.72;
+const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lp = (a, b, k) => a + (b - a) * k, pr = (t, a, b) => cl((t - a) / (b - a));
+const io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, out = k => 1 - Math.pow(1 - k, 3), back = k => 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2);
+const hash = n => { const v = Math.sin(n * 127.1) * 43758.5; return v - Math.floor(v); };
+// 部品を置く。原点（足もとなど）が (x,y)。o: r=角度, sx/sy=つぶし, flip, a=透明度
+function put(n, x, y, k = 1, o = {}) { const m = META[n]; if (o.a === 0) return; X.save(); if (o.a !== undefined) X.globalAlpha *= o.a; X.translate(x, y); if (o.r) X.rotate(o.r * Math.PI / 180); X.scale(k * (o.sx ?? 1) * (o.flip ? -1 : 1), k * (o.sy ?? 1)); X.drawImage(IM[n], -m[0], -m[1], m[2], m[3]); X.restore(); }
+const shade = (x, y, rx, ry, a) => { X.save(); X.globalAlpha *= a; X.fillStyle = '#141a33'; X.beginPath(); X.ellipse(x, y, rx, ry, 0, 0, 7); X.fill(); X.restore(); };
+const pop = (n, x, y, u, a, b, r = 0, k = 1) => { if (u < a || u > b) return; const s = u < a + .2 ? back(pr(u, a, a + .2)) : 1; put(n, x, y, k * Math.max(.01, s) * (1 - .0), { r: r + (1 - pr(u, a, a + .2)) * 6, a: 1 - pr(u, b - .1, b) }); };
+// 紙の人形が、くるっと振り向く：b（後ろ）→ f（こっち）
+const flip = (b, f, x, y, k, u, at, o = {}) => { const q = pr(u, at, at + .15), sx = Math.max(.06, Math.abs(Math.cos(q * Math.PI))); const hop = Math.sin(pr(u, at + .02, at + .3) * Math.PI) * 14 * k; put(q < .5 ? b : f, x, y - hop, k, { sx, flip: q < .5 ? o.flipB : o.flipF, r: o.r || 0 }); };
+
+function room(i, u, w) {                                      // u＝そのドアの中の時刻、w＝コマ撮りふうの小さなゆれ
+  if (i === 0) {
+    put('room_class', 0, 0);
+    const W = (n) => Math.sin(u * 9 + n) * (u < 1 ? 1.2 : 0);
+    flip('chalk_n', 'chalk_w', 350, 816, .52, u, 1.1);
+    shade(668, 934, 62, 9, .22); flip('ban_w', 'ban_f', 668, 934, .84, u, 1.0, { flipF: true, r: W(0) });
+    for (const [id, x, at] of [['ben', 232, 1.04], ['beaker', 892, 1.07]]) { put('seat_' + id, x, 1085, .95); flip('hb_' + id, 'hf_' + id, x, 1085 - 212 * .95, .95 * (id === 'ben' ? 1.06 : 1), u, at, { r: W(x), flipF: id === 'beaker' }); }
+    put('reda_seat', 540, 1078, .95); flip('reda_b', 'reda_f', 540, 1060, .86, u, 1.02);
+    put('seat_noboru', 176, 1385, 1.38); flip('hb_noboru', 'hf_noboru', 176, 1385 - 218 * 1.38, 1.38, u, 1.12, { r: W(3) });
+    put('seat_uto', 912, 1385 + Math.sin(u * 3) * 3, 1.38, { sy: 1 + .012 * Math.sin(u * 4) });                          // 1人だけ、寝たまま
+    for (let k = 0; k < 3; k++) { const q = ((u * .55 + k / 3) % 1); put('zz', 984 + q * 34 + Math.sin(q * 7) * 10, 1130 - q * 150, .55 + q * .6, { a: Math.sin(q * Math.PI), r: 10 }); }
+  } else if (i === 1) {
+    put('room_quiet', 0, 0); shade(540, 1345, 320, 18, .2);
+    const up = u > 1.0 && u < 1.62; put(up ? 'shi_up' : 'shi_down', 540, 1340, 1.5, { sy: 1 + .006 * Math.sin(u * 3) });
+    for (let k = 0; k < 9; k++) { const q = (hash(k) + u * .06) % 1; X.save(); X.globalAlpha = .5 * Math.sin(q * Math.PI); X.fillStyle = '#fff'; X.beginPath(); X.arc(120 + hash(k + 9) * 840 + Math.sin(u + k) * 14, 1000 - q * 500, 4 + hash(k + 3) * 4, 0, 7); X.fill(); X.restore(); }
+    pop('b2', 836, 672, u, 1.62, 2.3, 3);
+  } else if (i === 2) {
+    put('room_lift', 0, 0); const h = Math.abs(Math.sin(pr(u, .98, 1.3) * Math.PI * 2)) * 26, sq = 1 + .05 * Math.sin(pr(u, .7, .98) * Math.PI);
+    shade(540, 1512, 330, 22, .4); put('shoko', 540, 1510 - h, 2.86, { sx: sq, sy: 2 - sq, r: Math.sin(u * 7) * .5 }); pop('b3', 852, 640, u, 1.0, 2.3, 4, 1);
+  } else {
+    put('room_sun', 0, 0);
+    [[250, 640], [820, 560], [160, 930], [930, 900], [560, 860], [400, 560]].forEach(([x, y], k) => { const q = (u * 1.1 + hash(k)) % 1; put('star', x, y, 1.1 + hash(k + 5), { sx: Math.sin(q * Math.PI), sy: Math.sin(q * Math.PI), r: q * 40, a: u < 1.5 ? 1 : 1 - pr(u, 1.5, 1.7) }); });
+    const s = back(pr(u, 1.32, 1.62)); if (u > 1.3) { const x = lp(1420, 800, s); shade(x, 1424, 150, 16, .25); put('kagiya', x, 1420 - Math.abs(Math.sin(u * 11)) * (u < 1.9 ? 14 : 0), 1.78, { r: Math.sin(u * 11) * 1.6, flip: true }); }
+    pop('b4', 330, 740, u, 1.56, 2.35, -3, 1.05);
+  }
+}
+const GAG = [[['g1', 1.16, 2.22, -2]], [['g2', 1.2, 2.22, 1.5]], [['g3', 1.2, 2.22, -1.5]], [['g4', .82, 1.42, -3], ['g5', 1.6, 2.26, 1.5]]];
+
+window.renderAt = async t => {
+  await window.READY; t = ((t % 12) + 12) % 12; const i = Math.floor(t / SEG + 1e-6) % 4, u = t - i * SEG, nx = (i + 1) % 4;
+  const w = Math.floor(t * 12);                                                              // 12コマ/秒のコマ撮りふう
+  const zk = io(pr(u, .42, .98)) * (1 - out(pr(u, 1.98, 2.2))), z = lp(1, ZM, zk);
+  const th = (out(pr(u, .4, .78)) - Math.pow(pr(u, 2.0, 2.13), 2)) * 97 * Math.PI / 180;
+  const wk = pr(u, 2.36, 2.98), walk = .5 - .5 * Math.cos(wk * Math.PI), slam = Math.exp(-pr(u, 2.13, 2.5) * 9) * (u > 2.13 && u < 2.5 ? 1 : 0), shk = Math.sin(u * 95) * 9 * slam;
+  const cx = (i + walk) * D + 450, cy = lp(960, 990, zk), sx = x => (x - cx) * z + 540 + shk, sy = y => (y - cy) * z + 960;
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#efe8d8'; X.fillRect(0, 0, 1080, 1920);
+  for (let k = Math.floor((cx - 540 / z) / D) - 0; k <= Math.floor((cx + 540 / z) / D); k++) {
+    const v = ((k % 4) + 4) % 4, open = k === i && th > .001; X.save(); X.translate(sx(k * D), sy(0)); X.scale(z, z); X.drawImage(IM['wall' + v], 0, 0, 900.8, 1920);
+    if (!open) put(v === 3 ? (u < .4 && i === 3 ? 'leaf_th' : 'leaf_t') : 'leaf', 250, 580);
+    X.restore();
+    if (open) {
+      const L = sx(k * D + 250), R = sx(k * D + 650), T = sy(580), B = sy(1400), rs = lp(.446, 1, zk);
+      X.save(); X.beginPath(); X.rect(L, T, R - L, B - T); X.clip(); X.save(); X.translate((L + R) / 2, (T + B) / 2); X.scale(rs, rs); X.translate(-540, -960); room(i, u, w); X.restore();
+      const dk = X.createLinearGradient(L, 0, L + 60 * z, 0); dk.addColorStop(0, `rgba(20,26,51,${.35 * (1 - zk)})`); dk.addColorStop(1, 'rgba(20,26,51,0)'); X.fillStyle = dk; X.fillRect(L, T, R - L, B - T);
+      const im = IM[v === 3 ? 'leaf_t' : 'leaf'], N = 44, kx = im.width / 440, W4 = (R - L) / 400, mid = (T + B) / 2;      // 奥へ開くドア（たての細い短冊で遠近をつける）
+      for (let q = 0; q < N; q++) { const a = q / N * 400, b = (q + 1) / N * 400, P = d => 1 / (1 + d * Math.sin(th) / 1100), xa = a * Math.cos(th) * P(a), xb = b * Math.cos(th) * P(b); if (xb <= xa) continue; const hh = (B - T) * P(a); X.drawImage(im, (20 + a) * kx, 20 * kx, (b - a) * kx, 820 * kx, L + xa * W4, mid - hh / 2, (xb - xa) * W4 + 1, hh); }
+      X.fillStyle = `rgba(20,26,51,${.28 * Math.sin(Math.min(th, 1.57))})`; if (Math.cos(th) > 0) X.fillRect(L, T, 400 * Math.cos(th) / (1 + 400 * Math.sin(th) / 1100) * W4, B - T);
+      X.restore();
+    }
+  }
+  // ── 空野コマ ──
+  const back_ = u < 2.2, hit = i === 3 ? 1.56 : 1.0, jump = Math.sin(pr(u, hit, hit + .22) * Math.PI) * 30, joy = i === 3 ? Math.abs(Math.sin(pr(u, .84, 1.36) * Math.PI * 2)) * 46 : 0;
+  if (back_) {
+    const k = lp(1.42, 2.1, zk), x = lp(512, 540, zk) + shk, y = lp(1456, 2262, zk) - jump - joy + Math.sin(w * 1.3) * 1.2, r = Math.sin(w * .9) * .35 + (u < .4 ? Math.sin(u * 40) * .6 * (u > .22 ? 1 : 0) : 0);
+    shade(x, 1458, 105 * (1 - zk), 13, .3 * (1 - zk)); put(u > .06 && u < .7 ? 'kb1' : 'kb0', x, y, k, { r });
+    const dr = pr(u, hit + .14, hit + .42), perk = i === 3 ? pr(u, .8, .9) * (1 - pr(u, hit, hit + .1)) : 0, sh = Math.sin(pr(u, hit, hit + .16) * Math.PI);
+    const dd = dr > 0 ? back(dr) : 0; put('ant', x + Math.sin(r * .0175) * 480 * k + 34 * k * dd, y - (478 - 8 * dd) * k, k * 1.05, { r: 112 * dd + Math.sin(w) * 2 + r, sy: 1 + .35 * perk + .4 * sh - .12 * dr, sx: 1 - .1 * perk });
+    if (perk > .5) { const q = (u * 3) % 1; put('wave', x + 92, y - 545 * k, 1.5 + q * .5, { a: 1 - q * .7 }); put('wave', x - 78, y - 545 * k, 1.5 + q * .5, { a: 1 - q * .7, flip: true }); }
+  } else {
+    const st = u < 2.38, turn = pr(u, 2.2, 2.28), x = 512 + 30 * Math.sin(wk * Math.PI) + shk, ph = Math.round(walk * 2 * 8) % 8, y = 1456 - (st ? Math.sin(turn * Math.PI) * 22 : Math.abs(Math.cos(ph / 8 * 2 * Math.PI)) * 12 - 6);
+    shade(x, 1458, 105, 13, .3); put(st ? 'kf_sad' : 'kw' + ph, x, y, 1.42, { sx: st ? Math.max(.1, turn) : 1, r: st ? 0 : 3 * Math.sin(wk * Math.PI) });
+  }
+  // ── 札 ──
+  for (const [n, a, b, r] of GAG[i]) pop(n, 540, 452, u, a, b, r, 1);
+  put('title', 0, 116); put('brand', 540, 1604, .92);
+};
+</script></body></html>

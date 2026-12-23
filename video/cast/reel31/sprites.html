@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><style>body{background:transparent}#x{position:absolute;left:0;top:0;font-size:0}.w{position:absolute;visibility:hidden}</style></head>
+<body><div class="w" style="font-family:NotoJP;font-weight:900">あ</div><div class="w" style="font-family:NotoJP;font-weight:700">あ</div><div class="w" style="font-family:Round;font-weight:900">z</div><div class="w" style="font-family:Yusei">あ</div><div class="w" style="font-family:Syne;font-weight:800">R</div><div id="x"></div>
+<script src="../cast.js"></script><script src="sprites.js"></script><script>
+function put(n) { const s = SP[n]; document.getElementById('x').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${Math.round(s.w * s.k)}" height="${Math.round(s.h * s.k)}" viewBox="${-s.ox} ${-s.oy} ${s.w} ${s.h}">${DEFS}${s.body()}</svg>`; return [Math.round(s.w * s.k), Math.round(s.h * s.k)]; }
+</script></body></html>

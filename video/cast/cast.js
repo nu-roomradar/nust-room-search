@@ -50,6 +50,7 @@ function eyes(face, x0, x1, y, o = {}) {
   else if (face === 'wow') s = [x0, x1].map(x => el(x, y, 8.5 * k, 11 * k, '#fff') + el(x, y, 8.5 * k, 11 * k, 'none', `stroke="${c}" stroke-width="${2.6 * k}"`) + el(x, y + 1, 3.6 * k, 4.6 * k, c)).join('') + br(0, -8, 0, -8);
   else if (face === 'sad') s = dot(x0) + dot(x1) + br(0, 5, 0, -5);
   else if (face === 'sleepy') s = [x0, x1].map(x => p(`M${x - 8 * k},${y} Q${x},${y + 11 * k} ${x + 8 * k},${y} Z`, c) + ln(`M${x - 9 * k},${y} L${x + 9 * k},${y}`, c, 3.4 * k)).join('') + br(0, 1, 0, -1);
+  else if (face === 'down') s = [x0, x1].map(x => ln(`M${x - 8 * k},${y - 1 * k} Q${x},${y + 8 * k} ${x + 8 * k},${y - 1 * k}`, c, 4 * k)).join('') + br(0, 0, 0, 0);
   else if (face === 'fierce') s = dot(x0) + dot(x1) + br(0, -5, 0, 5);
   else s = dot(x0) + dot(x1) + br(0, 0, 0, 0);
   return s;
@@ -65,17 +66,19 @@ function mouth(face, x, y, k = 1, c = C.ink) {
 
 // ── 人の骨組み ──
 const FACE = 'M-57,-8 C-57,-50 -30,-66 4,-66 C40,-66 60,-42 60,-6 C62,4 61,16 57,26 C50,50 28,63 3,63 C-30,63 -55,38 -57,-8 Z';
+let LAST = null, LAST_HEAD = '';                                                          // さいごに描いた頭（動画で、頭だけ・後ろ姿を作るのに使う）
 function head(o) {                                                                       // 中心 (0,0)。右ななめを向く
   const [s, d] = SK[o.skin || 'a'], f = o.face || 'normal';
-  return g(cut(o.hairB || '') + cut(p(FACE, s)) + el(-1, 29, 11, 7, C.coral, 'opacity=".26"') + el(50, 27, 8, 6.5, C.coral, 'opacity=".26"')
-    + eyes(f, 13, 44, 6, { brow: o.brow, k: o.ek || 1 }) + (o.lash && f !== 'happy' && f !== 'sleepy' ? ln('M6,1 L-1,-3 M51,1 L57,-3', C.ink, 3) : '') + (o.freckle ? [[-6, 22], [2, 18], [9, 23], [44, 21], [51, 18]].map(([x, y]) => el(x, y, 1.700, 1.700, d)).join('') : '') + ln('M31,15 Q37,20 30,23', d, 3) + (o.under || '') + mouth(f, o.mx || 29, 37)
+  LAST = o; return LAST_HEAD = g(cut(o.hairB || '') + cut(p(FACE, s)) + el(-1, 29, 11, 7, C.coral, 'opacity=".26"') + el(50, 27, 8, 6.5, C.coral, 'opacity=".26"')
+    + eyes(f, 13, 44, 6, { brow: o.brow, k: o.ek || 1 }) + (o.lash && f !== 'happy' && f !== 'sleepy' && f !== 'down' ? ln('M6,1 L-1,-3 M51,1 L57,-3', C.ink, 3) : '') + (o.freckle ? [[-6, 22], [2, 18], [9, 23], [44, 21], [51, 18]].map(([x, y]) => el(x, y, 1.700, 1.700, d)).join('') : '') + ln('M31,15 Q37,20 30,23', d, 3) + (o.under || '') + mouth(f, o.mx || 29, 37)
     + cut(o.hairF || '') + (o.noEar ? '' : cut(el(-46, 13, 12, 15, s)) + ln('M-50,8 Q-41,9 -44,18', d, 2.6)) + (o.top || ''), 'class="head" transform="translate(' + (o.hx || 0) + ',' + (o.hy ?? -395) + ')' + (o.tilt ? ` rotate(${o.tilt})` : '') + '"');
 }
 const TORSO = 'M-40,-326 C-56,-322 -60,-302 -61,-276 L-60,-182 Q0,-172 60,-182 L61,-276 C60,-302 54,-322 40,-326 Q0,-336 -40,-326 Z';
 const arm = (d, c, hx, hy, skin, w = 31, cuff) => g(cut(ln(d, c, w)) + (cuff ? cut(ln(cuff, C.paper, w + 1)) : ''), 'class="arm"') + '';
 const hand = (x, y, skin, r = 14) => cut(el(x, y, r, r * .95, SK[skin || 'a'][0]) );
-const legs = (c, sh, o = {}) => cut(p('M2,-200 L46,-200 L42,-14 L8,-14 Z', c)) + cut(p('M-46,-200 L4,-200 L-4,-14 L-40,-14 Z', c))
-  + cut(p('M4,-20 L42,-20 C52,-16 66,-12 66,-1 L4,-1 Z', sh)) + cut(p('M-44,-20 L-4,-20 C6,-16 20,-12 20,-1 L-44,-1 Z', sh)) + (o.sole ? rc(4, -5, 62, 5, 2, o.sole) + rc(-44, -5, 64, 5, 2, o.sole) : '');
+const legs = (c, sh, o = {}) => { const R = (x, a, t) => a ? g(t, `transform="rotate(${a} ${x} -196)"`) : t;       // o.a・o.b＝奥と手前の足の角度
+  return R(24, o.a, cut(p('M2,-200 L46,-200 L42,-14 L8,-14 Z', c)) + cut(p('M4,-20 L42,-20 C52,-16 66,-12 66,-1 L4,-1 Z', sh)) + (o.sole ? rc(4, -5, 62, 5, 2, o.sole) : ''))
+  + R(-20, o.b, cut(p('M-46,-200 L4,-200 L-4,-14 L-40,-14 Z', c)) + cut(p('M-44,-20 L-4,-20 C6,-16 20,-12 20,-1 L-44,-1 Z', sh)) + (o.sole ? rc(-44, -5, 64, 5, 2, o.sole) : '')); };
 const neck = s => cut(p('M-16,-350 L18,-350 L20,-316 L-18,-316 Z', SK[s][1]));
 
 const CAST = {};
@@ -85,14 +88,14 @@ const def = (id, m, draw) => CAST[id] = Object.assign({ id }, m, { draw });
 def('koma', { name: '空野コマ', yomi: 'そらの こま', role: '主役・2年生', line: '次の空きコマ、|どこ行こう。', h: 500,
   bio: '時間割に、なぜか毎日ぽっかり穴があく。頭のアンテナ（寝ぐせ）は、空いている教室が近いとピンと立つ。', quirk: '候補を3つ出して、けっきょく1つ目に行く。', use: '司会・あるある・説明' }, (o = {}) => {
   const s = 'a', f = o.face || 'normal';
-  return legs(C.cream, C.navy, { sole: '#fff' })
+  return legs(C.cream, C.navy, { sole: '#fff', a: o.la, b: o.lb })
    + cut(p('M-74,-306 C-92,-300 -96,-250 -92,-200 C-90,-186 -76,-184 -52,-188 L-50,-306 Z', C.yellow)) + cut(rc(-92, -236, 30, 40, 9, C.gold))
    + cut(ln('M46,-298 Q80,-262 66,-236', C.teal, 31)) + neck(s) + cut(p(TORSO, C.mint)) + cut(p('M-60,-198 Q0,-187 60,-198 L60,-182 Q0,-171 -60,-182 Z', C.teal))
    + cut(p('M-34,-236 L38,-236 L46,-196 Q0,-188 -40,-196 Z', '#76bd9a')) + cut(p('M-42,-332 C-46,-308 -20,-296 4,-296 C30,-296 48,-310 44,-332 C30,-318 -26,-318 -42,-332 Z', C.teal))
    + ln('M-12,-300 L-14,-262', C.paper, 4) + ln('M18,-300 L20,-268', C.paper, 4) + el(-14, -259, 3.4, 4.4, C.yellow) + el(20, -265, 3.4, 4.4, C.yellow)
    + ln('M-50,-322 Q-42,-262 -48,-200', C.gold, 9)
    + cut(rc(56, -290, 30, 52, 6, C.ink, 'transform="rotate(14 70 -264)"')) + rc(60, -285, 22, 40, 3, '#dff3ea', 'transform="rotate(14 70 -264)"') + ln('M66,-268 l5,5 l9,-11', C.teal, 4, 'transform="rotate(14 70 -264)"')
-   + hand(66, -240, s) + cut(ln('M-48,-296 Q-74,-250 -58,-206', C.mint, 32)) + cut(ln('M-61,-216 L-57,-205', C.teal, 32)) + hand(-54, -188, s)
+   + hand(66, -240, s) + g(cut(ln('M-48,-296 Q-74,-250 -58,-206', C.mint, 32)) + cut(ln('M-61,-216 L-57,-205', C.teal, 32)) + hand(-54, -188, s), `transform="rotate(${o.arm || 0} -48 -296)"`)
    + head({ skin: s, face: f, hy: -396,
      hairB: p('M-66,14 C-82,-46 -44,-88 6,-86 C56,-84 80,-46 68,2 L40,-30 L-40,40 C-54,36 -62,28 -66,14 Z', C.navy),
      hairF: p('M-62,4 C-74,-48 -40,-82 6,-82 C50,-82 76,-48 66,-8 C58,-14 54,-22 52,-32 C46,-20 32,-16 22,-32 C12,-16 -8,-14 -16,-28 C-20,-12 -30,-2 -36,2 C-38,10 -42,14 -46,16 C-54,16 -60,12 -62,4 Z', C.navy),

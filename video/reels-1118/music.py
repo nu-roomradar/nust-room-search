@@ -1127,5 +1127,42 @@ def r25():
     master(m, "r25", fade_out=1.0)
 
 
+def r31():
+    """「空きコマ、あるある。」空きコマの住人たち版（12.0秒。切れ目なくくり返す）。120拍/分、1つのドアが3秒＝6拍。リール17（r12）と同じく、
+    振り向かれた所は伴奏を抜く。ドアごとに音を変える：①全員が振り向く「じゃん」 ②しずか（時計と、ページの音だけ） ③「ぴんぽーん」 ④明るく上がって、鍵の音、下がる4音。
+    終わりからはみ出た余韻は頭に重ねる"""
+    L = 12.0; m = Mix(L + 3.0); B = 0.5
+    CH = [("D3", "F#4", "A4", "D5"), ("B2", "F#4", "B4", "D5"), ("G2", "G4", "B4", "D5"), ("A2", "E4", "A4", "C#5")]
+    WALK = [("A5", "F#5", "D5", "F#5"), ("F#5", "D5", "B4", "D5"), ("G5", "B5", "D6", "B5"), ("A5", "G5", "E5", "C#5")]
+    for seg in range(4):
+        t0 = seg * 3.0; ch = CH[seg]
+        for i in (0, 1, 5):                                                           # ドアの前と、次へ歩く所だけ伴奏
+            b = t0 + i * B
+            m.add(pluck(note(ch[0]), 0.5, 0.5), b, 0.5); m.add(kick(), b, 0.5)
+            for n in ch[1:3]: m.add(pluck(note(n), 0.28, 0.8), b + B / 2, 0.12, 0.2)
+            m.add(hat(), b + B / 2, 0.12, -0.3)
+        for k, n in enumerate(WALK[seg]): m.add(mallet(note(n), 0.4), t0 + 2.36 + k * 0.155, 0.2, (-0.2, 0.2)[k % 2]); m.add(tick(620 if k % 2 else 760), t0 + 2.4 + k * 0.155, 0.12)      # すたすた
+        m.add(door_open(), t0 + 0.34, 0.5); m.add(thud(), t0 + 2.12, 0.42)
+    # ① 全員が振り向く
+    for n in ("D3", "G#3", "D4", "F4"): m.add(pluck(note(n), 0.9, 0.8), 1.02, 0.2)
+    m.add(tick(700), 1.5, 0.28); m.add(tick(520), 1.86, 0.22)
+    # ② しずか
+    for k in range(3): m.add(tick(1500 if k % 2 == 0 else 1200), 3.75 + k * 0.4, 0.07)
+    pg = noise(0.22); pg = pg - onepole(pg, 0.25); m.add(pg * np.sin(np.pi * np.arange(len(pg)) / len(pg)) ** 2, 4.62, 0.1, 0.2)      # ぺらっ
+    # ③ エレベーター
+    m.add(bell(note("E6")), 7.0, 0.16); m.add(bell(note("C6")), 7.28, 0.16)
+    for n in ("G2", "D3", "B3"): m.add(soft(note(n), 1.2, 0.6), 7.0, 0.13)
+    # ④ 空いてた！ → 鍵 → とほほ
+    for k, n in enumerate(("A4", "C#5", "E5", "A5", "C#6")): m.add(mallet(note(n), 0.5), 9.8 + k * 0.075, 0.24, -0.2 + 0.1 * k)
+    m.add(bell(note("E6")), 10.18, 0.09)
+    for k in range(6): m.add(bell(note(("B7", "G#7", "C#8")[k % 3])), 10.36 + k * 0.07, 0.022, 0.4)
+    for k, n in enumerate(("E4", "D#4", "D4", "C#4")): m.add(mallet(note(n), 0.35), 10.62 + k * 0.17, 0.24)
+    n = int(L * SR)
+    for c in ("L", "R"):
+        x = getattr(m, c); x[: len(x) - n] += x[n:]; setattr(m, c, x[:n])
+    m.n = n
+    master(m, "r31", fade_out=0)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r19": r19, "r20": r20, "r21": r21, "r22": r22, "r23": r23, "r24": r24, "r25": r25, "r26": r26, "r27": r27}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r19": r19, "r20": r20, "r21": r21, "r22": r22, "r23": r23, "r24": r24, "r25": r25, "r26": r26, "r27": r27, "r31": r31}[sys.argv[1]]()
