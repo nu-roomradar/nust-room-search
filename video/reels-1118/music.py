@@ -1164,5 +1164,63 @@ def r31():
     master(m, "r31", fade_out=0)
 
 
+def sleigh(m, t, g=0.05):                 # 鈴の束「しゃん」
+    x = noise(0.12); x = x - onepole(x, 0.45); m.add(x * np.exp(-np.arange(len(x)) / SR / 0.03), t, g, 0.25)
+    for f in (4186, 4699, 5588): m.add(bell(f)[: int(0.25 * SR)] * np.exp(-np.arange(int(0.25 * SR)) / SR / 0.06), t, g * 0.18, 0.25)
+
+
+def r32():
+    """「イブに、開けちゃった。」（10.0秒。12/24）。しのび足のつまびき → 「開けないで！」で木琴 → 開くと、にぎやかな準備の音 → 見つかって止まる →
+    あわてて逃げる速い刻み → しずか（ツクガメだけ「ぽく…ぽく…」）→ ばたん → 「言ったのに」は下がる3音 → 「つづきは、あした。」は終わらない和音と鈴"""
+    m = Mix(10.0)
+    for k, n in enumerate(("D3", "F3", "A3", "D4")): m.add(pluck(note(n), 0.35, 0.8), 0.05 + k * 0.175, 0.3, (-0.2, 0.2)[k % 2])          # しのび足
+    m.add(mallet(note("A5"), 0.3), 0.68, 0.26); m.add(mallet(note("A5"), 0.3), 0.83, 0.26)                                                # 開けないで！
+    m.add(pluck(note("G3"), 0.3, 0.8), 1.35, 0.24); m.add(pluck(note("A3"), 0.3, 0.8), 1.6, 0.24); m.add(pluck(note("C#4"), 0.3, 0.8), 1.82, 0.26)
+    m.add(door_open(), 2.02, 0.5)
+    for k in range(6):                                                                                                                    # 準備中
+        t = 2.25 + k * 0.125; m.add(mallet(note(("D5", "F#5", "A5", "B5", "A5", "F#5")[k]), 0.3), t, 0.18, (-0.3, 0.3)[k % 2]); m.add(tick((820, 1040)[k % 2]), t, 0.12)
+        if k % 2 == 0: m.add(pluck(note(("D3", "A2", "D3")[k // 2]), 0.3, 0.6), t, 0.3); sleigh(m, t, 0.05)
+    for n in ("D3", "G#3", "D4", "F4"): m.add(pluck(note(n), 0.9, 0.8), 3.06, 0.22)                                                       # ……あ。
+    m.add(tick(700), 3.55, 0.25); m.add(tick(520), 3.85, 0.2)
+    m.add(mallet(note("E5"), 0.4), 4.12, 0.2); m.add(mallet(note("C#5"), 0.4), 4.3, 0.2)                                                  # 見なかったことに
+    for k in range(12): m.add(pluck(note(("A4", "B4", "C#5", "D5", "E5", "F#5", "G5", "A5", "B5", "C#6", "D6", "E6")[k]), 0.2, 0.9), 4.72 + k * 0.062, 0.17 - 0.006 * k, (-0.5, 0.5)[k % 2])
+    for k in range(3): m.add(tick(480), 5.62 + k * 0.28, 0.2)                                                                             # ツクガメ
+    m.add(thud(), 6.47, 0.45)
+    for k, n in enumerate(("F#4", "E4", "C#4")): m.add(mallet(note(n), 0.45), 7.1 + k * 0.24, 0.24)                                       # 言ったのに
+    m.add(whoosh(0.3), 8.32, 0.12)
+    for n in ("G2", "D3", "A3", "B3", "E4"): m.add(soft(note(n), 2.0, 1.1), 8.55, 0.12)                                                   # つづきは、あした。
+    for k, n in enumerate(("D5", "E5", "A5", "B5")): m.add(bell(note(n)), 8.6 + k * 0.16, 0.08, -0.2 + 0.13 * k)
+    sleigh(m, 8.6, 0.07); sleigh(m, 9.1, 0.05)
+    master(m, "r32", fade_out=0.5)
+
+
+def r33():
+    """「きょうは、開けていい日。」（11.0秒。12/25）。はずむ出だし → 開いて「メリークリスマス！」で和音と鈴 → 明るい4拍子（自作のふし。既存の曲は使わない）→
+    昇降さまの「ぴんぽーん」→ カギヤさんの鍵 → 「ぱしゃ」→ 写真で、やさしく終わる"""
+    m = Mix(11.0); B = 0.5
+    for k, n in enumerate(("A4", "D5", "F#5", "A5")): m.add(mallet(note(n), 0.35), 0.08 + k * 0.125, 0.22)
+    m.add(pluck(note("D3"), 0.5, 0.6), 0.08, 0.35); m.add(pluck(note("A2"), 0.5, 0.6), 0.6, 0.3); m.add(door_open(), 1.12, 0.5)
+    for k in range(4): m.add(tick(900 + 120 * k), 1.45 + k * 0.125, 0.12)
+    for n in ("D3", "A3", "D4", "F#4", "A4", "D5"): m.add(pluck(note(n), 1.4, 0.9), 2.02, 0.2)
+    m.add(clap(), 2.02, 0.3); m.add(bell(note("D6")), 2.04, 0.13); m.add(bell(note("A6")), 2.16, 0.07)
+    CH = [("D3", "F#4", "A4"), ("G2", "G4", "B4"), ("A2", "E4", "A4"), ("D3", "F#4", "A4"), ("B2", "F#4", "B4"), ("G2", "G4", "B4")]
+    TUNE = ["F#5", "A5", "B5", "A5", "G5", "B5", "D6", "B5", "A5", "E5", "G5", "E5", "F#5", "D5", "F#5", "A5", "B5", "F#5", "D6", "B5", "G5", "B5", "A5", "G5"]
+    for i in range(24):                                                                                                                   # 2.0〜8.0秒
+        t = 2.0 + i * 0.25; ch = CH[i // 4]
+        if i % 4 == 0: m.add(pluck(note(ch[0]), 0.7, 0.5), t, 0.36); m.add(kick(), t, 0.4)
+        if i % 4 == 2: m.add(pluck(note(ch[0]) * 1.5, 0.4, 0.5), t, 0.2)
+        if i % 2 == 1: m.add(pluck(note(ch[1]), 0.25, 0.8), t, 0.09, -0.3); m.add(pluck(note(ch[2]), 0.25, 0.8), t, 0.09, 0.3)
+        if i > 1: m.add(mallet(note(TUNE[i]), 0.35), t, 0.17, (-0.15, 0.15)[i % 2])
+        sleigh(m, t, 0.05 if i % 2 == 0 else 0.03)
+    m.add(bell(note("E6")), 3.92, 0.12); m.add(bell(note("C#6")), 4.17, 0.12)
+    for k in range(5): m.add(bell(note(("B7", "G#7", "C#8")[k % 3])), 5.82 + k * 0.07, 0.02, 0.4)
+    x = noise(0.09); m.add((x - onepole(x, 0.35)) * np.exp(-np.arange(len(x)) / SR / 0.02), 8.0, 0.35); m.add(tick(1500), 8.06, 0.2)          # ぱしゃ
+    for n in ("G2", "D3", "B3", "D4", "F#4"): m.add(soft(note(n), 1.6, 0.9), 8.25, 0.1)
+    for n in ("D3", "A3", "D4", "F#4"): m.add(soft(note(n), 2.0, 1.2), 9.3, 0.11)
+    for k, n in enumerate(("B5", "A5", "F#5", "A5", "D6")): m.add(bell(note(n)), 8.3 + k * 0.25, 0.07, -0.2 + 0.1 * k)
+    sleigh(m, 9.3, 0.06)
+    master(m, "r33", fade_out=0.8)
+
+
 if __name__ == "__main__":
-    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r19": r19, "r20": r20, "r21": r21, "r22": r22, "r23": r23, "r24": r24, "r25": r25, "r26": r26, "r27": r27, "r31": r31}[sys.argv[1]]()
+    {"r1": r1, "r2": r2, "r3": r3, "r2d": r2d, "r4": r4, "r5": r5, "r6": r6, "r7": r7, "r8": r8, "r9": r9, "r10": r10, "r11": r11, "r12": r12, "r13": r13, "r14": r14, "r15": r15, "r16": r16, "r19": r19, "r20": r20, "r21": r21, "r22": r22, "r23": r23, "r24": r24, "r25": r25, "r26": r26, "r27": r27, "r31": r31, "r32": r32, "r33": r33}[sys.argv[1]]()

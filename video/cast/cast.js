@@ -32,10 +32,24 @@ const DEFS = `<defs>
   <feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dx="1.6" dy="3.2" result="sh"/>
   <feFlood flood-color="#141a33" flood-opacity=".34"/><feComposite in2="sh" operator="in" result="sh2"/>
   <feMerge><feMergeNode in="sh2"/><feMergeNode in="t1"/><feMergeNode in="hi2"/><feMergeNode in="lo2"/></feMerge>
+</filter>
+<filter id="cutW" filterUnits="userSpaceOnUse" x="-60" y="-60" width="1240" height="700" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="7" result="n"/>
+  <feDiffuseLighting in="n" surfaceScale=".42" diffuseConstant="1.06" lighting-color="#fff" result="lit"><feDistantLight azimuth="235" elevation="62"/></feDiffuseLighting>
+  <feComposite in="SourceGraphic" in2="lit" operator="arithmetic" k1="1.06" k2=".02" k3="0" k4="0" result="tex"/>
+  <feComposite in="tex" in2="SourceAlpha" operator="in" result="t1"/>
+  <feOffset in="SourceAlpha" dx="1.3" dy="1.5" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="hi"/>
+  <feFlood flood-color="#fff" flood-opacity=".38"/><feComposite in2="hi" operator="in" result="hi2"/>
+  <feOffset in="SourceAlpha" dx="-1.4" dy="-1.6" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="lo"/>
+  <feFlood flood-color="#1a2038" flood-opacity=".17"/><feComposite in2="lo" operator="in" result="lo2"/>
+  <feGaussianBlur in="SourceAlpha" stdDeviation="2.4"/><feOffset dx="1.6" dy="3.2" result="sh"/>
+  <feFlood flood-color="#141a33" flood-opacity=".34"/><feComposite in2="sh" operator="in" result="sh2"/>
+  <feMerge><feMergeNode in="sh2"/><feMergeNode in="t1"/><feMergeNode in="hi2"/><feMergeNode in="lo2"/></feMerge>
 </filter></defs>`;
 
 const g = (s, a = '') => `<g ${a}>${s}</g>`;
 const cut = (s, a = '') => `<g filter="url(#${s.includes('stroke-linecap') ? 'cutL' : 'cut'})" ${a}>${s}</g>`;                       // 1枚の紙（影つき）
+const cutW = s => `<g filter="url(#cutW)">${s}</g>`;                                      // 横に長いもの（モールなど）
 const p = (d, f, a = '') => `<path d="${d}" fill="${f}" ${a}/>`;
 const ln = (d, c, w = 3, a = '') => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${a}/>`;
 const el = (x, y, rx, ry, f, a = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${a}/>`;
@@ -66,12 +80,13 @@ function mouth(face, x, y, k = 1, c = C.ink) {
 
 // ── 人の骨組み ──
 const FACE = 'M-57,-8 C-57,-50 -30,-66 4,-66 C40,-66 60,-42 60,-6 C62,4 61,16 57,26 C50,50 28,63 3,63 C-30,63 -55,38 -57,-8 Z';
+let HAT = '';                                                                            // 季節の帽子など、頭の上に足す絵（中心は頭の中心）
 let LAST = null, LAST_HEAD = '';                                                          // さいごに描いた頭（動画で、頭だけ・後ろ姿を作るのに使う）
 function head(o) {                                                                       // 中心 (0,0)。右ななめを向く
   const [s, d] = SK[o.skin || 'a'], f = o.face || 'normal';
   LAST = o; return LAST_HEAD = g(cut(o.hairB || '') + cut(p(FACE, s)) + el(-1, 29, 11, 7, C.coral, 'opacity=".26"') + el(50, 27, 8, 6.5, C.coral, 'opacity=".26"')
     + eyes(f, 13, 44, 6, { brow: o.brow, k: o.ek || 1 }) + (o.lash && f !== 'happy' && f !== 'sleepy' && f !== 'down' ? ln('M6,1 L-1,-3 M51,1 L57,-3', C.ink, 3) : '') + (o.freckle ? [[-6, 22], [2, 18], [9, 23], [44, 21], [51, 18]].map(([x, y]) => el(x, y, 1.700, 1.700, d)).join('') : '') + ln('M31,15 Q37,20 30,23', d, 3) + (o.under || '') + mouth(f, o.mx || 29, 37)
-    + cut(o.hairF || '') + (o.noEar ? '' : cut(el(-46, 13, 12, 15, s)) + ln('M-50,8 Q-41,9 -44,18', d, 2.6)) + (o.top || ''), 'class="head" transform="translate(' + (o.hx || 0) + ',' + (o.hy ?? -395) + ')' + (o.tilt ? ` rotate(${o.tilt})` : '') + '"');
+    + cut(o.hairF || '') + (o.noEar ? '' : cut(el(-46, 13, 12, 15, s)) + ln('M-50,8 Q-41,9 -44,18', d, 2.6)) + (o.top || '') + HAT, 'class="head" transform="translate(' + (o.hx || 0) + ',' + (o.hy ?? -395) + ')' + (o.tilt ? ` rotate(${o.tilt})` : '') + '"');
 }
 const TORSO = 'M-40,-326 C-56,-322 -60,-302 -61,-276 L-60,-182 Q0,-172 60,-182 L61,-276 C60,-302 54,-322 40,-326 Q0,-336 -40,-326 Z';
 const arm = (d, c, hx, hy, skin, w = 31, cuff) => g(cut(ln(d, c, w)) + (cuff ? cut(ln(cuff, C.paper, w + 1)) : ''), 'class="arm"') + '';

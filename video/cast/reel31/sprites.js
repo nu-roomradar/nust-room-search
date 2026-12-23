@@ -1,4 +1,4 @@
-// リール31「空きコマ、あるある。」（空きコマの住人たち版）の部品。sprites.py が1つずつ PNG にする。
+// リール31「空きコマ、あるある。」（空きコマの住人たち版）の部品。video/cast/sprites.py が1つずつ PNG にする。
 // S(名前, 幅, 高さ, 原点x, 原点y, 倍率, 中身)：原点（足もと・頭の中心など）が (ox, oy) に来る
 const SP = {}; const S = (n, w, h, ox, oy, k, body) => SP[n] = { w, h, ox, oy, k, body };
 const full = (n, id, o, k = 2.6, w = 400, h = 620) => S(n, w, h, w / 2, h - 20, k, () => CAST[id].draw(o));

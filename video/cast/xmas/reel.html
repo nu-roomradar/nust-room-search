@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>リール32・33 空きコマの住人たちのクリスマス（2日つづき）</title>
+<!-- 2026-12-24 運営「今日と明日投稿する内容」。?d=1＝12/24「イブに、開けちゃった。」（10.0秒） ?d=2＝12/25「きょうは、開けていい日。」（11.0秒）
+     ドアの向こうは教室ではなく、住人たちの部屋（教室で会をする絵にしない）。昼の場面で、校舎の窓のあかりは出さない（再開の日まで取っておく）。
+     部品（video/cast で）： python3 sprites.py reel31 && python3 sprites.py xmas ／ 書き出し： python3 render.py "xmas/reel.html?d=1" 出力.mp4 音.wav ／ 音： ../../reels-1118/music.py r32・r33 -->
+<style>*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#efe8d8}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../reel31/sp/meta.js"></script><script src="sp/meta.js"></script><script src="../stage.js"></script><script>
+const DAY = new URLSearchParams(location.search).get('d') === '2' ? 2 : 1;
+window.READY = load([[META, '../reel31/sp'], [META_X, 'sp']]); window.DURATION = DAY === 1 ? 10 : 11;
+// みんなの立ち位置：[だれ, x, y, 大きさ, 左右反転, 逃げる向き, 逃げはじめの遅れ]
+const CAST_POS = [
+  ['bansho', 432, 952, .90, 0, -1, .10], ['kagiya', 640, 955, .92, 1, 1, .05], ['shoko', 842, 990, 1.2, 0, 1, .16], ['gogen', 238, 930, .9, 0, 0, .0],
+  ['noboru', 330, 1142, .96, 0, -1, .0], ['shiori', 738, 1150, .96, 1, 1, .12], ['ben', 985, 1180, .98, 1, 1, .02], ['beaker', 536, 1132, .94, 0, -1, .18],
+  ['tsukugame', 205, 1268, .96, 0, 9, 0], ['chalks', 752, 1285, .82, 0, 1, .2], ['reda', 930, 1300, .84, 1, 1, .08]];
+function group(set, t, o = {}) {                                 // set＝部品の頭につく名前（x_ 作業中／xw_ びっくり／xh_ 帽子でにこっ）
+  for (const [id, x0, y0, k, fl, dir, del] of CAST_POS) {
+    const n = CAST_POS.findIndex(q => q[0] === id); let x = x0, y = y0, r = 0, a = 1, f = !!fl, s = set;
+    if (o.work) { const w = Math.sin(t * (5 + n % 3) + n * 1.7); y -= Math.abs(w) * 9; r = w * 2.2; f = (Math.floor(t * 1.6 + n * .37) % 2) ? !f : f; }
+    if (o.caught !== undefined) y -= Math.sin(pr(t, o.caught + n * .012, o.caught + .26 + n * .012) * Math.PI) * 42;
+    if (o.jump) y -= Math.abs(Math.sin((t - o.jump) * Math.PI * 2 + n * .5)) * 34 * Math.exp(-Math.max(0, t - o.jump - 1.2) * 1.6);
+    if (o.idle) { r = Math.sin(t * 2.4 + n) * 1.6; y -= Math.abs(Math.sin(t * Math.PI * 2 + n * 1.3)) * 6; }
+    if (o.run) { const u = pr(t, o.run + del, o.run + del + .55); if (dir === 9) { x += (t > o.run ? (t - o.run) * 16 : 0); r = Math.sin(t * 9) * (t > o.run ? 1 : 0); if (t > o.run + .9) s = 'x_'; } else if (dir === 0) { a = 1 - u; y -= u * 40; } else if (u > 0) { x += dir * 1150 * u * u; y -= Math.abs(Math.sin(t * 20 + n)) * 26; r = dir * 9; f = dir < 0; s = 'xw_'; } }
+    if (id === 'gogen') y += Math.sin(t * 2.2) * 12;
+    if (a > 0 && x > -400 && x < 1500) { if (id !== 'gogen') shade(x, y0 + 2, (id === 'tsukugame' ? 130 : 74) * k, 10, .22 * a); put(s + id, x, y, k, { flip: f, r, a }); }
+  }
+}
+function base(done, t) { put(done ? 'home2' : 'home1', 0, 0); put(Math.floor(t * 8) % 2 ? 'fire1' : 'fire2', 540, 922, .95, { sy: 1 + .06 * Math.sin(t * 13) }); if (done) put('gar_full', 0, 430); else put('gar_half', 0, 430, 1, { r: Math.sin(t * 3) * .8 }); }
+const zz = t => { for (let k = 0; k < 3; k++) { const q = (t * .5 + k / 3) % 1; put('zz', 96 + q * 26 + Math.sin(q * 7) * 8, 1290 - q * 130, .5 + q * .5, { a: Math.sin(q * Math.PI), r: -8 }); } };
+const uto = (n, t) => { shade(270, 1392, 220, 14, .25); put(n, 262, 1352, .9, { sy: 1 + .02 * Math.sin(t * 3.2) }); zz(t); };
+const conf = (t, t0, N = 90) => { const u = t - t0; if (u < 0) return; for (let i = 0; i < N; i++) { const side = i % 2 ? 1 : -1, sp = .6 + hash(i) * .9, x = 540 - side * 560 + side * (620 * out(cl(u / .9)) * sp + 60 * hash(i + 7) * u), y = 1050 - 900 * (.5 + hash(i + 3) * .7) * out(cl(u / .8)) + 260 * Math.max(0, u - .45) * (.7 + hash(i + 5)); if (y > 1960) continue; put('cf' + (1 + i % 5), x + Math.sin(u * 4 + i) * 16, y, .9 + hash(i + 2) * .6, { r: u * 220 * (hash(i) - .5) + i * 40, sy: Math.cos(u * 7 + i) }); } };
+
+function day1(t) {
+  const arrive = pr(t, 0, .7), open = 2.05, ct = 3.05, shut = 6.35;
+  const zk = io(pr(t, open + .05, open + .6)) * (1 - out(pr(t, shut - .06, shut + .18))), th = (out(pr(t, open, open + .4)) - Math.pow(pr(t, shut, shut + .13), 2)) * 97 * Math.PI / 180;
+  const slam = t > shut + .13 && t < shut + .5 ? Math.exp(-pr(t, shut + .13, shut + .5) * 9) : 0, shk = Math.sin(t * 95) * 9 * slam;
+  const leaf = t < 1.62 ? 'lx_wow' : t < shut ? 'lx_sad' : t < 6.95 ? 'lx_nor' : t < 8.45 ? 'lx_sad' : 'lx_happy';
+  corridor({ cx: 450, zk, th, shk, tile: 0, leaf, deco: () => put('gar_door', 210, 536), inside: () => {
+    base(0, t); const run = 4.72;
+    if (t < ct) group('x_', t, { work: 1 }); else group('xw_', t, { caught: ct, run: t > run ? run : 0 });
+    // とりかけの星
+    { const f = pr(t, ct + .1, ct + .55); put('starp', 214 - f * 70, lp(612 + Math.sin(t * 5) * 9, 1052, f * f), .8, { r: Math.sin(t * 5) * 8 * (1 - f) + f * 70 }); }
+    uto('uto_lie', t);
+  } });
+  const w = Math.floor(t * 12);
+  if (t < 1.78) { const st = t < .7, x = lp(-160, 212, out(arrive)), ph = Math.round(arrive * 12) % 8; shade(x, 1458, 105, 13, .3); put(st ? 'kw' + ph : t > .8 && t < 1.2 ? 'kf_wow' : 'kf_nor', x, 1456 - (t > .8 && t < 1.05 ? Math.sin(pr(t, .8, 1.05) * Math.PI) * 26 : 0), 1.42); }
+  else if (t < shut + .3) {
+    const k = lp(1.42, 2.1, zk), mv = sine(pr(t, 1.78, 2.0)), x = lp(lp(212, 500, mv), 540, zk) + shk, y = lp(1456, 2262, zk) - Math.sin(pr(t, ct + .04, ct + .28) * Math.PI) * 34 + Math.sin(w * 1.3) * 1.2, r = Math.sin(w * .9) * .35;
+    shade(x, 1458, 105 * (1 - zk), 13, .3 * (1 - zk)); put(t > 1.92 && t < 2.35 ? 'kb1' : 'kb0', x, y, k, { r });
+    const dr = back(pr(t, 5.5, 5.75)) * (t > 5.5 ? 1 : 0), sh = Math.sin(pr(t, ct, ct + .18) * Math.PI); put('ant', x + 34 * k * dr, y - (478 - 8 * dr) * k, k * 1.05, { r: 112 * dr + Math.sin(w) * 2, sy: 1 + .45 * sh });
+  } else { const q = pr(t, shut + .3, shut + .38), x = lp(500, 250, sine(pr(t, shut + .55, shut + .85))); shade(x, 1458, 105, 13, .3); put(t < 7.2 ? 'kf_wow' : t < 8.45 ? 'kf_sad' : 'kf_nor', x, 1456 - Math.sin(q * Math.PI) * 20, 1.42, { sx: Math.max(.1, q) }); }
+  pop('c1', 872, 700, t, .62, 1.75, 3, .98); pop('c2', 872, 700, t, 7.05, 8.3, 3, .98);
+  pop('h1', 540, 452, t, ct + .14, 4.0, -3, 1.15); pop('h2', 540, 452, t, 4.1, 5.45, 1.5); pop('h3', 540, 452, t, 5.55, 6.5, -2);
+  const e = pr(t, 8.35, 8.75); if (e > 0) put('next', 540, lp(-300, 494, back(e)), .82, { r: -3 + Math.sin((t - 8.4) * 5) * 1.4 * Math.exp(-(t - 8.4) * 1.2) });
+  put('ttl1', 0, 116); put('brand', 540, 1604, .92);
+}
+
+function day2(t) {
+  const open = 1.15, hi = 2.0, ph0 = 8.0;
+  const zk = io(pr(t, open + .05, open + .6)), th = out(pr(t, open, open + .4)) * 97 * Math.PI / 180, w = Math.floor(t * 12);
+  const inner = (pose) => { base(1, t); group('xh_', t, pose); uto('uto_lieh', t); };
+  if (t < ph0) {
+    corridor({ cx: 450, zk, th, tile: 0, leaf: 'lx_happy', deco: () => put('gar_door', 210, 536), inside: () => inner(t < hi + 2 ? { jump: hi } : { idle: 1 }) });
+    if (t < .88) { const x = 212; shade(x, 1458, 105, 13, .3); put('kx_happy', x, 1456 - Math.abs(Math.sin(t * 7)) * 14, 1.42); }
+    else { const k = lp(1.42, 2.1, zk), x = lp(lp(212, 500, sine(pr(t, .88, 1.1))), 540, zk), jo = t > hi ? Math.abs(Math.sin((t - hi) * Math.PI * 2)) * 44 * Math.exp(-Math.max(0, t - hi - 1) * 1.5) : 0; shade(x, 1458, 105 * (1 - zk), 13, .3 * (1 - zk)); put('kbx', x, lp(1456, 2262, zk) - jo + Math.sin(w * 1.3) * 1.2, k, { r: Math.sin(w * .9) * .35 }); }
+    conf(t, hi + .02); conf(t, hi + .5, 50);
+    pop('c5', 872, 700, t, .12, 1.12, 3, .98);
+    pop('h4', 540, 452, t, hi + .06, 3.75, -2, 1.18);
+    pop('c3', 770, 492, t, 3.9, 5.7, 2, .98); pop('c4', 628, 478, t, 5.8, 7.8, -2, .98);
+    put('ttl2', 0, 116); put('brand', 540, 1604, .92);
+  } else {                                                        // 記念写真。ゴゲンちゃんは、いつも半分だけ見切れる
+    const u = t - ph0, e = back(pr(u, .12, .5)); X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#b98658'; X.fillRect(0, 0, 1080, 1920); X.drawImage(IM['home2'], 0, 1000, 1080, 700, 0, 0, 1080, 1920); X.fillStyle = 'rgba(20,26,51,.35)'; X.fillRect(0, 0, 1080, 1920);
+    X.save(); X.translate(540, 1000); X.scale(lp(1.25, 1, e), lp(1.25, 1, e)); X.rotate((-2.5 + Math.sin(u * 3) * .5) * Math.PI / 180);
+    X.save(); X.beginPath(); X.rect(-432, -572, 864, 1014); X.clip(); X.translate(-432, -572); const s = .8; X.scale(s, s); X.translate(0, -262); base(1, 1);
+    for (const q of CAST_POS) { const [id, x, y, k, fl] = q; if (id === 'gogen') continue; shade(x, y + 2, (id === 'tsukugame' ? 130 : 74) * k, 10, .22); put('xh_' + id, x, y, k, { flip: !!fl }); }
+    uto('uto_lieh', 1); shade(560, 1462, 80, 11, .25); put('kx_happy', 560, 1460, 1.02); put('xh_gogen', 1088, 830, 1.1, { r: -8 }); X.restore();
+    put('photo', 0, 0, 1); X.restore();
+    put('ttl2', 0, 116); put('brand', 540, 1744, .92);
+    const fl = 1 - pr(u, 0, .3); if (fl > 0) { X.fillStyle = `rgba(255,255,255,${fl})`; X.fillRect(0, 0, 1080, 1920); }
+  }
+}
+window.renderAt = async t => { await window.READY; (DAY === 1 ? day1 : day2)(t); };
+</script></body></html>
