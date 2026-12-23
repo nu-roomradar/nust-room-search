@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>カルーセルの表紙</title><!-- 1080×1350。 cover.html?p=1（人の8人） / ?p=2（人じゃない6組） -->
+<link rel="stylesheet" href="base.css"><style>
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:#dfe3e4}svg{position:absolute;left:0;top:0}
+.nt{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:20.500px;line-height:1.6;font-weight:500;color:#e9ecf5}
+</style></head><body><script src="cast.js"></script><script>
+const P = new URLSearchParams(location.search).get('p') === '2' ? 2 : 1, NV = '#2a345c', WN = '#8791ac';
+const blk = (x, y0, w, h, nx, ny) => { const gx = (w - 36 - nx * 24) / Math.max(1, nx - 1), gy = 40; return cut(rc(x, y0 - h, w, h, 3, '#f1ecdf')) + Array.from({ length: nx * ny }, (_, i) => rc(x + 18 + (i % nx) * (24 + gx), y0 - h + 20 + Math.floor(i / nx) * gy, 24, 24, 1.5, WN)).join(''); };
+const cloud = (x, y, k, c) => cut(p(`M${x},${y} c${-6 * k},${-34 * k} ${40 * k},${-52 * k} ${62 * k},${-30 * k} c${14 * k},${-46 * k} ${92 * k},${-46 * k} ${106 * k},${-2 * k} c${34 * k},${-14 * k} ${58 * k},${8 * k} ${50 * k},${32 * k} Z`, c));
+const tag = (t, x, y, fs) => { const w = [...t].reduce((a, c) => a + (/[ァ-ヶー]/.test(c) ? .96 : 1), 0) * fs + 30; return cut(rc(x - w / 2, y, w, fs * 1.6, 6, '#fdfbf5')) + `<text x="${x}" y="${y + fs * 1.16}" text-anchor="middle" font-family="NotoJP" font-weight="900" font-size="${fs}" fill="#1a2038">${t}</text>`; };
+const put = (id, x, y, k) => el(x, y - 1, 78 * k, 8 * k, '#1a2038', 'opacity=".2"') + g(CAST[id].draw({}), `transform="translate(${x},${y}) scale(${k})"`);
+const G1 = 696, G2 = 1106, A = P === 1 ? '#86cba9' : '#f2bd42';
+let s = cut(rc(-20, -20, 1120, 740, 0, P === 1 ? '#dbe6e4' : '#ece4d3')) + cloud(700, 330, 1.05, NV) + cloud(70, 420, .9, '#c4cdd6');
+s += blk(-20, G1, 250, 270, 5, 6) + blk(246, G1, 330, 200, 7, 4) + blk(600, G1, 210, 390, 4, 9) + blk(826, G1, 290, 240, 6, 5);
+s += cut(rc(-20, G1 - 4, 1120, 470, 0, '#e0d6ba')) + rc(0, G1 - 4, 1080, 6, 0, NV) + cut(p(`M-20,820 H1100 V930 ` + Array.from({ length: 11 }, () => 'q-51,-36 -102,0 ').join('') + 'Z', NV)) + cut(rc(-20, G2 - 40, 1120, 300, 0, NV)) + cut(rc(-20, G2 - 50, 1120, 84, 0, '#eeeae0'));
+if (P === 1) {
+  [['koma', 135], ['noboru', 400], ['shiori', 665], ['beaker', 930]].forEach(([i, x]) => s += put(i, x, G1 + 12, .74) + tag(CAST[i].name, x, G1 + 26, 27));
+  [['uto', 140], ['bansho', 400], ['kagiya', 672], ['ben', 935]].forEach(([i, x]) => s += put(i, x, G2 + 6, .7) + tag(CAST[i].name, x, G2 + 20, 27));
+} else {
+  [['reda', 190, 1.12], ['tonton', 540, .98], ['shoko', 890, .92]].forEach(([i, x, k]) => s += put(i, x, G1 + 12, k) + tag(CAST[i].name, x, G1 + 26, 29));
+  [['tsukugame', 185, .98], ['chalks', 560, 1.22], ['gogen', 905, .96]].forEach(([i, x, k]) => s += put(i, x, G2 + 6, k) + tag(CAST[i].name, x, G2 + 20, 29));
+}
+s += cut(rc(56, 50, 968, 206, 14, '#fdfbf5')) + `<text x="540" y="150" text-anchor="middle" font-family="NotoJP" font-weight="900" font-size="88" fill="#1a2038">空きコマの住人たち</text>` + rc(56 + 180, 176, 608, 58, 29, A) + `<text x="540" y="218" text-anchor="middle" font-family="NotoJP" font-weight="900" font-size="36" fill="#1a2038">${P === 1 ? '人間のみなさん（8人）' : '人間じゃないみなさん（6組）'}</text>`;
+document.body.innerHTML = `<svg width="1080" height="1350" viewBox="0 0 1080 1350">${DEFS}${s}</svg><div class="rr" style="bottom:94px"><img src="../reels-1118/assets/logo.png">RoomRadar</div><div class="nt">本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</div>`;
+</script></body></html>
