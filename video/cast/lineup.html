@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>空きコマの住人たち</title>
+<!-- 集合の1枚。 python3 shot.py lineup.html 出力.png 2400 1350 -->
+<link rel="stylesheet" href="base.css"><style>
+body{width:2400px;height:1350px;overflow:hidden;background:#dfe3e4}svg{position:absolute;left:0;top:0}
+</style></head><body><script src="cast.js"></script><script>
+const W = 2400, H = 1350, G1 = 742, G2 = 1236;
+// 紙の校舎（実物の模式。窓は暗いまま＝あかりは再開の日まで取っておく）
+const win = (x, y, w, h, nx, ny, gx, gy, c) => { let s = ''; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) s += rc(x + i * (w + gx), y + j * (h + gy), w, h, 1.5, c); return s; };
+const NV = '#2a345c', PP = '#f3efe4', WN = '#8791ac';
+const tower = (x, y0) => cut(rc(x, y0 - 610, 330, 610, 3, PP)) + win(x + 58, y0 - 580, 26, 24, 6, 14, 12, 16, WN) + Array.from({ length: 14 }, (_, j) => ln(`M${x + 12},${y0 - 580 + j * 40 + (j % 2 ? 26 : 0)} L${x + 44},${y0 - 580 + j * 40 + (j % 2 ? 0 : 26)} M${x + 286},${y0 - 580 + j * 40 + (j % 2 ? 0 : 26)} L${x + 318},${y0 - 580 + j * 40 + (j % 2 ? 26 : 0)}`, '#c6bfae', 5)).join('');
+const ichi = (x, y0) => cut(rc(x, y0 - 330, 560, 330, 3, PP)) + rc(x + 14, y0 - 312, 532, 52, 2, '#e2dccb') + Array.from({ length: 34 }, (_, i) => rc(x + 20 + i * 15.6, y0 - 312, 3, 52, 0, '#cbc4b2')).join('') + win(x + 20, y0 - 240, 30, 34, 13, 5, 11, 14, WN) + cut(rc(x + 170, y0 - 236, 250, 130, 3, '#8fa6bd')) + Array.from({ length: 6 }, (_, i) => rc(x + 170 + i * 50 - 1, y0 - 236, 3, 130, 0, PP)).join('') + rc(x + 170, y0 - 172, 250, 3, 0, PP);
+const low = (x, y0, w, h, nx, ny) => cut(rc(x, y0 - h, w, h, 3, '#ece7da')) + win(x + 18, y0 - h + 20, 26, 28, nx, ny, 16, 18, WN);
+const cloud = (x, y, k, c) => cut(p(`M${x},${y} c${-6 * k},${-34 * k} ${40 * k},${-52 * k} ${62 * k},${-30 * k} c${14 * k},${-46 * k} ${92 * k},${-46 * k} ${106 * k},${-2 * k} c${34 * k},${-14 * k} ${58 * k},${8 * k} ${50 * k},${32 * k} Z`, c));
+const tree = (x, y, k) => cut(rc(x - 4, y - 46 * k, 8, 46 * k, 2, '#7b6248')) + cut(el(x, y - 74 * k, 34 * k, 40 * k, '#7fb394'));
+let s = '';
+s += cut(rc(-20, 0, W + 40, G1, 0, '#dfe3e4')) + cloud(860, 250, 1.5, NV) + cloud(1960, 300, 1.35, NV) + cloud(300, 470, 1.2, '#c4cdd6') + cloud(1500, 210, 1.05, '#c4cdd6');
+s += low(-30, G1, 330, 360, 7, 7) + ichi(330, G1) + low(925, G1, 300, 270, 6, 5) + tower(1290, G1) + low(1650, G1, 380, 330, 8, 6) + low(2060, G1, 380, 430, 8, 8);
+s += cut(rc(-20, G1 - 4, W + 40, 90, 0, '#e8dfc6')) + rc(0, G1 - 4, W, 7, 0, NV);
+s += cut(p(`M-20,${G1 + 78} H${W + 20} V${G2 - 118} H-20 Z`, '#d9cfb2'));
+s += cut(p(`M-20,${G2 - 250} H${W + 20} V${G2 - 140} ` + Array.from({ length: 21 }, (_, i) => `q-60,-42 -122,0 `).join('') + 'Z', NV));
+s += cut(rc(-20, G2 - 60, W + 40, 200, 0, '#eeeae0')) + rc(0, G2 - 60, W, 5, 0, NV) + Array.from({ length: 9 }, (_, i) => ln(`M${150 + i * 290},${G2 - 55} l-70,120`, '#cfc8b6', 4)).join('') + cut(rc(-20, G2 + 40, W + 40, 100, 0, NV));
+const tag = (t, x, y, fs) => { const w = t.length * fs * (t.length > 6 ? .98 : 1.02) + 38; return cut(rc(x - w / 2, y, w, fs * 1.62, 7, '#fdfbf5')) + `<text x="${x}" y="${y + fs * 1.17}" text-anchor="middle" font-family="NotoJP" font-weight="900" font-size="${fs}" fill="#1a2038">${t}</text>`; };
+const put = (id, x, y, k, o = {}) => el(x, y - 1, 78 * k, 8, '#1a2038', 'opacity=".18"') + g(CAST[id].draw(o), `transform="translate(${x},${y}) scale(${k})"`);
+[['koma', 170], ['noboru', 455], ['shiori', 735], ['beaker', 1020], ['uto', 1318], ['bansho', 1610], ['kagiya', 1925], ['ben', 2230]].forEach(([id, x]) => s += put(id, x, G1 + 14, 1.04) + tag(CAST[id].name, x, G1 + 32, 29));
+[['reda', 190, 1.12], ['tonton', 560, 1.06], ['chalks', 960, 1.24], ['shoko', 1360, 1.0], ['tsukugame', 1790, 1.1], ['gogen', 2210, 1.1]].forEach(([id, x, k]) => s += put(id, x, G2 + 8, k) + tag(CAST[id].name, x, G2 + 28, 33));
+s += cut(rc(64, 54, 740, 128, 12, '#fdfbf5')) + `<text x="434" y="143" text-anchor="middle" font-family="NotoJP" font-weight="900" font-size="72" fill="#1a2038">空きコマの住人たち</text>`;
+document.body.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}${s}</svg>`;
+</script></body></html>

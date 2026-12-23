@@ -1,0 +1,6 @@
+@font-face{font-family:'NotoJP';font-weight:500;src:url(../reels-1118/fonts/NotoSansCJKjp-Medium.otf)}
+@font-face{font-family:'NotoJP';font-weight:700;src:url(../reels-1118/fonts/NotoSansCJKjp-Bold.otf)}
+@font-face{font-family:'NotoJP';font-weight:900;src:url(../reels-1118/fonts/NotoSansCJKjp-Black.otf)}
+@font-face{font-family:'Round';font-weight:900;src:url(../reels-1118/fonts/MPLUSRounded1c-Black.ttf)}
+@font-face{font-family:'Yusei';src:url(../reels-1118/fonts/YuseiMagic-Regular.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'NotoJP',sans-serif;color:#1a2038;word-break:keep-all;overflow-wrap:anywhere}

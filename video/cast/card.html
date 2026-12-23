@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>キャラ紹介カード</title><!-- 1080×1350（Instagram のカルーセルの大きさ）。 card.html?c=koma -->
+<link rel="stylesheet" href="base.css"><style>
+body{width:1080px;height:1350px;overflow:hidden;position:relative;background:var(--bg)}
+#bg,#ch{position:absolute;left:0;top:0;width:1080px;height:1350px}
+.no{position:absolute;left:60px;top:56px;font-weight:900;font-size:30px;color:#fff;background:#1f2849;border-radius:8px;padding:8px 20px 10px}
+.role{position:absolute;left:60px;top:128px;font-weight:900;font-size:36px;color:#1f2849}
+.nm{position:absolute;left:56px;top:176px;font-weight:900;font-size:92px;line-height:1.2;color:#1a2038;letter-spacing:.01em}
+.ym{position:absolute;left:62px;top:294px;font-weight:700;font-size:28px;color:#4a5478}
+.ln{position:absolute;left:60px;top:372px;white-space:nowrap;background:#fdfbf5;border-radius:16px;padding:26px 30px 28px;font-family:'Yusei';font-size:43px;line-height:1.42;box-shadow:3px 6px 10px rgba(20,26,51,.25)}
+.ln:after{content:'';position:absolute;right:-26px;top:70px;border:14px solid transparent;border-left-color:#fdfbf5}
+.bx{position:absolute;left:44px;right:44px;top:936px;background:#fdfbf5;border-radius:16px;padding:30px 40px 30px;box-shadow:3px 6px 12px rgba(20,26,51,.28);font-size:31px;line-height:1.62;font-weight:500}
+.bx b{display:inline-block;font-weight:900;font-size:25px;color:#fff;background:#3f8f86;border-radius:6px;padding:2px 14px 4px;margin:14px 14px 0 0;line-height:1.5}
+.nt{position:absolute;left:0;right:0;bottom:30px;text-align:center;font-size:20.500px;line-height:1.6;font-weight:500;color:#e9ecf5}
+</style></head><body><script src="cast.js"></script><script>
+const id = new URLSearchParams(location.search).get('c') || 'koma', c = CAST[id], n = ORDER.indexOf(id);
+const BG = { koma: '#cfe5d9', noboru: '#f3d9cd', shiori: '#ddd8ee', beaker: '#f6e6bd', uto: '#d3e2ee', bansho: '#e8dcc9', kagiya: '#d5daea', ben: '#f7e3ab', reda: '#d3e8e2', tonton: '#ecdcca', chalks: '#d7e2dc', shoko: '#dcdfe6', tsukugame: '#dce8cf', gogen: '#e0dcef' }[id];
+document.body.style.setProperty('--bg', BG);
+const human = n < 8, k = { reda: 2.0, tonton: 1.75, chalks: 2.1, shoko: 1.5, tsukugame: 1.55, gogen: 1.85 }[id] || 1.44, x = human ? 790 : { tsukugame: 740, chalks: 770, tonton: 775, reda: 780 }[id] || 780, gy = 880;
+const w1 = (X, Y, W, H, nx, ny) => cut(rc(X, Y - H, W, H, 3, '#f6f2e8')) + Array.from({ length: nx * ny }, (_, i) => rc(X + 20 + (i % nx) * 46, Y - H + 22 + Math.floor(i / nx) * 52, 28, 30, 2, '#a9b1c6')).join('');
+const bg = cut(rc(-20, -20, 1120, 1000, 0, BG)) + g(w1(-20, gy, 300, 250, 6, 4) + w1(300, gy, 236, 160, 5, 2) + w1(930, gy, 260, 560, 4, 9), 'opacity=".5"') + cut(rc(-20, gy - 6, 1120, 500, 0, '#2a345c'));
+document.body.innerHTML = `<svg id="bg" viewBox="0 0 1080 1350">${DEFS}${bg}</svg><div class="no">空きコマの住人たち　${n + 1} / 14</div><div class="role">${c.role}</div><div class="nm" style="${c.name.length > 7 ? 'font-size:70px;top:186px' : ''}">${c.name}</div><div class="ym">${c.yomi}</div><div class="ln">${c.line.replace('|', '<br>')}</div>
+<svg id="ch" viewBox="0 0 1080 1350">${DEFS}${el(x, gy + 24, 105 * k, 13, '#10172f', 'opacity=".4"')}${g(c.draw({}), `transform="translate(${x},${gy + 26}) scale(${k})"`)}</svg>
+<div class="bx">${c.bio}<br><b>クセ</b>${c.quirk}</div>
+<div class="nt">本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。<br>大学が公式に提供するサービスではありません。</div>`;
+</script></body></html>

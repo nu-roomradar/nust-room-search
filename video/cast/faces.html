@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>表情の一覧</title><!-- python3 shot.py faces.html 出力.png 2400 1810 -->
+<link rel="stylesheet" href="base.css"><style>
+body{width:2400px;height:1810px;background:#e8e3d5;padding:44px 50px}h1{font-size:54px;font-weight:900;margin-bottom:20px}
+.g{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}.r{display:grid;grid-template-columns:186px repeat(5,1fr);align-items:center;border-top:3px solid #cfc7b1;height:224px}
+.r b{font-size:27px;font-weight:900;line-height:1.35}.r svg{width:100%;height:216px}.h{height:50px;border:0;font-size:25px;font-weight:700;color:#4a5478;text-align:center}
+</style></head><body><h1>表情</h1><div class="g"></div><script src="cast.js"></script><script>
+const F = [['normal', 'ふつう'], ['happy', 'にこっ'], ['wow', 'びっくり'], ['sad', 'しょんぼり'], ['sleepy', 'ねむい']];
+const VB = { bansho: '-100 -530 200 200', kagiya: '-100 -508 200 200', ben: '-100 -492 200 200', uto: '-100 -500 200 200', shiori: '-100 -500 200 200', reda: '-130 -330 260 260', tonton: '-120 -330 240 240', chalks: '-120 -205 240 215', shoko: '-110 -380 220 220', tsukugame: '20 -205 200 200', gogen: '-120 -300 240 240' };
+const row = id => `<div class="r"><b>${CAST[id].name.replace('チョーク三きょうだい', 'チョーク三<br>きょうだい')}</b>${F.map(([f]) => `<svg viewBox="${VB[id] || '-100 -530 200 200'}">${DEFS}${CAST[id].draw({ face: f, wave: false })}</svg>`).join('')}</div>`;
+const hd = `<div class="r h"><span></span>${F.map(x => `<span>${x[1]}</span>`).join('')}</div>`;
+document.querySelector('.g').innerHTML = `<div>${hd}${ORDER.slice(0, 7).map(row).join('')}</div><div>${hd}${ORDER.slice(7).map(row).join('')}</div>`;
+</script></body></html>
