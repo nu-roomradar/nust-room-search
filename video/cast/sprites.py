@@ -11,7 +11,7 @@ def work(names):
         pg.on("pageerror", lambda e: err.append(str(e))); pg.goto("file://" + os.path.join(D, "sprites.html")); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(500)
         own = pg.evaluate("window.OWN || Object.keys(SP)"); meta = pg.evaluate("Object.fromEntries(Object.entries(SP).map(([n, s]) => [n, [s.ox, s.oy, s.w, s.h]]))")
         for n in names or []:
-            w, h = pg.evaluate("n => put(n)", n); pg.wait_for_timeout(60 if n == "brand" else 0)
+            w, h = pg.evaluate("n => put(n)", n); pg.wait_for_timeout(700 if n == "brand" else 0)
             pg.screenshot(path=os.path.join(D, "sp", n + ".png"), omit_background=True, clip={"x": 0, "y": 0, "width": w, "height": h})
         b.close()
     return own, meta, err
