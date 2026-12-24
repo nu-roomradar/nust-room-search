@@ -20,10 +20,14 @@ function group(set, t, o = {}) {                                 // set＝部品
     if (o.idle) { r = Math.sin(t * 2.4 + n) * 1.6; y -= Math.abs(Math.sin(t * Math.PI * 2 + n * 1.3)) * 6; }
     if (o.run) { const u = pr(t, o.run + del, o.run + del + .55); if (dir === 9) { x += (t > o.run ? (t - o.run) * 16 : 0); r = Math.sin(t * 9) * (t > o.run ? 1 : 0); if (t > o.run + .9) s = 'x_'; } else if (dir === 0) { a = 1 - u; y -= u * 40; } else if (u > 0) { x += dir * 1150 * u * u; y -= Math.abs(Math.sin(t * 20 + n)) * 26; r = dir * 9; f = dir < 0; s = 'xw_'; } }
     if (id === 'gogen') y += Math.sin(t * 2.2) * 12;
+    if (o.caught !== undefined && !(o.run && t > o.run) && dir !== 9) { const q = pr(t, o.caught + .05 + n * .02, o.caught + .25 + n * .02); if (q > 0) put('ex', x + (f ? -1 : 1) * 46 * k, y - (HT[id] || 500) * k * .98, .95 * back(q), { r: (n % 2 ? 9 : -9) }); }
     if (a > 0 && x > -400 && x < 1500) { if (id !== 'gogen') shade(x, y0 + 2, (id === 'tsukugame' ? 130 : 74) * k, 10, .22 * a); put(s + id, x, y, k, { flip: f, r, a }); }
   }
 }
-function base(done, t) { put(done ? 'home2' : 'home1', 0, 0); put(Math.floor(t * 8) % 2 ? 'fire1' : 'fire2', 540, 922, .95, { sy: 1 + .06 * Math.sin(t * 13) }); if (done) put('gar_full', 0, 430); else put('gar_half', 0, 430, 1, { r: Math.sin(t * 3) * .8 }); }
+const HT = { shoko: 380, tsukugame: 230, chalks: 200, reda: 300, gogen: 300 };
+const snowIn = t => { X.save(); X.beginPath(); X.rect(828, 486, 198, 228); X.clip(); for (let i = 0; i < 16; i++) { const q = (t * (.16 + hash(i) * .12) + hash(i + 4)) % 1; put('flake', 834 + hash(i + 9) * 186 + Math.sin(t * 1.5 + i) * 8, 480 + q * 240, .42 + hash(i + 2) * .34, { a: .95 }); } X.restore(); };
+const bulbs = (t, n) => { for (let i = 0; i < n; i++) { const k = (i + .5) / 9, x = 540 * 1.2 * (k % 1) + 648 * Math.floor(k) , y = 430 + (240 * (k % 1) * (1 - (k % 1)) + 15) * 1.2, a = .25 + .3 * Math.max(0, Math.sin(t * 5 + i * 2.1)); const g = X.createRadialGradient(x, y, 0, x, y, 34); g.addColorStop(0, `rgba(255,246,205,${a})`); g.addColorStop(1, 'rgba(255,246,205,0)'); X.fillStyle = g; X.fillRect(x - 36, y - 36, 72, 72); } };
+function base(done, t) { put(done ? 'home2' : 'home1', 0, 0); snowIn(t); put(Math.floor(t * 8) % 2 ? 'fire1' : 'fire2', 540, 922, .95, { sy: 1 + .06 * Math.sin(t * 13) }); if (done) { put('gar_full', 0, 430); bulbs(t, 18); put('star', 176, 494, 1.3 + .5 * Math.sin(t * 6), { r: t * 30, a: .9 }); } else { put('gar_half', 0, 430, 1, { r: Math.sin(t * 3) * .8 }); bulbs(t, 9); } }
 const zz = t => { for (let k = 0; k < 3; k++) { const q = (t * .5 + k / 3) % 1; put('zz', 96 + q * 26 + Math.sin(q * 7) * 8, 1290 - q * 130, .5 + q * .5, { a: Math.sin(q * Math.PI), r: -8 }); } };
 const uto = (n, t) => { shade(270, 1392, 220, 14, .25); put(n, 262, 1352, .9, { sy: 1 + .02 * Math.sin(t * 3.2) }); zz(t); };
 const conf = (t, t0, N = 90) => { const u = t - t0; if (u < 0) return; for (let i = 0; i < N; i++) { const side = i % 2 ? 1 : -1, sp = .6 + hash(i) * .9, x = 540 - side * 560 + side * (620 * out(cl(u / .9)) * sp + 60 * hash(i + 7) * u), y = 1050 - 900 * (.5 + hash(i + 3) * .7) * out(cl(u / .8)) + 260 * Math.max(0, u - .45) * (.7 + hash(i + 5)); if (y > 1960) continue; put('cf' + (1 + i % 5), x + Math.sin(u * 4 + i) * 16, y, .9 + hash(i + 2) * .6, { r: u * 220 * (hash(i) - .5) + i * 40, sy: Math.cos(u * 7 + i) }); } };
@@ -33,12 +37,13 @@ function day1(t) {
   const zk = io(pr(t, open + .05, open + .6)) * (1 - out(pr(t, shut - .06, shut + .18))), th = (out(pr(t, open, open + .4)) - Math.pow(pr(t, shut, shut + .13), 2)) * 97 * Math.PI / 180;
   const slam = t > shut + .13 && t < shut + .5 ? Math.exp(-pr(t, shut + .13, shut + .5) * 9) : 0, shk = Math.sin(t * 95) * 9 * slam;
   const leaf = t < 1.62 ? 'lx_wow' : t < shut ? 'lx_sad' : t < 6.95 ? 'lx_nor' : t < 8.45 ? 'lx_sad' : 'lx_happy';
-  corridor({ cx: 450, zk, th, shk, tile: 0, leaf, deco: () => put('gar_door', 210, 536), inside: () => {
+  corridor({ cx: 450, zk, th, shk, tile: 0, leaf, push: .045 * pr(t, open + .6, shut), deco: () => put('gar_door', 210, 536), inside: () => {
     base(0, t); const run = 4.72;
     if (t < ct) group('x_', t, { work: 1 }); else group('xw_', t, { caught: ct, run: t > run ? run : 0 });
     // とりかけの星
     { const f = pr(t, ct + .1, ct + .55); put('starp', 214 - f * 70, lp(612 + Math.sin(t * 5) * 9, 1052, f * f), .8, { r: Math.sin(t * 5) * 8 * (1 - f) + f * 70 }); }
     uto('uto_lie', t);
+    if (t > 5.35) { const q = (t * 1.3) % 1; put('sweat', 378, 1150 + q * 34, .8, { a: 1 - q, r: 14 }); put('sweat', 318, 1128 + ((q + .5) % 1) * 30, .6, { a: 1 - ((q + .5) % 1), r: -10 }); }
   } });
   const w = Math.floor(t * 12);
   if (t < 1.78) { const st = t < .7, x = lp(-160, 212, out(arrive)), ph = Math.round(arrive * 12) % 8; shade(x, 1458, 105, 13, .3); put(st ? 'kw' + ph : t > .8 && t < 1.2 ? 'kf_wow' : 'kf_nor', x, 1456 - (t > .8 && t < 1.05 ? Math.sin(pr(t, .8, 1.05) * Math.PI) * 26 : 0), 1.42); }
@@ -49,7 +54,7 @@ function day1(t) {
   } else { const q = pr(t, shut + .3, shut + .38), x = lp(500, 250, sine(pr(t, shut + .55, shut + .85))); shade(x, 1458, 105, 13, .3); put(t < 7.2 ? 'kf_wow' : t < 8.45 ? 'kf_sad' : 'kf_nor', x, 1456 - Math.sin(q * Math.PI) * 20, 1.42, { sx: Math.max(.1, q) }); }
   pop('c1', 872, 700, t, .62, 1.75, 3, .98); pop('c2', 872, 700, t, 7.05, 8.3, 3, .98);
   pop('h1', 540, 452, t, ct + .14, 4.0, -3, 1.15); pop('h2', 540, 452, t, 4.1, 5.45, 1.5); pop('h3', 540, 452, t, 5.55, 6.5, -2);
-  const e = pr(t, 8.35, 8.75); if (e > 0) put('next', 540, lp(-300, 494, back(e)), .82, { r: -3 + Math.sin((t - 8.4) * 5) * 1.4 * Math.exp(-(t - 8.4) * 1.2) });
+  const e = pr(t, 8.35, 8.75); if (e > 0) put('next', 540, lp(-360, 560, back(e)), .9, { r: -3 + Math.sin((t - 8.4) * 5) * 1.4 * Math.exp(-(t - 8.4) * 1.2) });
   put('ttl1', 0, 116); put('brand', 540, 1604, .92);
 }
 
@@ -58,20 +63,20 @@ function day2(t) {
   const zk = io(pr(t, open + .05, open + .6)), th = out(pr(t, open, open + .4)) * 97 * Math.PI / 180, w = Math.floor(t * 12);
   const inner = (pose) => { base(1, t); group('xh_', t, pose); uto('uto_lieh', t); };
   if (t < ph0) {
-    corridor({ cx: 450, zk, th, tile: 0, leaf: 'lx_happy', deco: () => put('gar_door', 210, 536), inside: () => inner(t < hi + 2 ? { jump: hi } : { idle: 1 }) });
+    corridor({ cx: 450, zk, th, tile: 0, leaf: 'lx_happy', push: .05 * pr(t, open + .6, ph0), deco: () => put('gar_door', 210, 536), inside: () => inner(t < hi + 2 ? { jump: hi } : t > 7.1 ? { jump: 7.12 } : { idle: 1 }) });
     if (t < .88) { const x = 212; shade(x, 1458, 105, 13, .3); put('kx_happy', x, 1456 - Math.abs(Math.sin(t * 7)) * 14, 1.42); }
     else { const k = lp(1.42, 2.1, zk), x = lp(lp(212, 500, sine(pr(t, .88, 1.1))), 540, zk), jo = t > hi ? Math.abs(Math.sin((t - hi) * Math.PI * 2)) * 44 * Math.exp(-Math.max(0, t - hi - 1) * 1.5) : 0; shade(x, 1458, 105 * (1 - zk), 13, .3 * (1 - zk)); put('kbx', x, lp(1456, 2262, zk) - jo + Math.sin(w * 1.3) * 1.2, k, { r: Math.sin(w * .9) * .35 }); }
     conf(t, hi + .02); conf(t, hi + .5, 50);
     pop('c5', 872, 700, t, .12, 1.12, 3, .98);
     pop('h4', 540, 452, t, hi + .06, 3.75, -2, 1.18);
-    pop('c3', 770, 492, t, 3.9, 5.7, 2, .98); pop('c4', 628, 478, t, 5.8, 7.8, -2, .98);
+    pop('c3', 770, 492, t, 3.9, 5.7, 2, .98); pop('c4', 628, 478, t, 5.8, 7.0, -2, .98); pop('h5', 540, 452, t, 7.1, 7.98, -2, 1.18);
     put('ttl2', 0, 116); put('brand', 540, 1604, .92);
   } else {                                                        // 記念写真。ゴゲンちゃんは、いつも半分だけ見切れる
     const u = t - ph0, e = back(pr(u, .12, .5)); X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#b98658'; X.fillRect(0, 0, 1080, 1920); X.drawImage(IM['home2'], 0, 1000, 1080, 700, 0, 0, 1080, 1920); X.fillStyle = 'rgba(20,26,51,.35)'; X.fillRect(0, 0, 1080, 1920);
     X.save(); X.translate(540, 1000); X.scale(lp(1.25, 1, e), lp(1.25, 1, e)); X.rotate((-2.5 + Math.sin(u * 3) * .5) * Math.PI / 180);
     X.save(); X.beginPath(); X.rect(-432, -572, 864, 1014); X.clip(); X.translate(-432, -572); const s = .8; X.scale(s, s); X.translate(0, -262); base(1, 1);
     for (const q of CAST_POS) { const [id, x, y, k, fl] = q; if (id === 'gogen') continue; shade(x, y + 2, (id === 'tsukugame' ? 130 : 74) * k, 10, .22); put('xh_' + id, x, y, k, { flip: !!fl }); }
-    uto('uto_lieh', 1); shade(560, 1462, 80, 11, .25); put('kx_happy', 560, 1460, 1.02); put('xh_gogen', 1088, 830, 1.1, { r: -8 }); X.restore();
+    uto('uto_lieh', 1); shade(560, 1462, 80, 11, .25); put('kx_happy', 588, 1478, 1.02); put('xh_gogen', 1088, 830, 1.1, { r: -8 }); X.restore();
     put('photo', 0, 0, 1); X.restore();
     put('ttl2', 0, 116); put('brand', 540, 1744, .92);
     const fl = 1 - pr(u, 0, .3); if (fl > 0) { X.fillStyle = `rgba(255,255,255,${fl})`; X.fillRect(0, 0, 1080, 1920); }

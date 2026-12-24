@@ -10,14 +10,14 @@ const shade = (x, y, rx, ry, a) => { X.save(); X.globalAlpha *= a; X.fillStyle =
 const pop = (n, x, y, u, a, b, r = 0, k = 1) => { if (u < a || u > b) return; const q = pr(u, a, a + .2), s = q < 1 ? back(q) : 1; put(n, x, y, k * Math.max(.01, s), { r: r + (1 - q) * 6, a: 1 - pr(u, b - .1, b) }); };
 // 廊下とドア。cx＝カメラの横の位置、zk＝寄り（0〜1）、th＝ドアの開き（ラジアン）、shk＝ゆれ、leaf＝ドアの絵、inside＝中を描く関数、deco＝ドアのまわりの飾り
 const ZM = 2.72, DW = 900;
-function corridor({ cx, zk, th, shk = 0, tile = 3, leaf, inside, deco }) {
+function corridor({ cx, zk, th, shk = 0, tile = 3, leaf, inside, deco, push = 0 }) {
   const z = lp(1, ZM, zk), cy = lp(960, 990, zk), sx = x => (x - cx) * z + 540 + shk, sy = y => (y - cy) * z + 960;
   X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#efe8d8'; X.fillRect(0, 0, 1080, 1920);
   for (let k = Math.floor((cx - 540 / z) / DW); k <= Math.floor((cx + 540 / z) / DW); k++) {
     const me = k === 0; X.save(); X.translate(sx(k * DW), sy(0)); X.scale(z, z); X.drawImage(IM['wall' + (((k + tile) % 4) + 4) % 4], 0, 0, 900.8, 1920); if (!me) put('leaf', 250, 580); else if (th < .001) put(leaf, 250, 580); if (me && deco && th < .001) deco(); X.restore();
     if (me && th >= .001) {
       const L = sx(250), R = sx(650), T = sy(580), B = sy(1400), rs = lp(.446, 1, zk);
-      X.save(); X.beginPath(); X.rect(L, T, R - L, B - T); X.clip(); X.save(); X.translate((L + R) / 2, (T + B) / 2); X.scale(rs, rs); X.translate(-540, -960); inside(); X.restore();
+      X.save(); X.beginPath(); X.rect(L, T, R - L, B - T); X.clip(); X.save(); X.translate((L + R) / 2, (T + B) / 2); X.scale(rs * (1 + push), rs * (1 + push)); X.translate(-540, -960 + 520 * push); inside(); X.restore();
       const dk = X.createLinearGradient(L, 0, L + 60 * z, 0); dk.addColorStop(0, `rgba(20,26,51,${.35 * (1 - zk)})`); dk.addColorStop(1, 'rgba(20,26,51,0)'); X.fillStyle = dk; X.fillRect(L, T, R - L, B - T);
       const im = IM[leaf], N = 44, kx = im.width / 440, W4 = (R - L) / 400, mid = (T + B) / 2;
       for (let q = 0; q < N; q++) { const a = q / N * 400, b = (q + 1) / N * 400, P = d => 1 / (1 + d * Math.sin(th) / 1100), xa = a * Math.cos(th) * P(a), xb = b * Math.cos(th) * P(b); if (xb <= xa) continue; const hh = (B - T) * P(a); X.drawImage(im, (20 + a) * kx, 20 * kx, (b - a) * kx, 820 * kx, L + xa * W4, mid - hh / 2, (xb - xa) * W4 + 1, hh); }

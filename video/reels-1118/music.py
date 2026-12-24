@@ -1181,6 +1181,7 @@ def r32():
         t = 2.25 + k * 0.125; m.add(mallet(note(("D5", "F#5", "A5", "B5", "A5", "F#5")[k]), 0.3), t, 0.18, (-0.3, 0.3)[k % 2]); m.add(tick((820, 1040)[k % 2]), t, 0.12)
         if k % 2 == 0: m.add(pluck(note(("D3", "A2", "D3")[k // 2]), 0.3, 0.6), t, 0.3); sleigh(m, t, 0.05)
     for n in ("D3", "G#3", "D4", "F4"): m.add(pluck(note(n), 0.9, 0.8), 3.06, 0.22)                                                       # ……あ。
+    for k in range(5): m.add(pop(1100 + 130 * k), 3.12 + k * 0.045, 0.1, -0.4 + 0.2 * k)                                                 # 「！」がならぶ
     m.add(tick(700), 3.55, 0.25); m.add(tick(520), 3.85, 0.2)
     m.add(mallet(note("E5"), 0.4), 4.12, 0.2); m.add(mallet(note("C#5"), 0.4), 4.3, 0.2)                                                  # 見なかったことに
     for k in range(12): m.add(pluck(note(("A4", "B4", "C#5", "D5", "E5", "F#5", "G5", "A5", "B5", "C#6", "D6", "E6")[k]), 0.2, 0.9), 4.72 + k * 0.062, 0.17 - 0.006 * k, (-0.5, 0.5)[k % 2])
@@ -1214,6 +1215,7 @@ def r33():
         sleigh(m, t, 0.05 if i % 2 == 0 else 0.03)
     m.add(bell(note("E6")), 3.92, 0.12); m.add(bell(note("C#6")), 4.17, 0.12)
     for k in range(5): m.add(bell(note(("B7", "G#7", "C#8")[k % 3])), 5.82 + k * 0.07, 0.02, 0.4)
+    m.add(mallet(note("A5"), 0.3), 7.12, 0.22); m.add(mallet(note("D6"), 0.4), 7.4, 0.24)                                                    # はい、チーズ！
     x = noise(0.09); m.add((x - onepole(x, 0.35)) * np.exp(-np.arange(len(x)) / SR / 0.02), 8.0, 0.35); m.add(tick(1500), 8.06, 0.2)          # ぱしゃ
     for n in ("G2", "D3", "B3", "D4", "F#4"): m.add(soft(note(n), 1.6, 0.9), 8.25, 0.1)
     for n in ("D3", "A3", "D4", "F#4"): m.add(soft(note(n), 2.0, 1.2), 9.3, 0.11)
