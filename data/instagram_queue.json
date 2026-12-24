@@ -214,7 +214,8 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/575678e026540fec8e5d3442cc38dd9dd7c4108f/assets/instagram/cm/reel32-eve-cover.jpg",
       "caption_file": "assets/instagram/cm/reel32-eve-caption.txt",
       "approved": "2026-12-24 動画（v2）・表紙（動画の 3.6 秒のコマ）・キャプション全文・日時 12/24（木）18:00 を一式で見せ、運営者「ALLOK」",
-      "status": "pending"
+      "status": "posting",
+      "started_at": "2026-12-24T18:26+09:00"
     },
     {
       "id": "reel33-xmas-v2",
