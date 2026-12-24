@@ -158,12 +158,12 @@
     },
     {
       "id": "reel26-how-v1",
-      "at": "2026-12-25T18:00:00+09:00",
+      "at": "2027-01-29T18:00:00+09:00",
       "post_type": "reel",
       "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel26-how-v1.mp4",
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/877f949654578a75ddf13d0d08f02c6c29becf36/assets/instagram/cm/reel26-how-cover.jpg",
       "caption_file": "assets/instagram/cm/reel26-how-caption.txt",
-      "approved": "2026-12-21 動画（v1）・表紙（動画の 1.2 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」",
+      "approved": "2026-12-21 動画（v1）・表紙（動画の 1.2 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」 ／ 2026-12-24 運営者「ALLOK」で、日時を 1/29（金）18:00 に移した（12/25 はクリスマスのリールを出すため）",
       "status": "pending"
     },
     {
@@ -204,6 +204,26 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/2d7acbf1aa1bc40eae3719163a013a366795c322/assets/instagram/cm/reel28-pita-cover.jpg",
       "caption_file": "assets/instagram/cm/reel28-pita-caption.txt",
       "approved": "2026-12-21 動画（v2）・表紙（動画の 2.3 秒のコマ）・キャプション全文・日時 1/22（金）18:00 を一式で見せ、運営者「ALLOK」",
+      "status": "pending"
+    },
+    {
+      "id": "reel32-eve-v2",
+      "at": "2026-12-24T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel32-eve-v2.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/575678e026540fec8e5d3442cc38dd9dd7c4108f/assets/instagram/cm/reel32-eve-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel32-eve-caption.txt",
+      "approved": "2026-12-24 動画（v2）・表紙（動画の 3.6 秒のコマ）・キャプション全文・日時 12/24（木）18:00 を一式で見せ、運営者「ALLOK」",
+      "status": "pending"
+    },
+    {
+      "id": "reel33-xmas-v2",
+      "at": "2026-12-25T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel33-xmas-v2.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/575678e026540fec8e5d3442cc38dd9dd7c4108f/assets/instagram/cm/reel33-xmas-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel33-xmas-caption.txt",
+      "approved": "2026-12-24 動画（v2）・表紙（動画の 3.0 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」",
       "status": "pending"
     }
   ],
