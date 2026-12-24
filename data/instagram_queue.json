@@ -286,6 +286,16 @@
       "caption_file": "assets/instagram/cm/reel36-board-caption.txt",
       "approved": "2026-12-24 動画（直した v1）・表紙（動画の 3.7 秒のコマ）・キャプション・日時 2/9（火）18:00 を見せ、運営者「それ以外はALLOK」",
       "status": "pending"
+    },
+    {
+      "id": "reel37-gogen-v2",
+      "at": "2027-02-12T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel37-gogen-v2.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/541ecacf7a05e83b8cd720549f1dc856ee2363e3/assets/instagram/cm/reel37-gogen-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel37-gogen-caption.txt",
+      "approved": "2026-12-24 動画（v2・2問目をさらにむずかしく）・表紙（動画の 1.2 秒のコマ）・キャプション・日時 2/12（金）18:00 を見せ、運営者「ALLOK」",
+      "status": "pending"
     }
   ],
   "kick": "2026-12-24T18:27:00+09:00"
