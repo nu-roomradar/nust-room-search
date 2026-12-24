@@ -256,6 +256,36 @@
       "caption_file": "assets/instagram/cast/cast2-caption.txt",
       "approved": "2026-12-24 画像7枚・キャプション全文・日時 1/26（火）18:00 を見せ、運営者「1/12、1/19、1/26の分もALLOK」",
       "status": "pending"
+    },
+    {
+      "id": "reel34-race-v1",
+      "at": "2027-02-02T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel34-race-v1.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/092d1f824b0f9d3bf0c0a7509519cae5dfa55018/assets/instagram/cm/reel34-race-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel34-race-caption.txt",
+      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 3.3 秒のコマ）・キャプション・日時 2/2（火）18:00 を見せ、運営者「それ以外はALLOK」",
+      "status": "pending"
+    },
+    {
+      "id": "reel35-nap-v1",
+      "at": "2027-02-05T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel35-nap-v1.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/092d1f824b0f9d3bf0c0a7509519cae5dfa55018/assets/instagram/cm/reel35-nap-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel35-nap-caption.txt",
+      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 5.6 秒のコマ）・キャプション・日時 2/5（金）18:00 を見せ、運営者「それ以外はALLOK」",
+      "status": "pending"
+    },
+    {
+      "id": "reel36-board-v1",
+      "at": "2027-02-09T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel36-board-v1.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/092d1f824b0f9d3bf0c0a7509519cae5dfa55018/assets/instagram/cm/reel36-board-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel36-board-caption.txt",
+      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 3.7 秒のコマ）・キャプション・日時 2/9（火）18:00 を見せ、運営者「それ以外はALLOK」",
+      "status": "pending"
     }
   ],
   "kick": "2026-12-24T18:27:00+09:00"
