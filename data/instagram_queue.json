@@ -225,6 +225,34 @@
       "caption_file": "assets/instagram/cm/reel33-xmas-caption.txt",
       "approved": "2026-12-24 動画（v2）・表紙（動画の 3.0 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」",
       "status": "pending"
+    },
+    {
+      "id": "reel31-cast-aruaru-v1",
+      "at": "2027-01-12T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel31-cast-aruaru-v1.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cm/reel31-cast-aruaru-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel31-cast-aruaru-caption.txt",
+      "approved": "2026-12-24 動画（v1）・表紙（動画の 1.5 秒のコマ）・キャプション全文・日時 1/12（火）18:00 を見せ、運営者「1/12、1/19、1/26の分もALLOK」",
+      "status": "pending"
+    },
+    {
+      "id": "cast-intro-1",
+      "at": "2027-01-19T18:00:00+09:00",
+      "post_type": "carousel",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-01.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-02.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-03.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-04.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-05.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-06.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-07.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-08.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-09.jpg",
+      "caption_file": "assets/instagram/cast/cast1-caption.txt",
+      "approved": "2026-12-24 画像9枚・キャプション全文・日時 1/19（火）18:00 を見せ、運営者「1/12、1/19、1/26の分もALLOK」",
+      "status": "pending"
+    },
+    {
+      "id": "cast-intro-2",
+      "at": "2027-01-26T18:00:00+09:00",
+      "post_type": "carousel",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-01.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-02.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-03.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-04.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-05.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-06.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-07.jpg",
+      "caption_file": "assets/instagram/cast/cast2-caption.txt",
+      "approved": "2026-12-24 画像7枚・キャプション全文・日時 1/26（火）18:00 を見せ、運営者「1/12、1/19、1/26の分もALLOK」",
+      "status": "pending"
     }
   ],
   "kick": "2026-12-19T18:21:00+09:00"
