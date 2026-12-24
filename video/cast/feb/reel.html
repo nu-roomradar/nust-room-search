@@ -65,14 +65,17 @@ function r36(t) {
   fin('t36');
 }
 
-// ── 37 ゴゲンちゃんは、どこ？ ──
+// ── 37 ゴゲンちゃんは、どこ？ ──（v2：運営「もっと難しくしてもいい」。白いもの＝まぎらわしい物を置き、1問目は机のうしろ、2問目は窓の外）
 function r37(t) {
   X.setTransform(1, 0, 0, 1, 0, 0); put('room_sun', 0, 0);
-  const R2 = t >= 4.7, rv = R2 ? 7.9 : 3.4, u = t - rv, bob = Math.sin(t * 2.2) * 5;
-  if (!R2) { X.save(); X.beginPath(); X.rect(864, 380, 300, 520); X.clip(); put('x_gogen', lp(848, 900, back(pr(u, 0, .3)) * (u > 0 ? 1 : 0)), 772 + bob, .62); X.restore(); }
-  else { const up = u > 0 ? back(pr(u, 0, .3)) : 0; X.save(); X.beginPath(); X.rect(380, 640, 320, 266 + 0); X.clip(); put('x_gogen', 540, lp(984, 902, up) + (u > 0 ? 0 : bob * .4), lp(.45, .62, up)); X.restore(); }
-  if (u > 0) { const [cx, cy, rr] = R2 ? [540, 800, 120] : [930, 690, 130], a = back(pr(u, .05, .35)); X.strokeStyle = '#d8453f'; X.lineWidth = 14; X.beginPath(); X.arc(cx, cy, rr * (1.5 - .5 * a) + Math.sin(u * 8) * 4, 0, 7); X.stroke(); X.strokeStyle = '#fff'; X.lineWidth = 4; X.beginPath(); X.arc(cx, cy, rr * (1.5 - .5 * a) + 12 + Math.sin(u * 8) * 4, 0, 7); X.stroke(); }
-  const cds = R2 ? [5.8, 6.5, 7.2] : [1.6, 2.2, 2.8]; cds.forEach((a, i) => pop('cn' + (3 - i), 540, 1330, t, a, a + (R2 ? .66 : .56), 0, 1.15));
+  const R2 = t >= 4.7, rv = R2 ? 7.9 : 3.4, u = t - rv, bob = Math.sin(t * 2.2) * 4, up = u > 0 ? back(pr(u, 0, .3)) : 0;
+  const glass = () => { X.beginPath(); X.moveTo(34, 496); X.lineTo(138, 552); X.lineTo(138, 808); X.lineTo(34, 856); X.closePath(); };
+  if (R2) { X.save(); glass(); X.clip(); put('x_gogen', lp(92, 100, up), lp(770, 760, up) + bob, lp(.4, .5, up), { a: lp(.78, 1, up) }); X.fillStyle = `rgba(255,231,166,${.3 * (1 - up)})`; X.fillRect(20, 480, 130, 400); X.fillStyle = '#fff'; X.fillRect(82, 500, 8, 350); X.restore(); }
+  // まぎらわしい白いもの
+  put('paper', 540, 902, .9); put('cupw', 850, 902, .8); put('paper', 930, 1083, 1.2, { r: -4 }); put('cupw', 96, 1083, 1.1); put('bag', 820, 1010, .62, { r: 3 }); put('paper', 300, 1083, 1.1, { r: 5 });
+  if (!R2) { X.save(); X.beginPath(); X.rect(120, 600, 220, 302); X.clip(); put('x_gogen', 268, lp(972, 900, up) + (u > 0 ? 0 : bob * .3), lp(.42, .6, up)); X.restore(); }
+  if (u > 0) { const [cx, cy, rr] = R2 ? [100, 690, 120] : [268, 800, 118], a = back(pr(u, .05, .35)); X.strokeStyle = '#d8453f'; X.lineWidth = 14; X.beginPath(); X.arc(cx, cy, rr * (1.5 - .5 * a) + Math.sin(u * 8) * 4, 0, 7); X.stroke(); X.strokeStyle = '#fff'; X.lineWidth = 4; X.beginPath(); X.arc(cx, cy, rr * (1.5 - .5 * a) + 12 + Math.sin(u * 8) * 4, 0, 7); X.stroke(); }
+  const cds = R2 ? [5.8, 6.5, 7.2] : [1.6, 2.2, 2.8]; cds.forEach((a, i) => pop('cn' + (3 - i), 540, 1420, t, a, a + (R2 ? .66 : .56), 0, 1.1));
   pop('q1', 540, 452, t, .3, 3.3, -2, .98); pop('q2', 540, 452, t, 3.4, 4.6, -3, 1.2); pop('q3', 540, 452, t, 4.7, 7.8, -2, .9); pop('q4', 540, 452, t, 7.9, 10.1, -3, 1.1);
   fin('t37');
 }
