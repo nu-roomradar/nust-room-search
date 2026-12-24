@@ -22,5 +22,5 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as ex:
         for _, _, e in ex.map(work, [names[i::4] for i in range(4) if names[i::4]]):
             if e: print("JS エラー:", e[:3])
-    var = "META" if os.path.basename(D.rstrip("/")) == "reel31" else "META_X"
+    nm = os.path.basename(D.rstrip("/")); var = {"reel31": "META", "xmas": "META_X"}.get(nm, "META_" + nm.upper())
     open(os.path.join(D, "sp", "meta.js"), "w").write(f"const {var} = " + json.dumps({n: meta[n] for n in own}) + ";\n"); print(len(names), "枚")
