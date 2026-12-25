@@ -5,7 +5,7 @@
 <style>@font-face{font-family:'Yusei';src:url(../../reels-1118/fonts/YuseiMagic-Regular.ttf)}*{margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#efe8d8}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script src="../reel31/sp/meta.js"></script><script src="../xmas/sp/meta.js"></script><script src="sp/meta.js"></script><script src="../stage.js"></script><script>
 const N = +(new URLSearchParams(location.search).get('n') || 34);
-window.READY = Promise.all([load([[META, '../reel31/sp'], [META_X, '../xmas/sp'], [META_FEB, 'sp']]), document.fonts.load('60px Yusei', '空')]); window.DURATION = { 34: 10, 35: 9, 36: 9.5, 37: 10 }[N];
+window.READY = Promise.all([load([[META, '../reel31/sp'], [META_X, '../xmas/sp'], [META_FEB, 'sp']]), document.fonts.load('60px Yusei', '空')]); window.DURATION = { 34: 10, 35: 9, 36: 9.5, 37: 10, 38: 9.5 }[N];
 const fin = n => { put(n, 0, 116); put('brand', 540, 1604, .92); };
 const sweat = (x, y, t) => { for (let k = 0; k < 2; k++) { const q = (t * 1.4 + k * .5) % 1; put('sweat', x + k * 46 - 20, y + q * 40, .7, { a: 1 - q, r: k ? 14 : -12 }); } };
 
@@ -82,5 +82,22 @@ function r37(t) {
   pop('q1', 540, 452, t, .3, 3.3, -2, .98); pop('q2', 540, 452, t, 3.4, 4.6, -3, 1.2); pop('q3', 540, 452, t, 4.7, 7.8, -2, .9); pop('q4', 540, 452, t, 7.9, 10.1, -3, 1.1);
   fin('t37');
 }
-window.renderAt = async t => { await window.READY; ({ 34: r34, 35: r35, 36: r36, 37: r37 })[N](t); };
+// ── 38 AIの進化が、すごいぞ。 ──
+function r38(t) {
+  X.setTransform(1, 0, 0, 1, 0, 0); put('boardbg', 0, 0); let PEN = null;
+  const line = (txt, x, y, a, b, c = '#f4f6f0', fs = 64) => { const k = pr(t, a, b); if (k <= 0) return; X.font = fs + 'px Yusei'; const w = X.measureText(txt).width; X.save(); X.beginPath(); X.rect(x - 6, y - fs, w * k + 8, fs * 1.4); X.clip(); X.fillStyle = c; X.fillText(txt, x, y); X.restore(); if (k < 1) PEN = [x + w * k, y - 14]; };
+  X.save(); X.beginPath(); X.rect(84, 434, 912, 592); X.clip();
+  line('数年前', 130, 512, .5, .8, '#ffe08a', 50); line('文章をつくる', 130, 596, .8, 1.5);
+  line('いま', 130, 696, 2.0, 2.2, '#ffe08a', 50); line('絵・音楽・動画も', 130, 780, 2.2, 3.0); line('プログラムも', 130, 864, 3.0, 3.6); line('調べもの・相談も', 130, 948, 3.6, 4.4);
+  const ar = pr(t, 1.5, 1.9); if (ar > 0) { X.strokeStyle = '#f7b7b4'; X.lineWidth = 7; X.lineCap = 'round'; X.beginPath(); X.moveTo(580, 575); X.lineTo(580 + 230 * ar, 575); X.stroke(); if (ar >= 1) { X.beginPath(); X.moveTo(790, 555); X.lineTo(812, 575); X.lineTo(790, 595); X.stroke(); } }
+  const up = pr(t, 4.5, 5.1); if (up > 0) { X.strokeStyle = '#ffe08a'; X.lineWidth = 8; X.lineJoin = 'round'; X.beginPath(); const P = [[700, 960], [770, 935], [830, 885], [880, 800], [930, 660]]; const q = up * (P.length - 1); X.moveTo(P[0][0], P[0][1]); for (let i = 1; i <= Math.min(P.length - 1, Math.floor(q)); i++) X.lineTo(P[i][0], P[i][1]); if (q < P.length - 1) { const i = Math.floor(q), f = q - i; X.lineTo(lp(P[i][0], P[i + 1][0], f), lp(P[i][1], P[i + 1][1], f)); PEN = [lp(P[i][0], P[i + 1][0], f), lp(P[i][1], P[i + 1][1], f)]; } X.stroke(); if (up >= 1) { X.beginPath(); X.moveTo(902, 678); X.lineTo(930, 660); X.lineTo(944, 692); X.stroke(); } }
+  X.restore();
+  const K = [[0, 760], [.5, 760], [1.5, 620], [2.0, 760], [4.4, 640], [5.1, 900], [5.6, 820], [9.5, 820]]; let j = 0; while (j < K.length - 2 && t >= K[j + 1][0]) j++; const bx = lp(K[j][1], K[j + 1][1], sine(pr(t, K[j][0], K[j + 1][0])));
+  if (PEN) { put('chk', PEN[0] + 14, PEN[1] - 12, 1, { r: -50 + Math.sin(t * 60) * 14 }); for (let i = 0; i < 5; i++) { const q = (t * 2 + i / 5) % 1; put('flake', PEN[0] + Math.sin(i * 9) * 22, PEN[1] + 10 + q * 150, .3, { a: .7 * (1 - q) }); } }
+  shade(bx, 1332, 74, 10, .25); put(t > 5.7 && t < 6.5 ? 'ban_h' : 'ban', bx, 1330 - (PEN ? Math.abs(Math.sin(t * 16)) * 30 : 0), .84);
+  const w = Math.floor(t * 12), hop = Math.sin(pr(t, 5.2, 5.5) * Math.PI) * 40, dz = back(pr(t, 7.3, 7.6)) * (t > 7.3 ? 1 : 0), ky = 2262 - hop + Math.sin(w * 1.3) * 1.2; put('kb0', 540, ky, 2.1, { r: Math.sin(w * .9) * .35 }); put('ant', 540 + 71 * dz, ky - (478 - 8 * dz) * 2.1, 2.2, { r: 112 * dz + Math.sin(w) * 2, sy: 1 + .4 * Math.sin(pr(t, 5.2, 5.5) * Math.PI) });
+  pop('g38a', 540, 452, t, 5.2, 6.4, -2, 1.1); pop('bn3', 470, 1120, t, 6.5, 9.6, -3, .92); pop('g38b', 540, 452, t, 7.4, 9.6, -2, 1.1);
+  fin('t38');
+}
+window.renderAt = async t => { await window.READY; ({ 34: r34, 35: r35, 36: r36, 37: r37, 38: r38 })[N](t); };
 </script></body></html>
