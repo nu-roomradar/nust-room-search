@@ -227,8 +227,10 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/575678e026540fec8e5d3442cc38dd9dd7c4108f/assets/instagram/cm/reel33-xmas-cover.jpg",
       "caption_file": "assets/instagram/cm/reel33-xmas-caption.txt",
       "approved": "2026-12-24 動画（v2）・表紙（動画の 3.0 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」",
-      "status": "posting",
-      "started_at": "2026-12-25T18:22+09:00"
+      "status": "posted",
+      "started_at": "2026-12-25T18:22+09:00",
+      "media_id": "18141623957505332",
+      "posted_at": "2026-12-25T18:22+09:00"
     },
     {
       "id": "reel31-cast-aruaru-v1",
