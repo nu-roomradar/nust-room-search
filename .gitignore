@@ -94,3 +94,5 @@ video/cast/__pycache__/
 video/cast/xmas/sp/
 video/cast/feb/sp/
 video/ai-real/clips/
+video/ai-real/frames/
+video/ai-real/events.json

@@ -1,58 +1,21 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>リール38 AIの進化が、すごいぞ。（実写ふう）</title>
-<!-- 2026-12-26 運営「リアルな世界の映像でお願い」。運営者が Gemini で作った実写ふうの映像（../cm-ai/src）を使い、「実在しません」と種明かしする。15.0秒・30コマ/秒。
-     AI で生成した映像なので、キャプションに「※映像はAIで生成したイメージです」を必ず入れる。RoomRadar を AI で作っている、とは書かない。
-     素材： python3 extract.py ／ 書き出し（video/cast で）： python3 render.py ../ai-real/reel.html 出力.mp4 ../ai-real/mix.wav ／ 音： python3 mix.py -->
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>リール38 AIの進化が、すごいぞ。（v3・ドミノ）</title>
+<!-- 2026-12-26 運営「（10月の）その素材じゃないので」「C だね」。実写に見える3DCG（domino.py → frames/ 0〜287、24コマ/秒）。12.0秒。
+     CG なので「この映像は AI がつくった」とは書かない。書き出し（video/cast で）： python3 render.py ../ai-real/reel.html 出力.mp4 ../ai-real/dom.wav ／ 音： python3 mix_dom.py -->
 <style>
-@font-face{font-family:'NotoJP';font-weight:500;src:url(../reels-1118/fonts/NotoSansCJKjp-Medium.otf)}@font-face{font-family:'NotoJP';font-weight:700;src:url(../reels-1118/fonts/NotoSansCJKjp-Bold.otf)}@font-face{font-family:'NotoJP';font-weight:900;src:url(../reels-1118/fonts/NotoSansCJKjp-Black.otf)}@font-face{font-family:'Syne';font-weight:400 800;src:url(../reels-1118/fonts/Syne-wght.ttf)}
-*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0b0f1a;position:relative;font-family:'NotoJP';color:#fff;word-break:keep-all}canvas{position:absolute;left:0;top:0}
-.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.28;letter-spacing:.01em;text-shadow:0 4px 30px rgba(5,8,18,.75),0 2px 6px rgba(5,8,18,.6);opacity:0;will-change:transform}
-.t em{font-style:normal;color:#ff6b5e}.t i{font-style:normal;color:#7fe3c0}
-#shade{position:absolute;left:0;right:0;bottom:0;height:1000px;background:linear-gradient(to top,rgba(6,9,18,.9) 30%,rgba(6,9,18,.55) 62%,rgba(6,9,18,0))}
-#note{position:absolute;left:0;right:0;top:1476px;text-align:center;font-size:24px;line-height:1.6;font-weight:500;color:#e4e9f5;text-shadow:0 1px 8px rgba(5,8,18,.9)}
-.bx{position:absolute;opacity:0}.bx:before,.bx:after,.bx b:before,.bx b:after{content:'';position:absolute;width:64px;height:64px;border:0 solid #fff}
-.bx:before{left:0;top:0;border-width:7px 0 0 7px}.bx:after{right:0;top:0;border-width:7px 7px 0 0}.bx b:before{left:0;bottom:0;border-width:0 0 7px 7px}.bx b:after{right:0;bottom:0;border-width:0 7px 7px 0}
-.bx span{position:absolute;left:50%;top:-62px;transform:translateX(-50%);background:#ff6b5e;color:#fff;font-weight:900;font-size:32px;padding:5px 20px 8px;border-radius:8px;white-space:nowrap}
-#pr{position:absolute;left:70px;right:70px;top:620px;background:#161d2e;border:2px solid #34415f;border-radius:34px;padding:34px 44px 40px;opacity:0;box-shadow:0 30px 80px rgba(0,0,0,.5)}#pr small{display:block;font-size:27px;font-weight:700;color:#8fa0c4;margin-bottom:18px}#pr p{font-size:47px;line-height:1.6;font-weight:700;min-height:300px;word-break:normal}#pr u{text-decoration:none;display:inline-block;width:5px;height:52px;background:#7fe3c0;vertical-align:-9px;margin-left:4px}
-#go{position:absolute;right:32px;bottom:30px;width:84px;height:84px;border-radius:50%;background:#7fe3c0;color:#0b0f1a;font-size:46px;font-weight:900;display:flex;align-items:center;justify-content:center}
-#rr{position:absolute;left:0;right:0;top:1390px;display:flex;justify-content:center;align-items:center;gap:16px;font-family:'Syne';font-weight:800;font-size:42px;opacity:0}#rr img{height:58px}
-</style></head><body><canvas id="c" width="1080" height="1920"></canvas><div id="shade"></div>
-<div class="bx" id="b1"><b></b><span>実在しない人</span></div><div class="bx" id="b2"><b></b></div><div class="bx" id="b3"><b></b></div>
-<div class="t" id="t1" style="top:1150px;font-size:102px">この人、<br><em>実在しません。</em></div><div class="t" id="t2" style="top:1210px;font-size:110px">この2人も。</div><div class="t" id="t3" style="top:1210px;font-size:110px">この教室も。</div><div class="t" id="t4" style="top:1210px;font-size:110px">この笑い声も。</div>
-<div class="t" id="t5" style="top:800px;font-size:112px">ぜんぶ、<br><em>AIがつくった映像。</em></div>
-<div class="t" id="t6" style="top:360px;font-size:78px">やったことは、<br><i>文章を打つだけ。</i></div><div id="pr"><small>指示の文（要約）</small><p></p><div id="go">↑</div></div>
-<div class="t" id="t7" style="top:1210px;font-size:96px">すると、<i>こうなる。</i></div>
-<div class="t" id="t8" style="top:560px;font-size:124px">AIの進化が、<br><em>すごいぞ。</em></div><div class="t" id="t9" style="top:600px;font-size:86px">だから、本物かどうかは<br><i>自分の目で、たしかめよう。</i></div>
-<div id="rr"><img src="../reels-1118/assets/logo.png">RoomRadar</div>
+@font-face{font-family:'NotoJP';font-weight:500;src:url(../reels-1118/fonts/NotoSansCJKjp-Medium.otf)}@font-face{font-family:'NotoJP';font-weight:900;src:url(../reels-1118/fonts/NotoSansCJKjp-Black.otf)}@font-face{font-family:'Syne';font-weight:400 800;src:url(../reels-1118/fonts/Syne-wght.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#cfcac2;position:relative;font-family:'NotoJP';color:#1b1e26;word-break:keep-all}canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.3;opacity:0}.t em{font-style:normal;color:#cf3f31}
+#note{position:absolute;left:0;right:0;top:1500px;text-align:center;font-size:24px;line-height:1.6;font-weight:500;color:#2c303b;text-shadow:0 0 12px rgba(235,232,226,.95),0 0 5px rgba(235,232,226,.95)}
+#rr{position:absolute;left:0;right:0;top:1400px;display:flex;justify-content:center;align-items:center;gap:16px;font-family:'Syne';font-weight:800;font-size:44px;opacity:0}#rr img{height:60px}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<div class="t" id="t1" style="top:250px;font-size:84px">はじまりは、<br>小さな一歩だった。</div><div class="t" id="t2" style="top:250px;font-size:92px">できることが、<br><em>どんどん</em>大きくなる。</div><div class="t" id="t3" style="top:250px;font-size:100px">つぎは、<em>なに？</em></div>
+<div class="t" id="t4" style="top:330px;font-size:128px">AIの進化が、<br><em>すごいぞ。</em></div><div id="rr"><img src="../reels-1118/assets/logo.png">RoomRadar</div>
 <div id="note">本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している<br>試験運用中のサービスです。大学が公式に提供するサービスではありません。</div>
 <script>
-const X = document.getElementById('c').getContext('2d'), $ = id => document.getElementById(id), NF = { A: 120, B: 105, C: 120, D: 108, E: 108, F: 96 }, CH = {};
-window.DURATION = 15; window.READY = document.fonts.ready;
-const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lp = (a, b, k) => a + (b - a) * k, pr = (t, a, b) => cl((t - a) / (b - a)), out = k => 1 - Math.pow(1 - k, 3), io = k => k * k * (3 - 2 * k);
-const im = (k, u) => { const f = 1 + Math.min(NF[k] - 1, Math.max(0, Math.round(u * 30))), n = `clips/${k}/${String(f).padStart(4, '0')}.jpg`; if (!CH[n]) CH[n] = new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error('なし ' + n)); i.src = n; }); return CH[n]; };
-const cover = (i, x, y, w, h, z = 1) => { const s = Math.max(w / 1080, h / 1920) * z, W = 1080 * s, H = 1920 * s; X.save(); X.beginPath(); X.rect(x, y, w, h); X.clip(); X.drawImage(i, x + (w - W) / 2, y + (h - H) * .32, W, H); X.restore(); };
-const txt = (id, t, a, b) => { const e = $(id), q = out(pr(t, a, a + .16)), o = t < a || t >= b ? 0 : q; e.style.opacity = o; e.style.transform = `translateY(${(1 - q) * 26}px) scale(${lp(1.06, 1, q)})`; };
-const box = (id, on, cx, cy, w, h, q) => { const e = $(id); e.style.opacity = on ? Math.min(1, q * 3) : 0; const s = lp(1.35, 1, out(cl(q))); e.style.left = (cx - w * s / 2) + 'px'; e.style.top = (cy - h * s / 2) + 'px'; e.style.width = w * s + 'px'; e.style.height = h * s + 'px'; };
-const key = (K, u) => { let i = 0; while (i < K.length - 2 && u >= K[i + 1][0]) i++; const k = io(pr(u, K[i][0], K[i + 1][0])); return [lp(K[i][1], K[i + 1][1], k), lp(K[i][2], K[i + 1][2], k)]; };
-const T = { B: 1.75, C: 3.0, D: 4.25, G: 6.0, P: 7.75, N: 9.75, E: 10.55, F: 11.75, Z: 13.25 }, PROMPT = '窓ぎわの席で、\nノートPCに向かう大学生。\nやわらかい日差し。\nカメラは、ゆっくり横に動く。';
-const small = document.createElement('canvas'), nz = document.createElement('canvas'); nz.width = 135; nz.height = 240; const NX = nz.getContext('2d');
-const rnd = s => { let a = s >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
-function noise(seed, a) { const r = rnd(seed * 7919 + 13), d = NX.createImageData(135, 240); for (let i = 0; i < d.data.length; i += 4) { const v = 60 + r() * 150; d.data[i] = v + r() * 34; d.data[i + 1] = v + r() * 34; d.data[i + 2] = v + 10 + r() * 40; d.data[i + 3] = 255; } NX.putImageData(d, 0, 0); X.save(); X.globalAlpha = a; X.imageSmoothingEnabled = false; X.drawImage(nz, 0, 0, 1080, 1920); X.restore(); }
-window.renderAt = async t => {
-  await window.READY; X.fillStyle = '#0b0f1a'; X.fillRect(0, 0, 1080, 1920); X.imageSmoothingQuality = 'high'; let sh = 1;
-  const punch = a => 1 + .05 * (1 - out(pr(t, a, a + .35)));
-  if (t < T.B) { const u = t; cover(await im('A', u), 0, 0, 1080, 1920, punch(0) + .03 * u / 1.75); }
-  else if (t < T.C) cover(await im('B', t - T.B), 0, 0, 1080, 1920, punch(T.B));
-  else if (t < T.D) cover(await im('C', t - T.C + .25), 0, 0, 1080, 1920, punch(T.C));
-  else if (t < T.G) cover(await im('D', t - T.D), 0, 0, 1080, 1920, punch(T.D));
-  else if (t < T.P) { const u = t - T.G, g = 10; let i = 0; for (const [k, o] of [['A', 2.0], ['B', 1.35], ['C', 1.6], ['D', 1.7]]) { const q = out(pr(u, i * .07, i * .07 + .3)), x = (i % 2) * (540 + g / 2), y = Math.floor(i / 2) * (960 + g / 2); X.globalAlpha = q; cover(await im(k, o + u), x, y, 535, 955, lp(1.15, 1, q)); X.globalAlpha = 1; i++; } X.fillStyle = `rgba(6,9,18,${.5 * out(pr(u, .1, .4))})`; X.fillRect(0, 0, 1080, 1920); sh = .4; }
-  else if (t < T.N) { const u = t - T.P; X.save(); X.filter = 'blur(26px)'; cover(await im('F', .4 + u * .3), -60, -60, 1200, 2040); X.restore(); X.fillStyle = 'rgba(8,12,24,.84)'; X.fillRect(0, 0, 1080, 1920); sh = .3; }
-  else if (t < T.F) { const u = t - T.N, i = await im('E', u * .9), k = pr(u, .06, .8), W = Math.max(6, Math.round(lp(7, 150, Math.pow(k, 2.2)))); if (k < 1) { small.width = W; small.height = Math.round(W * 16 / 9); const s = small.getContext('2d'); s.drawImage(i, 0, 0, small.width, small.height); X.imageSmoothingEnabled = k > .75; X.drawImage(small, 0, 0, 1080, 1920); X.imageSmoothingEnabled = true; if (k > .55) { X.globalAlpha = pr(k, .55, 1); cover(i, 0, 0, 1080, 1920); X.globalAlpha = 1; } noise(Math.floor(t * 10), Math.pow(1 - k, 1.4)); } else cover(i, 0, 0, 1080, 1920); sh = 1; }
-  else { const u = t - T.F; cover(await im('F', u * .95), 0, 0, 1080, 1920, 1.02 + u * .012); X.fillStyle = `rgba(6,9,18,${lp(.42, .58, pr(t, T.Z, T.Z + .3))})`; X.fillRect(0, 0, 1080, 1920); sh = .8; }
-  $('shade').style.opacity = sh;
-  { const p = key([[0, 490, 570], [.5, 528, 620], [1.1, 548, 668], [1.75, 552, 676]], t); box('b1', t > .12 && t < T.B, p[0], p[1], 600, 640, pr(t, .12, .42)); }
-  { const u = t - T.B, a = key([[0, 300, 640], [.6, 262, 655], [1.25, 240, 650]], u), b = key([[0, 850, 370], [.6, 822, 400], [1.25, 770, 420]], u); box('b2', u > .06 && t < T.C, a[0], a[1], 340, 380, pr(u, .06, .32)); box('b3', u > .12 && t < T.C, b[0], b[1], 360, 390, pr(u, .12, .38)); }
-  txt('t1', t, -.3, T.B); txt('t2', t, T.B + .08, T.C); txt('t3', t, T.C + .08, T.D); txt('t4', t, T.D + .08, T.G); txt('t5', t, T.G + .25, T.P); txt('t6', t, T.P + .08, T.N); txt('t7', t, T.N + .45, T.F); txt('t8', t, T.F + .1, T.Z); txt('t9', t, T.Z + .02, 99);
-  const pq = out(pr(t, T.P + .15, T.P + .4)); $('pr').style.opacity = t < T.N ? pq : 0; $('pr').style.transform = `translateY(${(1 - pq) * 60}px)`; const n = Math.floor(PROMPT.length * pr(t, T.P + .35, T.P + 1.6)); $('pr').querySelector('p').innerHTML = PROMPT.slice(0, n).replace(/\n/g, '<br>') + (Math.floor(t * 4) % 2 || n < PROMPT.length ? '<u></u>' : ''); const pushq = Math.sin(pr(t, T.P + 1.72, T.P + 1.95) * Math.PI); $('go').style.transform = `scale(${1 - .2 * pushq})`; $('go').style.background = n < PROMPT.length ? '#3b4a6b' : '#7fe3c0';
-  $('rr').style.opacity = pr(t, T.Z + .25, T.Z + .55);
-};
+const X = document.getElementById('c').getContext('2d'), $ = id => document.getElementById(id), CH = {}; window.DURATION = 12; window.READY = document.fonts.ready; X.imageSmoothingQuality = 'high';
+const cl = v => Math.min(1, Math.max(0, v)), pr = (t, a, b) => cl((t - a) / (b - a)), out = k => 1 - Math.pow(1 - k, 3);
+const im = f => CH[f] || (CH[f] = new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error('なし ' + f)); i.src = `frames/f${String(f).padStart(4, '0')}.png`; }));
+const txt = (id, t, a, b) => { const e = $(id), q = out(pr(t, a, a + .3)); e.style.opacity = Math.min(q, 1 - pr(t, b - .25, b)); e.style.transform = `translateY(${(1 - q) * 24}px)`; };
+window.renderAt = async t => { await window.READY; const shake = t > 10.75 && t < 11.2 ? Math.sin(t * 90) * 10 * Math.pow(1 - pr(t, 10.75, 11.2), 2) : 0; X.drawImage(await im(Math.min(287, Math.round(t * 24))), 0, shake, 1080, 1920);
+  txt('t1', t, .15, 2.9); txt('t2', t, 3.3, 7.3); txt('t3', t, 7.6, 9.9); { const e = $('t4'), q = pr(t, 10.75, 10.95); e.style.opacity = q; e.style.transform = `scale(${1.25 - .25 * out(q)})`; } $('rr').style.opacity = pr(t, 11.1, 11.4); };
 </script></body></html>
