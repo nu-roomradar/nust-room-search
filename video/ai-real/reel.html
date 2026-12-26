@@ -8,7 +8,7 @@
 #note{position:absolute;left:0;right:0;top:1500px;text-align:center;font-size:24px;line-height:1.6;font-weight:500;color:#2c303b;text-shadow:0 0 12px rgba(235,232,226,.95),0 0 5px rgba(235,232,226,.95)}
 #rr{position:absolute;left:0;right:0;top:1400px;display:flex;justify-content:center;align-items:center;gap:16px;font-family:'Syne';font-weight:800;font-size:44px;opacity:0}#rr img{height:60px}
 </style></head><body><canvas id="c" width="1080" height="1920"></canvas>
-<div class="t" id="t1" style="top:250px;font-size:84px">はじまりは、<br>小さな一歩だった。</div><div class="t" id="t2" style="top:250px;font-size:92px">できることが、<br><em>どんどん</em>大きくなる。</div><div class="t" id="t3" style="top:250px;font-size:100px">つぎは、<em>なに？</em></div>
+<div class="t" id="t1" style="top:250px;font-size:84px"><em>AI</em>も、はじまりは<br>小さな一歩だった。</div><div class="t" id="t2" style="top:205px;font-size:80px">できることが、<br><em>どんどん</em>大きくなる。</div><div class="t" id="t3" style="top:250px;font-size:100px">つぎは、<em>なに？</em></div>
 <div class="t" id="t4" style="top:330px;font-size:128px">AIの進化が、<br><em>すごいぞ。</em></div><div id="rr"><img src="../reels-1118/assets/logo.png">RoomRadar</div>
 <div id="note">本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している<br>試験運用中のサービスです。大学が公式に提供するサービスではありません。</div>
 <script>
@@ -17,5 +17,5 @@ const cl = v => Math.min(1, Math.max(0, v)), pr = (t, a, b) => cl((t - a) / (b -
 const im = f => CH[f] || (CH[f] = new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error('なし ' + f)); i.src = `frames/f${String(f).padStart(4, '0')}.png`; }));
 const txt = (id, t, a, b) => { const e = $(id), q = out(pr(t, a, a + .3)); e.style.opacity = Math.min(q, 1 - pr(t, b - .25, b)); e.style.transform = `translateY(${(1 - q) * 24}px)`; };
 window.renderAt = async t => { await window.READY; const shake = t > 10.75 && t < 11.2 ? Math.sin(t * 90) * 10 * Math.pow(1 - pr(t, 10.75, 11.2), 2) : 0; X.drawImage(await im(Math.min(287, Math.round(t * 24))), 0, shake, 1080, 1920);
-  txt('t1', t, .15, 2.9); txt('t2', t, 3.3, 7.3); txt('t3', t, 7.6, 9.9); { const e = $('t4'), q = pr(t, 10.75, 10.95); e.style.opacity = q; e.style.transform = `scale(${1.25 - .25 * out(q)})`; } $('rr').style.opacity = pr(t, 11.1, 11.4); };
+  txt('t1', t, -.3, 2.9); txt('t2', t, 3.3, 7.3); txt('t3', t, 7.6, 9.9); { const e = $('t4'), q = pr(t, 10.75, 10.95); e.style.opacity = q; e.style.transform = `scale(${1.25 - .25 * out(q)})`; } $('rr').style.opacity = pr(t, 11.1, 11.4); };
 </script></body></html>
