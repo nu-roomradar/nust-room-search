@@ -177,6 +177,16 @@
       "status": "pending"
     },
     {
+      "id": "reel38-ai-v3",
+      "at": "2027-01-05T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel38-ai-v3.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/9af78b3894e9f092005e985946ef3b79dba456af/assets/instagram/cm/reel38-ai-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel38-ai-caption.txt",
+      "approved": "2026-12-27 運営者「1/5でALLOK」",
+      "status": "pending"
+    },
+    {
       "id": "reel29-diff-v2",
       "at": "2027-01-08T18:00:00+09:00",
       "post_type": "reel",
