@@ -1,124 +1,120 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "period": {
-  "start": "2026-11-23",
-  "end": "2026-12-20"
+  "start": "2026-11-30",
+  "end": "2026-12-27"
  },
  "totals": {
   "all": {
-   "active_users": 1193,
-   "new_users": 920,
-   "sessions": 2530,
-   "page_views": 5010,
-   "events": 20880
+   "active_users": 1202,
+   "new_users": 917,
+   "sessions": 2582,
+   "page_views": 5149,
+   "events": 21362
   },
   "app": {
-   "active_users": 617,
-   "new_users": 446,
-   "sessions": 1684,
-   "page_views": 4059,
-   "events": 16972
+   "active_users": 627,
+   "new_users": 448,
+   "sessions": 1731,
+   "page_views": 4190,
+   "events": 17380
   },
   "lp": {
-   "active_users": 576,
-   "new_users": 474,
-   "sessions": 854,
-   "page_views": 951,
-   "events": 3908
+   "active_users": 575,
+   "new_users": 469,
+   "sessions": 857,
+   "page_views": 959,
+   "events": 3982
   }
  },
  "events": {
-  "search": 285,
-  "results_view": 3868,
-  "report_room": 49,
+  "search": 266,
+  "results_view": 3994,
+  "report_room": 37,
   "report_cancel": 6,
   "feedback_submit": 1,
-  "purpose_study": 97,
-  "purpose_group": 12,
-  "purpose_meeting": 13,
-  "purpose_break": 33,
-  "purpose_other": 2,
-  "purpose_skip": 21
+  "purpose_study": 96,
+  "purpose_group": 7,
+  "purpose_meeting": 10,
+  "purpose_break": 24,
+  "purpose_other": 3,
+  "purpose_skip": 26
  },
  "purposes": [
   {
    "label": "study",
-   "count": 97
-  },
-  {
-   "label": "group",
-   "count": 12
-  },
-  {
-   "label": "meeting",
-   "count": 13
-  },
-  {
-   "label": "break",
-   "count": 33
-  },
-  {
-   "label": "other",
-   "count": 2
-  }
- ],
- "purpose_skip": 21,
- "search_building": [
-  {
-   "label": "tower",
-   "count": 120
-  },
-  {
-   "label": "all",
    "count": 96
   },
   {
+   "label": "group",
+   "count": 7
+  },
+  {
+   "label": "meeting",
+   "count": 10
+  },
+  {
+   "label": "break",
+   "count": 24
+  },
+  {
+   "label": "other",
+   "count": 3
+  }
+ ],
+ "purpose_skip": 26,
+ "search_building": [
+  {
+   "label": "tower",
+   "count": 126
+  },
+  {
+   "label": "all",
+   "count": 89
+  },
+  {
    "label": "main",
-   "count": 58
+   "count": 45
   },
   {
    "label": "funabashi",
-   "count": 11
+   "count": 6
   }
  ],
  "search_period": [
   {
    "label": "3",
-   "count": 91
+   "count": 83
   },
   {
    "label": "4",
-   "count": 73
+   "count": 66
   },
   {
    "label": "2",
-   "count": 46
+   "count": 40
+  },
+  {
+   "label": "1",
+   "count": 36
   },
   {
    "label": "5",
    "count": 35
   },
   {
-   "label": "1",
-   "count": 33
-  },
-  {
    "label": "6",
-   "count": 7
+   "count": 6
   }
  ],
  "search_day": [
   {
    "label": "水",
-   "count": 75
+   "count": 71
   },
   {
    "label": "金",
-   "count": 54
-  },
-  {
-   "label": "火",
-   "count": 53
+   "count": 51
   },
   {
    "label": "月",
@@ -126,19 +122,18 @@
   },
   {
    "label": "木",
-   "count": 47
+   "count": 46
+  },
+  {
+   "label": "火",
+   "count": 46
   },
   {
    "label": "土",
-   "count": 8
+   "count": 4
   }
  ],
  "report_rooms": [
-  {
-   "label": "171",
-   "building": "駿河台校舎",
-   "count": 4
-  },
   {
    "label": "S201",
    "building": "タワースコラ",
@@ -150,84 +145,89 @@
    "count": 3
   },
   {
+   "label": "171",
+   "building": "駿河台校舎",
+   "count": 3
+  },
+  {
    "label": "S503",
    "building": "タワースコラ",
    "count": 3
   },
   {
-   "label": "S706建築スライド室",
+   "label": "S402",
    "building": "タワースコラ",
-   "count": 3
+   "count": 2
+  },
+  {
+   "label": "131",
+   "building": "駿河台校舎",
+   "count": 1
+  },
+  {
+   "label": "134",
+   "building": "駿河台校舎",
+   "count": 1
+  },
+  {
+   "label": "842",
+   "building": "駿河台校舎",
+   "count": 1
+  },
+  {
+   "label": "852",
+   "building": "駿河台校舎",
+   "count": 1
   },
   {
    "label": "S101",
    "building": "タワースコラ",
-   "count": 2
-  },
-  {
-   "label": "S301",
-   "building": "タワースコラ",
-   "count": 2
-  },
-  {
-   "label": "S504",
-   "building": "タワースコラ",
-   "count": 2
-  },
-  {
-   "label": "S603",
-   "building": "タワースコラ",
-   "count": 2
-  },
-  {
-   "label": "1011",
-   "building": "船橋校舎",
    "count": 1
   }
  ],
  "report_slots": {
   "月": [
-   1,
    0,
-   2,
-   1,
+   0,
+   3,
+   0,
    0,
    0
   ],
   "火": [
    1,
-   0,
-   3,
+   1,
+   2,
    0,
    0,
    0
   ],
   "水": [
-   1,
-   7,
-   1,
+   0,
+   6,
+   0,
    3,
-   1,
+   0,
    0
   ],
   "木": [
    1,
    3,
-   3,
+   2,
    2,
    0,
    0
   ],
   "金": [
+   1,
+   1,
+   1,
    3,
    1,
-   1,
-   5,
-   2,
    0
   ],
   "土": [
-   1,
+   0,
    0,
    0,
    0,
@@ -259,40 +259,28 @@
    "day": "水",
    "period": "4",
    "count": 2
-  },
-  {
-   "room": "S301",
-   "day": "金",
-   "period": "4",
-   "count": 2
-  },
-  {
-   "room": "S603",
-   "day": "木",
-   "period": "3",
-   "count": 2
   }
  ],
  "channels": [
   {
    "label": "Referral",
-   "sessions": 1455
+   "sessions": 1469
   },
   {
    "label": "Direct",
-   "sessions": 844
+   "sessions": 845
   },
   {
    "label": "Organic Social",
-   "sessions": 199
+   "sessions": 222
   },
   {
    "label": "Organic Search",
-   "sessions": 37
+   "sessions": 41
   },
   {
    "label": "Unassigned",
-   "sessions": 5
+   "sessions": 8
   }
  ]
 }
