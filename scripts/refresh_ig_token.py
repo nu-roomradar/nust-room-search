@@ -4,7 +4,7 @@ Instagram の長期アクセストークンを延長し、GitHub Secret を更�
 
 背景: IG_ACCESS_TOKEN は発行から 60 日で失効する。2026-08-13 に切れたときは
 気づくまで 3 週間かかり、その間まったく投稿できなかった。手で再発行し続けるのを
-やめるため、月 1 回これを自動で回す。
+やめるため、月 2 回（毎月1日と15日。2026-12-29 までは月 1 回）これを自動で回す。
 
 仕組み:
   1. graph.instagram.com/refresh_access_token を叩いて 60 日先まで延長した新トークンを得る
@@ -37,7 +37,7 @@ API_VERSION = "v21.0"
 GITHUB_API = "https://api.github.com"
 SECRET_NAME = "IG_ACCESS_TOKEN"
 TIMEOUT = 30
-# これを下回ったら警告する。月1回動く前提なので、通常は 55 日前後で回るはず
+# これを下回ったら警告する。月2回（1日・15日）動く前提なので、延長した直後は 60 日前後のはず
 WARN_DAYS_LEFT = 14
 
 
@@ -169,7 +169,7 @@ def main(argv=None):
 
         if days is not None and days < WARN_DAYS_LEFT:
             print(f"[WARN] 延長後の残りが {days} 日しかありません。"
-                  f"月1回の実行が止まっていないか確認してください。", file=sys.stderr)
+                  f"定時の実行（毎月1日・15日）が止まっていないか確認してください。", file=sys.stderr)
     except RefreshError as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1

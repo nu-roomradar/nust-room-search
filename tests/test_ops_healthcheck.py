@@ -2,14 +2,17 @@
 scripts/ops_healthcheck.py の単体テスト。外部 API は全てフェイクに差し替える。
 実行: python -m unittest discover -s tests -v
 """
+import json
 import sys
+import tempfile
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import ops_healthcheck as hc  # noqa: E402
+import post_scheduled as ps  # noqa: E402
 
 NOW = datetime(2026, 9, 8, 0, 0, tzinfo=timezone.utc)
 
@@ -31,17 +34,20 @@ class FakeResponse:
 class FakeGitHub:
     """GitHub クラスと同じ get/post/patch を持つ記録用フェイク"""
 
-    def __init__(self, runs=None, workflows=None, issues=None):
+    def __init__(self, runs=None, workflows=None, issues=None, refresh_runs=None):
         self.repo = "nu-roomradar/nust-room-search"
         self.runs = runs or []
         self.workflows = workflows or []
         self.issues = issues or []
+        self.refresh_runs = refresh_runs or []      # ig-token-refresh.yml の成功した実行
         self.calls = []
 
     def get(self, path, **params):
         self.calls.append(("GET", path, params))
         if path.endswith("/actions/runs"):
             return {"workflow_runs": self.runs}
+        if path.endswith(f"/actions/workflows/{hc.TOKEN_REFRESH_WORKFLOW}/runs"):
+            return {"workflow_runs": self.refresh_runs}
         if path.endswith("/actions/workflows"):
             return {"workflows": self.workflows}
         if path.endswith("/issues"):
@@ -328,6 +334,255 @@ class InstagramTokenTests(unittest.TestCase):
         with mock.patch("ops_healthcheck.requests.get", side_effect=seq):
             hc.check_ig_token(res, "tok")
         self.assertEqual(res.problems, [])
+
+
+def refresh_run(started, event="schedule", **extra):
+    """ig-token-refresh.yml の成功した実行（GitHub の API が返す形のうち、検査が読む所だけ）"""
+    return dict({"name": "Instagramトークンの自動更新", "event": event, "status": "completed", "conclusion": "success",
+                 "created_at": started, "run_started_at": started,
+                 "path": ".github/workflows/ig-token-refresh.yml"}, **extra)
+
+
+class TokenRefreshAgeTests(unittest.TestCase):
+    """トークンの延長が、最後に成功してから何日たったか（2026-12-29）。
+    延長が赤くならずに止まっている（定時実行が届かない・止められている）とき、切れる前に気づくため"""
+
+    def check(self, runs, now):
+        gh = FakeGitHub(refresh_runs=runs)
+        res = hc.Result()
+        hc.check_token_refresh_age(res, gh, now=now)
+        return res, gh
+
+    def test_recent_success_is_ok_and_reads_the_successful_runs_of_the_workflow(self):
+        res, gh = self.check([refresh_run("2026-12-01T15:12:59Z")], datetime(2026, 12, 29, 12, 23, tzinfo=timezone.utc))
+        self.assertEqual(res.problems, [])
+        self.assertTrue(any("27 日前" in x and "2026-12-02 00:12" in x for x in res.ok), res.ok)   # 日付は日本時間で出す
+        method, path, params = gh.calls[0]
+        self.assertEqual((method, path), ("GET", "/repos/nu-roomradar/nust-room-search/actions/workflows/ig-token-refresh.yml/runs"))
+        self.assertEqual(params["status"], "success")
+
+    def test_more_than_40_days_is_a_problem(self):
+        res, _ = self.check([refresh_run("2026-12-01T15:12:59Z")], datetime(2027, 1, 11, 12, 23, tzinfo=timezone.utc))
+        self.assertEqual(len(res.problems), 1)
+        title, detail = res.problems[0]
+        self.assertIn("40日より長く成功していません", title)
+        self.assertIn("40 日あまり前", detail)
+        self.assertIn("docs/OPERATIONS.md 4.5", detail)
+        self.assertIn("dry_run は付けない", detail)
+
+    def test_exactly_40_days_is_not_yet_a_problem(self):
+        res, _ = self.check([refresh_run("2026-12-01T12:00:00Z")], datetime(2027, 1, 10, 12, 0, tzinfo=timezone.utc))
+        self.assertEqual(res.problems, [])
+        res, _ = self.check([refresh_run("2026-12-01T12:00:00Z")], datetime(2027, 1, 10, 12, 1, tzinfo=timezone.utc))
+        self.assertEqual(len(res.problems), 1)
+
+    def test_uses_the_newest_success_whatever_the_order(self):
+        runs = [refresh_run("2026-10-01T05:05:48Z"), refresh_run("2026-12-15T02:00:00Z"), refresh_run("2026-11-01T05:18:04Z")]
+        res, _ = self.check(runs, datetime(2027, 1, 11, 12, 23, tzinfo=timezone.utc))
+        self.assertEqual(res.problems, [])
+
+    def test_start_time_is_used_not_the_time_the_record_was_last_touched(self):
+        """updated_at は後から書き換わる（2026-09-13 の実行が 12-23 付けになっていた）。それを成功の日付にしない"""
+        old = refresh_run("2026-09-13T13:52:34Z", updated_at="2026-12-23T20:09:58Z")
+        res, _ = self.check([old], datetime(2026, 12, 29, 12, 23, tzinfo=timezone.utc))
+        self.assertEqual(len(res.problems), 1)
+
+    def test_manual_run_counts_but_says_it_may_have_been_a_dry_run(self):
+        res, _ = self.check([refresh_run("2026-12-20T00:00:00Z", event="workflow_dispatch")],
+                            datetime(2026, 12, 29, 12, 23, tzinfo=timezone.utc))
+        self.assertEqual(res.problems, [])
+        self.assertTrue(any("手動の実行" in x and "dry_run" in x for x in res.ok), res.ok)
+
+    def test_no_successful_run_at_all_is_a_problem(self):
+        res, _ = self.check([], NOW)
+        self.assertEqual(len(res.problems), 1)
+        self.assertIn("成功した記録がありません", res.problems[0][0])
+
+    def test_api_failure_is_a_note_not_a_crash_and_not_a_problem(self):
+        forbidden = hc.requests.HTTPError("403 Client Error", response=FakeResponse(403))
+        for exc, word in ((forbidden, "HTTP 403"), (hc.requests.ConnectionError(), "ConnectionError"),
+                          (ValueError("not json"), "ValueError")):
+            gh = FakeGitHub()
+            gh.get = mock.Mock(side_effect=exc)
+            res = hc.Result()
+            hc.check_token_refresh_age(res, gh, now=NOW)
+            self.assertEqual(res.problems, [], word)
+            self.assertEqual(res.ok, [], word)                       # 読めていないのに「成功」と書かない
+            self.assertTrue(any("読めませんでした" in n and word in n for n in res.notes), res.notes)
+
+    def test_title_does_not_change_from_day_to_day(self):
+        """見出しが変わるたびに Issue にコメント（メール）が付く。日数は本文だけに入れる"""
+        a, _ = self.check([refresh_run("2026-12-01T15:12:59Z")], datetime(2027, 1, 11, 12, 23, tzinfo=timezone.utc))
+        b, _ = self.check([refresh_run("2026-12-01T15:12:59Z")], datetime(2027, 1, 20, 12, 23, tzinfo=timezone.utc))
+        self.assertEqual(a.fingerprint, b.fingerprint)
+        self.assertNotEqual(a.problems[0][1], b.problems[0][1])
+
+    def test_limit_fits_the_twice_a_month_schedule_and_the_60_day_life(self):
+        """1回抜けただけ（間は最長31日＋遅れ）では知らせず、知らせてから切れる（約60日）まで2週間以上残る"""
+        self.assertGreater(hc.TOKEN_REFRESH_MAX_DAYS, 32)
+        self.assertLessEqual(hc.TOKEN_REFRESH_MAX_DAYS, 60 - 14)
+
+
+def post(pid, at, status="pending", **extra):
+    return dict({"id": pid, "at": at, "post_type": "reel", "video_url": "https://x/v.mp4", "image_url": "https://x/c.jpg",
+                 "caption_file": "assets/instagram/cm/reel11-xmas-v10-caption.txt", "status": status}, **extra)
+
+
+class InstagramQueueTests(unittest.TestCase):
+    """予約投稿の一覧に、出なかった・出せなかったものが無いか（2026-12-29）。
+    stale は成功扱い、failed は次の成功した実行で隠れるので、Actions の失敗の検査では見えない"""
+
+    NOW = datetime(2026, 12, 29, 12, 23, tzinfo=timezone.utc)        # 12/29 21:23 JST
+
+    def check(self, posts, now=None, raw=None):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "queue.json"
+            path.write_text(raw if raw is not None else json.dumps({"posts": posts, "kick": "x"}, ensure_ascii=False),
+                            encoding="utf-8")
+            res = hc.Result()
+            hc.check_instagram_queue(res, path=path, now=now or self.NOW)
+        return res
+
+    def test_all_fine(self):
+        res = self.check([post("a", "2026-12-25T18:00:00+09:00", "posted", media_id="1"),
+                          post("b", "2026-12-26T18:00:00+09:00", "canceled"),
+                          post("c", "2026-12-29T20:00:00+09:00"),              # 1時間23分前。まだ待つ
+                          post("d", "2027-01-05T18:00:00+09:00")])            # これから
+        self.assertEqual(res.problems, [])
+        self.assertEqual(res.notes, [])
+        self.assertTrue(any("出なかった・出せなかった投稿はありません" in x and "2 件" in x for x in res.ok), res.ok)
+
+    def test_failed_is_reported(self):
+        res = self.check([post("reel-x", "2026-12-27T18:00:00+09:00", "failed", note="[ERROR] 投稿 -> 400: code=190 @someone `x`")])
+        self.assertEqual(len(res.problems), 1)
+        title, detail = res.problems[0]
+        self.assertIn("「reel-x」（12/27 18:00）が失敗しています", title)
+        self.assertIn("`[ERROR] 投稿 -> 400: code=190 @someone 'x'`", detail)   # 記録はコードの形で写す（@ で人を呼ばない）
+        self.assertIn("ALLOK", detail)
+        self.assertEqual(res.ok, [])
+
+    def test_stale_is_reported_and_says_it_will_not_be_posted_again(self):
+        res = self.check([post("reel-y", "2026-12-28T18:00:00+09:00", "stale", note="6時間以上たっていたので出さなかった")])
+        self.assertEqual(len(res.problems), 1)
+        title, detail = res.problems[0]
+        self.assertIn("「reel-y」（12/28 18:00）は、出ないまま止まっています", title)
+        self.assertIn("知らせるだけで、出し直しません", detail)
+        self.assertIn("ALLOK", detail)
+        self.assertIn("canceled", detail)
+
+    def test_pending_two_hours_past_its_time_is_reported(self):
+        at = "2026-12-29T18:00:00+09:00"
+        before = self.check([post("p", at)], now=datetime(2026, 12, 29, 10, 59, tzinfo=timezone.utc))    # 19:59 JST
+        self.assertEqual(before.problems, [])
+        after = self.check([post("p", at)], now=datetime(2026, 12, 29, 11, 0, tzinfo=timezone.utc))      # 20:00 JST
+        self.assertEqual(len(after.problems), 1)
+        title, detail = after.problems[0]
+        self.assertIn("「p」（12/29 18:00）が、時刻を過ぎても出ていません", title)
+        self.assertIn("pending", detail)
+        self.assertIn("kick", detail)
+
+    def test_posting_stuck_past_its_time_is_reported(self):
+        res = self.check([post("s", "2026-12-29T18:00:00+09:00", "posting", started_at="2026-12-29T18:03+09:00")])
+        self.assertEqual(len(res.problems), 1)
+        title, detail = res.problems[0]
+        self.assertIn("時刻を過ぎても出ていません", title)
+        self.assertIn("posting", detail)
+        self.assertIn("二重に出さない", detail)
+
+    def test_rows_older_than_14_days_are_left_alone(self):
+        old = [post("f", "2026-12-15T18:00:00+09:00", "failed"), post("s", "2026-12-14T18:00:00+09:00", "stale"),
+               post("p", "2026-12-01T18:00:00+09:00"), post("q", "2026-12-01T18:00:00+09:00", "posting")]
+        res = self.check(old)                                   # 12/29 21:23 JST から見て 14日より前
+        self.assertEqual(res.problems, [])
+        self.assertTrue(res.ok)
+        edge = self.check([post("f", "2026-12-15T21:23:00+09:00", "failed")])       # ちょうど14日前は、まだ見る
+        self.assertEqual(len(edge.problems), 1)
+
+    def test_times_are_compared_with_their_time_zones(self):
+        """同じ瞬間を別の書き方（UTC・タイムゾーンなし＝日本時間として読む）で書いても、結果は同じ"""
+        now = datetime(2026, 12, 29, 11, 30, tzinfo=timezone.utc)                    # 20:30 JST
+        for at in ("2026-12-29T18:00:00+09:00", "2026-12-29T09:00:00+00:00", "2026-12-29T18:00:00"):
+            res = self.check([post("p", at)], now=now)
+            self.assertEqual(len(res.problems), 1, at)
+            self.assertIn("（12/29 18:00）", res.problems[0][0], at)
+        res = self.check([post("p", "2026-12-29T18:00:00+00:00")], now=now)          # UTC の 18:00 は、まだ来ていない
+        self.assertEqual(res.problems, [])
+
+    def test_titles_do_not_change_from_day_to_day(self):
+        """見出しが変わるたびに Issue にコメント（メール）が付く。何時間たったかは本文だけに入れる"""
+        posts = [post("f", "2026-12-27T18:00:00+09:00", "failed"), post("p", "2026-12-28T18:00:00+09:00")]
+        a = self.check(posts)
+        b = self.check(posts, now=self.NOW + timedelta(days=1))
+        self.assertEqual(len(a.problems), 2)
+        self.assertEqual(a.fingerprint, b.fingerprint)
+
+    def test_unreadable_file_is_a_note_not_a_crash(self):
+        res = hc.Result()
+        hc.check_instagram_queue(res, path=Path(tempfile.gettempdir()) / "no-such-queue-file.json", now=self.NOW)
+        self.assertEqual((res.problems, res.ok), ([], []))
+        self.assertTrue(any("読めませんでした" in n for n in res.notes))
+        for raw in ("{ こわれた", "[]", '{"posts": "x"}', '{"kick": "x"}'):
+            res = self.check([], raw=raw)
+            self.assertEqual((res.problems, res.ok), ([], []), raw)
+            self.assertTrue(any("読めませんでした" in n for n in res.notes), raw)
+
+    def test_unreadable_row_is_noted_and_the_rest_is_still_checked(self):
+        res = self.check([post("bad", "あした"), {"id": "noat", "status": "failed"}, "x",
+                          post("f", "2026-12-27T18:00:00+09:00", "failed")])
+        self.assertEqual(len(res.problems), 1)
+        self.assertTrue(any("bad" in n and "noat" in n for n in res.notes), res.notes)
+
+    def test_follows_what_post_scheduled_writes(self):
+        """状態の書き方は scripts/post_scheduled.py に合わせる。あちらが書いた一覧を、そのまま読んで拾えること"""
+        self.assertEqual(ps.STALE, timedelta(hours=hc.QUEUE_STALE_HOURS))
+        # 時刻から6時間以上たった pending を、post_scheduled が「出さない」にしたもの
+        q = {"posts": [post("late", "2026-12-28T18:00:00+09:00")]}
+        item, stale = ps.pick(q, datetime(2026, 12, 29, 1, 0, tzinfo=ps.JST))
+        self.assertIsNone(item)
+        res = self.check(q["posts"])
+        self.assertEqual(len(res.problems), 1)
+        self.assertIn("出ないまま止まっています", res.problems[0][0])
+        self.assertIn("6時間以上たっていた", res.problems[0][1])                     # post_scheduled が残した記録
+        # 投稿に失敗したもの
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "q.json"
+            ps.save(str(path), {"posts": [post("ng", "2026-12-29T18:00:00+09:00")]})
+            with mock.patch.object(ps, "post", return_value=(1, "[ERROR] code=190")), mock.patch.object(ps, "commit"):
+                self.assertEqual(ps.main(["--queue", str(path), "--now", "2026-12-29T18:03:00+09:00"]), 1)
+            res = hc.Result()
+            hc.check_instagram_queue(res, path=path, now=self.NOW)
+        self.assertEqual(len(res.problems), 1)
+        self.assertIn("失敗しています", res.problems[0][0])
+        self.assertIn("code=190", res.problems[0][1])
+
+    def test_every_row_of_the_real_queue_can_be_read(self):
+        """本物の一覧の行を、全部読めること（失敗した投稿があっても CI を赤くしないよう、読めたかどうかだけ見る）"""
+        res = hc.Result()
+        hc.check_instagram_queue(res, now=self.NOW)
+        self.assertEqual([n for n in res.notes if "読め" in n], [])
+
+
+class RunChecksTests(unittest.TestCase):
+    def test_new_checks_are_part_of_the_daily_run(self):
+        gh = FakeGitHub(runs=[run("CI", "success", "2026-09-07T00:00:00Z")],
+                        refresh_runs=[refresh_run("2026-09-01T00:13:00Z")])
+        with mock.patch.object(hc, "check_instagram_queue") as queue:
+            res = hc.run_checks(gh, "", skip_urls=True, now=NOW)
+        queue.assert_called_once_with(res, now=NOW)
+        self.assertEqual(res.problems, [])
+        self.assertTrue(any("トークンの延長" in x for x in res.ok), res.ok)
+
+    def test_token_refresh_api_failure_does_not_stop_the_other_checks(self):
+        class Broken(FakeGitHub):
+            def get(self, path, **params):
+                if path.endswith(f"/{hc.TOKEN_REFRESH_WORKFLOW}/runs"):
+                    raise hc.requests.ConnectionError()
+                return super().get(path, **params)
+
+        with mock.patch.object(hc, "check_instagram_queue"):
+            res = hc.run_checks(Broken(workflows=[{"name": "B", "state": "disabled_inactivity"}]), "", skip_urls=True, now=NOW)
+        self.assertEqual(len(res.problems), 1)                      # ほかの検査の結果は残る
+        self.assertTrue(any("読めませんでした" in n for n in res.notes))
 
 
 class IssueSyncTests(unittest.TestCase):
