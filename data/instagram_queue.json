@@ -157,14 +157,30 @@
       "posted_at": "2026-12-19T18:22+09:00"
     },
     {
-      "id": "reel26-how-v1",
-      "at": "2027-01-29T18:00:00+09:00",
+      "id": "reel32-eve-v2",
+      "at": "2026-12-24T18:00:00+09:00",
       "post_type": "reel",
-      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel26-how-v1.mp4",
-      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/877f949654578a75ddf13d0d08f02c6c29becf36/assets/instagram/cm/reel26-how-cover.jpg",
-      "caption_file": "assets/instagram/cm/reel26-how-caption.txt",
-      "approved": "2026-12-21 動画（v1）・表紙（動画の 1.2 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」 ／ 2026-12-24 運営者「ALLOK」で、日時を 1/29（金）18:00 に移した（12/25 はクリスマスのリールを出すため）",
-      "status": "pending"
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel32-eve-v2.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/575678e026540fec8e5d3442cc38dd9dd7c4108f/assets/instagram/cm/reel32-eve-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel32-eve-caption.txt",
+      "approved": "2026-12-24 動画（v2）・表紙（動画の 3.6 秒のコマ）・キャプション全文・日時 12/24（木）18:00 を一式で見せ、運営者「ALLOK」",
+      "status": "posted",
+      "started_at": "2026-12-24T18:26+09:00",
+      "media_id": "17894463201689744",
+      "posted_at": "2026-12-24T18:27+09:00"
+    },
+    {
+      "id": "reel33-xmas-v2",
+      "at": "2026-12-25T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel33-xmas-v2.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/575678e026540fec8e5d3442cc38dd9dd7c4108f/assets/instagram/cm/reel33-xmas-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel33-xmas-caption.txt",
+      "approved": "2026-12-24 動画（v2）・表紙（動画の 3.0 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」",
+      "status": "posted",
+      "started_at": "2026-12-25T18:22+09:00",
+      "media_id": "18141623957505332",
+      "posted_at": "2026-12-25T18:22+09:00"
     },
     {
       "id": "reel27-newyear-v2",
@@ -198,49 +214,13 @@
     },
     {
       "id": "reel30-snow-v2",
-      "at": "2027-01-15T18:00:00+09:00",
+      "at": "2027-01-10T18:00:00+09:00",
       "post_type": "reel",
       "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel30-snow-v2.mp4",
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/2d7acbf1aa1bc40eae3719163a013a366795c322/assets/instagram/cm/reel30-snow-cover.jpg",
       "caption_file": "assets/instagram/cm/reel30-snow-caption.txt",
-      "approved": "2026-12-21 動画（v2）・表紙（動画の 7.4 秒のコマ）・キャプション全文・日時 1/15（金）18:00 を一式で見せ、運営者「ALLOK」",
+      "approved": "2026-12-21 動画（v2）・表紙（動画の 7.4 秒のコマ）・キャプション全文・日時 1/15（金）18:00 を一式で見せ、運営者「ALLOK」。2026-12-28 日時を 01-15 から 01-10 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
       "status": "pending"
-    },
-    {
-      "id": "reel28-pita-v2",
-      "at": "2027-01-22T18:00:00+09:00",
-      "post_type": "reel",
-      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel28-pita-v2.mp4",
-      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/2d7acbf1aa1bc40eae3719163a013a366795c322/assets/instagram/cm/reel28-pita-cover.jpg",
-      "caption_file": "assets/instagram/cm/reel28-pita-caption.txt",
-      "approved": "2026-12-21 動画（v2）・表紙（動画の 2.3 秒のコマ）・キャプション全文・日時 1/22（金）18:00 を一式で見せ、運営者「ALLOK」",
-      "status": "pending"
-    },
-    {
-      "id": "reel32-eve-v2",
-      "at": "2026-12-24T18:00:00+09:00",
-      "post_type": "reel",
-      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel32-eve-v2.mp4",
-      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/575678e026540fec8e5d3442cc38dd9dd7c4108f/assets/instagram/cm/reel32-eve-cover.jpg",
-      "caption_file": "assets/instagram/cm/reel32-eve-caption.txt",
-      "approved": "2026-12-24 動画（v2）・表紙（動画の 3.6 秒のコマ）・キャプション全文・日時 12/24（木）18:00 を一式で見せ、運営者「ALLOK」",
-      "status": "posted",
-      "started_at": "2026-12-24T18:26+09:00",
-      "media_id": "17894463201689744",
-      "posted_at": "2026-12-24T18:27+09:00"
-    },
-    {
-      "id": "reel33-xmas-v2",
-      "at": "2026-12-25T18:00:00+09:00",
-      "post_type": "reel",
-      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel33-xmas-v2.mp4",
-      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/575678e026540fec8e5d3442cc38dd9dd7c4108f/assets/instagram/cm/reel33-xmas-cover.jpg",
-      "caption_file": "assets/instagram/cm/reel33-xmas-caption.txt",
-      "approved": "2026-12-24 動画（v2）・表紙（動画の 3.0 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」",
-      "status": "posted",
-      "started_at": "2026-12-25T18:22+09:00",
-      "media_id": "18141623957505332",
-      "posted_at": "2026-12-25T18:22+09:00"
     },
     {
       "id": "reel31-cast-aruaru-v1",
@@ -253,61 +233,81 @@
       "status": "pending"
     },
     {
+      "id": "reel28-pita-v2",
+      "at": "2027-01-15T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel28-pita-v2.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/2d7acbf1aa1bc40eae3719163a013a366795c322/assets/instagram/cm/reel28-pita-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel28-pita-caption.txt",
+      "approved": "2026-12-21 動画（v2）・表紙（動画の 2.3 秒のコマ）・キャプション全文・日時 1/22（金）18:00 を一式で見せ、運営者「ALLOK」。2026-12-28 日時を 01-22 から 01-15 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
+      "status": "pending"
+    },
+    {
       "id": "cast-intro-1",
-      "at": "2027-01-19T18:00:00+09:00",
+      "at": "2027-01-17T18:00:00+09:00",
       "post_type": "carousel",
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-01.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-02.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-03.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-04.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-05.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-06.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-07.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-08.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast1-09.jpg",
       "caption_file": "assets/instagram/cast/cast1-caption.txt",
-      "approved": "2026-12-24 画像9枚・キャプション全文・日時 1/19（火）18:00 を見せ、運営者「1/12、1/19、1/26の分もALLOK」",
+      "approved": "2026-12-24 画像9枚・キャプション全文・日時 1/19（火）18:00 を見せ、運営者「1/12、1/19、1/26の分もALLOK」。2026-12-28 日時を 01-19 から 01-17 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
       "status": "pending"
     },
     {
-      "id": "cast-intro-2",
-      "at": "2027-01-26T18:00:00+09:00",
-      "post_type": "carousel",
-      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-01.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-02.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-03.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-04.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-05.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-06.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-07.jpg",
-      "caption_file": "assets/instagram/cast/cast2-caption.txt",
-      "approved": "2026-12-24 画像7枚・キャプション全文・日時 1/26（火）18:00 を見せ、運営者「1/12、1/19、1/26の分もALLOK」",
-      "status": "pending"
-    },
-    {
-      "id": "reel34-race-v1",
-      "at": "2027-02-02T18:00:00+09:00",
+      "id": "reel26-how-v1",
+      "at": "2027-01-19T18:00:00+09:00",
       "post_type": "reel",
-      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel34-race-v1.mp4",
-      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/092d1f824b0f9d3bf0c0a7509519cae5dfa55018/assets/instagram/cm/reel34-race-cover.jpg",
-      "caption_file": "assets/instagram/cm/reel34-race-caption.txt",
-      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 3.3 秒のコマ）・キャプション・日時 2/2（火）18:00 を見せ、運営者「それ以外はALLOK」",
-      "status": "pending"
-    },
-    {
-      "id": "reel35-nap-v1",
-      "at": "2027-02-05T18:00:00+09:00",
-      "post_type": "reel",
-      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel35-nap-v1.mp4",
-      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/092d1f824b0f9d3bf0c0a7509519cae5dfa55018/assets/instagram/cm/reel35-nap-cover.jpg",
-      "caption_file": "assets/instagram/cm/reel35-nap-caption.txt",
-      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 5.6 秒のコマ）・キャプション・日時 2/5（金）18:00 を見せ、運営者「それ以外はALLOK」",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel26-how-v1.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/877f949654578a75ddf13d0d08f02c6c29becf36/assets/instagram/cm/reel26-how-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel26-how-caption.txt",
+      "approved": "2026-12-21 動画（v1）・表紙（動画の 1.2 秒のコマ）・キャプション全文・日時 12/25（金）18:00 を一式で見せ、運営者「ALLOK」 ／ 2026-12-24 運営者「ALLOK」で、日時を 1/29（金）18:00 に移した（12/25 はクリスマスのリールを出すため）。2026-12-28 日時を 01-29 から 01-19 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
       "status": "pending"
     },
     {
       "id": "reel36-board-v1",
-      "at": "2027-02-09T18:00:00+09:00",
+      "at": "2027-01-22T18:00:00+09:00",
       "post_type": "reel",
       "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel36-board-v1.mp4",
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/092d1f824b0f9d3bf0c0a7509519cae5dfa55018/assets/instagram/cm/reel36-board-cover.jpg",
       "caption_file": "assets/instagram/cm/reel36-board-caption.txt",
-      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 3.7 秒のコマ）・キャプション・日時 2/9（火）18:00 を見せ、運営者「それ以外はALLOK」",
+      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 3.7 秒のコマ）・キャプション・日時 2/9（火）18:00 を見せ、運営者「それ以外はALLOK」。2026-12-28 日時を 02-09 から 01-22 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
+      "status": "pending"
+    },
+    {
+      "id": "cast-intro-2",
+      "at": "2027-01-24T18:00:00+09:00",
+      "post_type": "carousel",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-01.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-02.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-03.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-04.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-05.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-06.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/6aef5f42786856bbfd2ecabfcf85f5f563185bd2/assets/instagram/cast/cast2-07.jpg",
+      "caption_file": "assets/instagram/cast/cast2-caption.txt",
+      "approved": "2026-12-24 画像7枚・キャプション全文・日時 1/26（火）18:00 を見せ、運営者「1/12、1/19、1/26の分もALLOK」。2026-12-28 日時を 01-26 から 01-24 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
+      "status": "pending"
+    },
+    {
+      "id": "reel34-race-v1",
+      "at": "2027-01-26T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel34-race-v1.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/092d1f824b0f9d3bf0c0a7509519cae5dfa55018/assets/instagram/cm/reel34-race-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel34-race-caption.txt",
+      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 3.3 秒のコマ）・キャプション・日時 2/2（火）18:00 を見せ、運営者「それ以外はALLOK」。2026-12-28 日時を 02-02 から 01-26 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
+      "status": "pending"
+    },
+    {
+      "id": "reel35-nap-v1",
+      "at": "2027-01-29T18:00:00+09:00",
+      "post_type": "reel",
+      "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel35-nap-v1.mp4",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/092d1f824b0f9d3bf0c0a7509519cae5dfa55018/assets/instagram/cm/reel35-nap-cover.jpg",
+      "caption_file": "assets/instagram/cm/reel35-nap-caption.txt",
+      "approved": "2026-12-24 動画（直した v1）・表紙（動画の 5.6 秒のコマ）・キャプション・日時 2/5（金）18:00 を見せ、運営者「それ以外はALLOK」。2026-12-28 日時を 02-05 から 01-29 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
       "status": "pending"
     },
     {
       "id": "reel37-gogen-v2",
-      "at": "2027-02-12T18:00:00+09:00",
+      "at": "2027-01-31T18:00:00+09:00",
       "post_type": "reel",
       "video_url": "https://nu-roomradar.github.io/nust-room-search/assets/instagram/cm/reel37-gogen-v2.mp4",
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/541ecacf7a05e83b8cd720549f1dc856ee2363e3/assets/instagram/cm/reel37-gogen-cover.jpg",
       "caption_file": "assets/instagram/cm/reel37-gogen-caption.txt",
-      "approved": "2026-12-24 動画（v2・2問目をさらにむずかしく）・表紙（動画の 1.2 秒のコマ）・キャプション・日時 2/12（金）18:00 を見せ、運営者「ALLOK」",
+      "approved": "2026-12-24 動画（v2・2問目をさらにむずかしく）・表紙（動画の 1.2 秒のコマ）・キャプション・日時 2/12（金）18:00 を見せ、運営者「ALLOK」。2026-12-28 日時を 02-12 から 01-31 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）",
       "status": "pending"
     }
   ],
