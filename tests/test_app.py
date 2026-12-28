@@ -1018,7 +1018,7 @@ class SeasonThemeTests(unittest.TestCase):
     def test_newyear_words_change_at_midnight_on_new_years_day(self):
         """年内は「よいお年を！」、年が明けたら「明けましておめでとう！」。干支は 12月のうちから次の年のもの"""
         dec, jan = self.at(12, 30), self.at(1, 1)
-        self.assertEqual(rr.newyear_words(dec), {"greet": "よいお年を！", "line": "今年も、ありがとうございました。"})
+        self.assertEqual(rr.newyear_words(dec), {"greet": "よいお年を！", "line": "今年一年、ありがとうございました。"})
         self.assertEqual(rr.newyear_words(jan), {"greet": "明けましておめでとう！", "line": "よい一年になりますように。"})
         for words in (rr.newyear_words(dec), rr.newyear_words(jan)):          # あいさつだけ。先の約束に読める言い方はしない（2026-12-29）
             for bad in ("来年も", "空きコマはここで", "続け", "予約", "確保"):
@@ -1034,7 +1034,7 @@ class SeasonThemeTests(unittest.TestCase):
         with mock.patch.object(rr.datetime, "datetime", Dec30):
             html = self.client.get("/").get_data(as_text=True)
         self.assertIn('class="theme-newyear"', html)
-        self.assertIn("よいお年を！ <b>今年も、ありがとうございました。</b>", html)
+        self.assertIn("よいお年を！ <b>今年一年、ありがとうございました。</b>", html)
         self.assertNotIn("空きコマはここで", html)
         self.assertNotIn("明けましておめでとう", html)                          # 年内に新年のあいさつは出さない
         self.assertIn('data-newyear="よいお年を！"', html)                     # 切り替えたときの言葉
