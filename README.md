@@ -49,15 +49,15 @@
 │   ├── export_classes.py           # 原本 → 授業の生データ一覧 CSV
 │   ├── refresh_ig_token.py         # Instagramトークンを60日延長して Secret を更新
 │   ├── inspect_timetable.py        # 原本ファイルの構造を確認する道具
-│   └── ops_healthcheck.py          # 運用ヘルスチェック（本番URL・Actions・トークン → Issue）
+│   └── ops_healthcheck.py          # 運用ヘルスチェック（本番URL・Actions・トークン・予約投稿 → Issue）
 │
 ├── tests/                      # 運用スクリプト・hook・アプリの単体テスト（CI で実行）
 ├── .claude/                    # Claude Code 用の設定（必須表記を守る hook / permissions / 手順書 skills）
 │
 └── .github/workflows/
     ├── ci.yml                  # push / PR で構文チェックとテスト
-    ├── ops-healthcheck.yml     # 毎週月曜 運用ヘルスチェック（異常なら Issue、復旧で自動クローズ）
-    ├── ig-token-refresh.yml    # 毎月1日 Instagramトークンを60日延長して Secret を更新
+    ├── ops-healthcheck.yml     # 毎日 運用ヘルスチェック（異常なら Issue、復旧で自動クローズ）
+    ├── ig-token-refresh.yml    # 毎月1日・15日 Instagramトークンを60日延長して Secret を更新
     ├── instagram-post.yml      # 手動トリガーで投稿（feed / story 選択・同時ストーリー可）
     ├── ga4-weekly.yml          # 毎週月曜 GA4 の利用状況を data/ga4_weekly.md に記録
     └── render-deploy.yml       # 検索アプリを授業のない時間にだけ Render に反映（2時間おきに判定）
@@ -70,7 +70,7 @@
 - ポスターは `python scripts/make_poster.py --print-files` で再生成できます（A4縦・約392dpi、PDF/PPTX同時出力）。
 - Claude Code on the web では `.claude/hooks/session-start.sh` がセッション開始時に依存パッケージを自動インストールします。
 - テストは `python -m unittest discover -s tests -v`（`pip install -r requirements.txt -r requirements-dev.txt` が必要）。push / PR ごとに CI が同じものを回します。
-- 運用ヘルスチェックは毎週月曜 09:00 JST に動き、本番 URL の応答と必須表記・Actions の失敗・Instagram トークンの有効性を検査します。異常があると「【運用ヘルスチェック】異常を検知しました」という Issue が開き、復旧すると自動で閉じます。
+- 運用ヘルスチェックは毎日1回（設定は 21:23 JST）動き、本番 URL の応答と必須表記・Actions の失敗・Instagram トークンの有効性と延長の間隔・Instagram の予約投稿が出たかを検査します。異常があると「【運用ヘルスチェック】異常を検知しました」という Issue が開き、復旧すると自動で閉じます。
 - Instagram 投稿・ポスター生成・画面検証の手順書は `.claude/skills/` にあります（Claude Code から `/instagram-post` `/make-poster` `/verify-ui`）。
 - 引き継ぎ・定期作業・障害対応は `docs/OPERATIONS.md`（運営ハンドブック）にまとめています。
 - 時間割の入れ替え（年1回）は `python scripts/build_schedule_db.py --report` で差分を確認してから `--replace`。既定では本番 DB を上書きしません。

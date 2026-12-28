@@ -12,6 +12,9 @@ Issue として届くようにする。LLM は使わない（決定論的・無�
   3. 直近 N 日の GitHub Actions 実行に失敗がないか
   4. GitHub に自動無効化されたワークフローがないか（public リポジトリは60日間活動が無いと止まる）
   5. IG_ACCESS_TOKEN が有効か（設定されている場合のみ。失効なら再発行を促す）
+  6. Instagram のトークンの延長（ig-token-refresh.yml）が、最後に成功してから何日たったか（40日を超えたら知らせる。2026-12-29）
+  7. Instagram の予約投稿（data/instagram_queue.json）に、出なかった・出せなかったものが無いか（2026-12-29）
+     知らせるだけで、出し直しはしない（出し直すと日時が変わるので、運営者の ALLOK が要る）
 
 結果の扱い:
   問題あり → 固定タイトルの Issue を作成（既にあれば本文を更新。検知内容が変わった時だけコメントも付ける）
@@ -21,7 +24,7 @@ Issue として届くようにする。LLM は使わない（決定論的・無�
 使い方:
   python scripts/ops_healthcheck.py --dry-run           # 結果を表示するだけ（Issue に触らない）
   python scripts/ops_healthcheck.py --dry-run --skip-urls  # 外部URLを叩かない（ローカル動作確認用）
-  python scripts/ops_healthcheck.py                     # 本番（Actions から週1回）
+  python scripts/ops_healthcheck.py                     # 本番（Actions から毎日1回。2026-12-29 までは週1回）
 環境変数: GITHUB_TOKEN, GITHUB_REPOSITORY（Actions が自動で渡す）, IG_ACCESS_TOKEN（任意）
 
 注意: このワークフロー自身も60日ルールで止まりうる。止まると自分では検知できないので、
@@ -29,6 +32,7 @@ Issue として届くようにする。LLM は使わない（決定論的・無�
 """
 import argparse
 import hashlib
+import json
 import os
 import sys
 import time
@@ -52,6 +56,19 @@ IG_HOSTS = ["https://graph.instagram.com", "https://graph.facebook.com"]
 IG_API_VERSION = "v21.0"
 USER_AGENT = "roomradar-ops-healthcheck"
 FAILED_CONCLUSIONS = {"failure", "timed_out", "startup_failure"}
+JST = render_deploy.JST
+
+# Instagram の予約投稿の一覧（scripts/post_scheduled.py が読み書きする。状態の書き方はそちらに合わせる）
+QUEUE_FILE = "data/instagram_queue.json"
+QUEUE_LOOKBACK_DAYS = 14                # 予約時刻がこれより古い行は見ない（古い行でいつまでも知らせ続けないため）
+QUEUE_OVERDUE = timedelta(hours=2)      # 予約時刻をこれだけ過ぎても pending／posting のままなら知らせる
+QUEUE_STALE_HOURS = 6                   # scripts/post_scheduled.py の STALE と同じ数（知らせの文に出す。テストが突き合わせる）
+QUEUE_HOWTO = "手順は docs/OPERATIONS.md の 3.「ヘルスチェックが知らせること」。"
+
+# Instagram のトークンの延長。月2回（1日・15日）動くので、1回抜けても間は最長31日。2回続けて抜けると 40 日を超える。
+# トークンは延長から約60日で切れるので、知らせてから20日ほど残る
+TOKEN_REFRESH_WORKFLOW = "ig-token-refresh.yml"
+TOKEN_REFRESH_MAX_DAYS = 40
 
 
 @dataclass
@@ -225,7 +242,7 @@ def check_recent_runs(res, gh, days=RUN_LOOKBACK_DAYS, now=None, known_paths=_UN
         done = [r for r in runs if r.get("status") == "completed" and r.get("conclusion")]
         if any(r.get("path") == RENDER_DEPLOY_PATH for r in runs):
             # 反映の判定は2時間おきに動き、授業中の実行は Deploy Hook を呼ばずに「成功」で終わる。
-            # それを最新として見ると、夜の反映の失敗が月曜の昼には隠れてしまうので、授業中に始まった実行は材料にしない
+            # それを最新として見ると、夜の反映の失敗が次に見るときには隠れてしまうので、授業中に始まった実行は材料にしない
             done = [r for r in done if not _started_in_class_hours(r)]
         if not done:
             continue                                    # まだ実行中のものしかない
@@ -297,6 +314,155 @@ def check_ig_token(res, token):
             return
         last = f"HTTP {r.status_code} code={code} {msg}".strip()
     res.problem("Instagram API に到達できません", last or "不明なエラー")
+
+
+def _parse_stamp(text):
+    """GitHub の時刻（2026-12-01T15:12:59Z）を、タイムゾーンつきで読む。読めなければ None"""
+    try:
+        return datetime.strptime(text or "", "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def check_token_refresh_age(res, gh, now=None, max_days=TOKEN_REFRESH_MAX_DAYS):
+    """トークンの延長が、最後に成功してから何日たったか（2026-12-29）。
+
+    check_ig_token は「いま使えるか」しか見ない。延長が赤くならずに止まっている（定時実行が届かない・
+    ワークフローが止められている）と、切れる日まで気づけないので、成功した実行の日付を読む。
+    GitHub の API を読めないときは異常にせず、読めなかったと補足に残す（落とさない）。
+    dry_run の手動実行（Secret を書き換えない）も「成功」として返ってくる。API では区別できないので、
+    手動のときはそう書き添える"""
+    now = now or datetime.now(timezone.utc)
+    label = "Instagram のトークンの延長"
+    try:
+        data = gh.get(f"/repos/{gh.repo}/actions/workflows/{TOKEN_REFRESH_WORKFLOW}/runs",
+                      per_page=20, status="success")
+        runs = list(data.get("workflow_runs") or [])
+    except (requests.RequestException, ValueError, AttributeError, TypeError) as e:
+        status = getattr(getattr(e, "response", None), "status_code", None)
+        why = type(e).__name__ + (f" HTTP {status}" if status else "")
+        res.notes.append(f"{label}: 成功した実行の記録を読めませんでした（{why}）。"
+                         "最後の成功から何日たったかは、今回は確かめられていません")
+        return
+
+    # updated_at は後から書き換わることがある（古い実行のログが消えるときなど）ので、始まった時刻で見る
+    done = [(when, r) for r in runs if isinstance(r, dict)
+            for when in [_parse_stamp(r.get("run_started_at")) or _parse_stamp(r.get("created_at"))] if when]
+    how = ("Actions の「Instagramトークンの自動更新」を開き、止められていないか・最新の実行のログを見てから、"
+           "Run workflow で手動実行してください（dry_run は付けない。dry_run は Secret を書き換えません）。"
+           "手順は docs/OPERATIONS.md 4.5。")
+    if not done:
+        res.problem(f"{label}が成功した記録がありません",
+                    f"{TOKEN_REFRESH_WORKFLOW} の成功した実行が、GitHub の記録に1件もありません。"
+                    f"トークンは延長から約60日で切れ、切れると自動では直せません。\n{how}")
+        return
+
+    when, latest = max(done, key=lambda x: x[0])
+    days = (now - when).total_seconds() / 86400
+    kind = {"schedule": "定時の実行", "workflow_dispatch": "手動の実行。dry_run だった場合、Secret は書き換わっていません"
+            }.get(latest.get("event"), str(latest.get("event") or "種類は不明"))
+    stamp = f"{when.astimezone(JST):%Y-%m-%d %H:%M}（{kind}）"
+    if days > max_days:
+        res.problem(f"{label}が、{max_days}日より長く成功していません",
+                    f"最後に成功したのは {stamp}で、{int(days)} 日あまり前です。"
+                    "トークンは延長から約60日で切れ、切れると自動では直せません（Meta for Developers で作り直し）。\n"
+                    f"{how}")
+    else:
+        res.ok.append(f"{label}: 最後の成功は {int(days)} 日前（{stamp}）。{max_days}日を超えたら知らせます")
+
+
+def _queue_at(text):
+    """予約時刻を、タイムゾーンつきで読む。一覧の決まりは +09:00 つきの ISO。付いていなければ日本時間として読む"""
+    at = datetime.fromisoformat(text)
+    return at if at.tzinfo else at.replace(tzinfo=JST)
+
+
+def _code(text, limit=200):
+    """一覧に残っている記録（note）を Issue に写すときの形。バッククォートで囲み、@ での呼び出しなどにならないようにする"""
+    text = " ".join(str(text or "").split()).replace("`", "'")[:limit]
+    return f"`{text}`" if text else "（記録なし）"
+
+
+def _queue_since(item, at, status):
+    """時刻を過ぎたかを数えはじめる時刻。pending は予約時刻から。posting は出しはじめた時刻（started_at）から
+    （定時実行が数時間遅れて拾い、いま出している最中の行を「止まった」と知らせないため。2026-12-29 点検の指摘）"""
+    if status == "posting":
+        try:
+            return max(at, _queue_at(item["started_at"]))
+        except (KeyError, TypeError, ValueError):
+            pass
+    return at
+
+
+def check_instagram_queue(res, path=None, now=None, lookback_days=QUEUE_LOOKBACK_DAYS, overdue=QUEUE_OVERDUE):
+    """予約投稿の一覧に、出なかった・出せなかったものが無いか（2026-12-29）。
+
+    予約投稿の実行は、出すものが無ければ成功で終わる。そのため failed は次の成功した実行で、
+    stale（時刻から長くたったので出さなかった）は最初から、Actions の失敗の検査（check_recent_runs）では見えない。
+    見るのは、この検査が動いている checkout の中のファイル（定時実行なら main）。
+    知らせるだけで、出し直しはしない。出し直すと日時が変わるので、運営者の ALLOK が要る"""
+    now = now or datetime.now(timezone.utc)
+    path = Path(path) if path else Path(__file__).resolve().parents[1] / QUEUE_FILE
+    label = "Instagram の予約投稿"
+    try:
+        posts = json.loads(path.read_text(encoding="utf-8"))["posts"]
+        if not isinstance(posts, list):
+            raise TypeError("posts が一覧の形ではない")
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        res.notes.append(f"{label}: 一覧（{QUEUE_FILE}）を読めませんでした（{type(e).__name__}）。"
+                         "出なかった投稿があるかは、今回は確かめられていません")
+        return
+
+    oldest = now - timedelta(days=lookback_days)
+    found, waiting, unreadable = 0, 0, []
+    for item in posts:
+        pid = str(item.get("id") or "?") if isinstance(item, dict) else "?"
+        try:
+            at = _queue_at(item["at"])
+        except (KeyError, TypeError, ValueError):
+            unreadable.append(pid)
+            continue
+        if at < oldest:
+            continue                                    # 古い行。もう知らせない
+        status = item.get("status")
+        name = f"{label}「{pid}」（{at.astimezone(JST):%m/%d %H:%M}）"
+        redo = ("この検査は知らせるだけで、出し直しません。出し直すと日時が変わるので、新しい日時を入れた一式に運営者の ALLOK が要ります。"
+                f"出さないと決めたら、その行の status を canceled にすると、この知らせは消えます。{QUEUE_HOWTO}")
+        # 見出しには、日によって変わる数（何時間たったか等）を入れない。見出しが変わるたびに Issue にコメントが付くため
+        if status == "failed":
+            found += 1
+            res.problem(f"{name}が失敗しています",
+                        f"一覧の状態が failed です。自動ではやり直しません。記録: {_code(item.get('note'))}\n"
+                        "Actions の「Instagram の予約投稿」のログで理由を見てください"
+                        "（code=190 ならトークンの失効。docs/OPERATIONS.md 4.5）。\n" + redo)
+        elif status == "stale":
+            found += 1
+            res.problem(f"{name}は、出ないまま止まっています",
+                        "予約時刻に出せないまま時間がたったので、出さずに止めてあります（状態は stale）。"
+                        f"記録: {_code(item.get('note'))}\n" + redo)
+        elif status in ("pending", "posting") and now - _queue_since(item, at, status) >= overdue:
+            found += 1
+            hours = int((now - at).total_seconds() // 3600)
+            if status == "pending":
+                detail = (f"予約時刻から約 {hours} 時間たちましたが、状態は pending のままです。"
+                          "予約投稿の実行が、まだ届いていない見込みです（定時実行は GitHub の都合で数時間おきになることがあります）。\n"
+                          f"予約時刻から{QUEUE_STALE_HOURS}時間以内なら、一覧の kick を書き換えて main に入れるとすぐ動いて出ます。"
+                          f"{QUEUE_STALE_HOURS}時間を過ぎると、次の実行で出さずに止まります（stale）。\n" + redo)
+            else:
+                detail = (f"予約時刻から約 {hours} 時間たちましたが、状態は posting のままです。"
+                          "出している途中で実行が止まった見込みです。二重に出さないため、自動ではやり直しません。\n"
+                          "Instagram のアプリで、この投稿が出ているかを確かめてください。"
+                          "出ていれば status を posted に、出ていなければ canceled にするか、ALLOK を取り直して入れ直します。"
+                          + QUEUE_HOWTO)
+            res.problem(f"{name}が、時刻を過ぎても出ていません", detail)
+        elif status == "pending":
+            waiting += 1
+
+    if unreadable:
+        res.notes.append(f"{label}: 予約時刻を読めない行があります（{'、'.join(unreadable)}）。その行は確かめられていません")
+    if not found:
+        res.ok.append(f"{label}: 予約時刻が直近{lookback_days}日のものに、出なかった・出せなかった投稿はありません"
+                      f"（これから出す予約 {waiting} 件）")
 
 
 # ---------------------------------------------------------------- report / issue
@@ -378,6 +544,8 @@ def run_checks(gh, ig_token, skip_urls=False, now=None):
     check_recent_runs(res, gh, now=now)
     check_disabled_workflows(res, gh)
     check_ig_token(res, ig_token)
+    check_token_refresh_age(res, gh, now=now)
+    check_instagram_queue(res, now=now)
     return res
 
 

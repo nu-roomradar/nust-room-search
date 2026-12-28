@@ -45,10 +45,10 @@
 - `pip install -r requirements.txt` が debian 製 blinker と衝突する場合は `--ignore-installed blinker` を付ける。
 - Playwright のブラウザは preinstall 済み（`/opt/pw-browsers/chromium`。フォルダ名の番号 `chromium-<番号>` は環境が作り直されると変わるので決め打ちにしない。スクリプトは `scripts/_browser.py` の `find_chrome()` で探す）。`playwright install` は不要。
 - ネットワークは Custom（既定のパッケージ類＋ `unsplash.com`・`*.unsplash.com`・`*.pexels.com`・`*.wikimedia.org`。2026-10-17 追加）。`cdn.jsdelivr.net` と Google Fonts は届かないので、JS は npm から取って同梱し、フォントはローカルのファイルを使う（`/make-video`）。
-- Instagram の長期アクセストークンは約60日で失効する。`ig-token-refresh.yml` が毎月1日に自動延長するので通常は人の作業は不要。投稿が急に失敗し出したらまず自動更新が止まっていないかを見る（`docs/OPERATIONS.md` 4.5）。
+- Instagram の長期アクセストークンは約60日で失効する。`ig-token-refresh.yml` が毎月1日と15日に自動延長するので（2026-12-29〜。それまでは1日だけ）通常は人の作業は不要。投稿が急に失敗し出したらまず自動更新が止まっていないかを見る（`docs/OPERATIONS.md` 4.5）。
 
 ## 運用の自動化
 
 - `.github/workflows/instagram-scheduled.yml` が10分ごとに `data/instagram_queue.json` を見て、運営者が「ALLOK」を出した予約の投稿を時刻が来たら出す（2026-11-29〜。チャットを開かなくても出る。一覧に入れてよいのは、動画・表紙・キャプション・日時の一式にまとめて「ALLOK」をもらったものだけ。手順は `/instagram-post` の手順F）。
-- `.github/workflows/ops-healthcheck.yml` が毎週月曜に本番URLの応答と必須表記・Actions の失敗・トークンの有効性を検査し、異常なら Issue を開く（復旧で自動クローズ）。`ci.yml` が push/PR で構文チェックと `tests/` を回す。
+- `.github/workflows/ops-healthcheck.yml` が毎日1回（2026-12-29〜。それまでは毎週月曜）、本番URLの応答と必須表記・Actions の失敗・トークンの有効性と延長の間隔・Instagram の予約投稿が出たか（`data/instagram_queue.json` の failed・stale・時刻を過ぎた pending）を検査し、異常なら Issue を開く（復旧で自動クローズ）。`ci.yml` が push/PR で構文チェックと `tests/` を回す。
 - public リポジトリは60日間コミットが無いと GitHub が schedule 実行（ヘルスチェック含む）を止める。止まると自分では検知できない。
