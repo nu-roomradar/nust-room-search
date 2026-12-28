@@ -445,6 +445,7 @@ html.ab-anim .ab-hero .ab-wrap > :nth-child(n+4) { animation-delay: 0.18s; }
 .ab-trial > div + div { border-top: 1px solid var(--ab-rule); }
 .ab-trial dt { padding-top: 0.22em; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ab-sub); }
 .ab-trial dd { margin: 0; font-size: 0.94rem; font-weight: 500; line-height: 1.85; color: var(--ink); }
+.ab-trial dd a { color: var(--ab-blue); font-weight: 700; text-underline-offset: 3px; }   /* 「これから」の行の Instagram へのリンク（2026-12-29） */
 /* 期間のうち、今日がどのあたりか（about.js が期間中だけ出す。飾り） */
 .ab-span { display: block; max-width: 420px; margin-top: 30px; padding-bottom: 2px; }
 .ab-span[hidden] { display: none; }

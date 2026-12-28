@@ -253,6 +253,10 @@
             <div class="empty-state">
                 <span class="icon">{% if 'halloween' in season_choices %}<span class="icon-season s-halloween">👻</span>{% endif %}{% if 'christmas' in season_choices %}<span class="icon-season s-christmas">🎁</span>{% endif %}{% if 'newyear' in season_choices %}<span class="icon-season s-newyear">🎍</span>{% endif %}<span class="icon-normal">🔍</span></span>
                 条件に合う空き教室はありませんでした。
+                {# 0室のときの一行（2026-12-29）。理由は決めつけない。狭い画面で「す。」だけが次の行に落ちないよう、まとまりで区切る #}
+                <span class="empty-hint"><span>休みの期間や行事の日は、</span><span>教室が使えないことがあります。</span></span>
+                {# 校舎をしぼっているときは、曜日・時限・コマ数はそのままで校舎だけ外す（行き先は校舎のタブの「すべて」と同じ） #}
+                {% if selected_building != 'all' %}{% for t in building_tabs if t.code == 'all' %}<a class="empty-all" href="{{ t.href }}">すべての校舎で見る</a>{% endfor %}{% endif %}
             </div>
             {% endif %}
 
