@@ -489,6 +489,15 @@ class InstagramQueueTests(unittest.TestCase):
         self.assertIn("posting", detail)
         self.assertIn("二重に出さない", detail)
 
+    def test_posting_that_started_late_is_not_reported_while_it_runs(self):
+        """定時実行が3時間遅れて拾い、いま出している最中（出しはじめて2分）の行は知らせない。出しはじめから2時間で知らせる"""
+        late = [post("s", "2026-12-29T18:00:00+09:00", "posting", started_at="2026-12-29T21:21+09:00")]
+        self.assertEqual(self.check(late).problems, [])                              # 見るのは 12/29 21:23 JST
+        stuck = [post("s", "2026-12-29T15:00:00+09:00", "posting", started_at="2026-12-29T19:00+09:00")]
+        self.assertEqual(len(self.check(stuck).problems), 1)
+        broken = [post("s", "2026-12-29T18:00:00+09:00", "posting", started_at="こわれた値")]
+        self.assertEqual(len(self.check(broken).problems), 1)                        # 読めなければ予約時刻から数える
+
     def test_rows_older_than_14_days_are_left_alone(self):
         old = [post("f", "2026-12-15T18:00:00+09:00", "failed"), post("s", "2026-12-14T18:00:00+09:00", "stale"),
                post("p", "2026-12-01T18:00:00+09:00"), post("q", "2026-12-01T18:00:00+09:00", "posting")]

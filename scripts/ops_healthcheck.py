@@ -383,6 +383,17 @@ def _code(text, limit=200):
     return f"`{text}`" if text else "（記録なし）"
 
 
+def _queue_since(item, at, status):
+    """時刻を過ぎたかを数えはじめる時刻。pending は予約時刻から。posting は出しはじめた時刻（started_at）から
+    （定時実行が数時間遅れて拾い、いま出している最中の行を「止まった」と知らせないため。2026-12-29 点検の指摘）"""
+    if status == "posting":
+        try:
+            return max(at, _queue_at(item["started_at"]))
+        except (KeyError, TypeError, ValueError):
+            pass
+    return at
+
+
 def check_instagram_queue(res, path=None, now=None, lookback_days=QUEUE_LOOKBACK_DAYS, overdue=QUEUE_OVERDUE):
     """予約投稿の一覧に、出なかった・出せなかったものが無いか（2026-12-29）。
 
@@ -429,7 +440,7 @@ def check_instagram_queue(res, path=None, now=None, lookback_days=QUEUE_LOOKBACK
             res.problem(f"{name}は、出ないまま止まっています",
                         "予約時刻に出せないまま時間がたったので、出さずに止めてあります（状態は stale）。"
                         f"記録: {_code(item.get('note'))}\n" + redo)
-        elif status in ("pending", "posting") and now - at >= overdue:
+        elif status in ("pending", "posting") and now - _queue_since(item, at, status) >= overdue:
             found += 1
             hours = int((now - at).total_seconds() // 3600)
             if status == "pending":
