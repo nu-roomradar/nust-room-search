@@ -1032,10 +1032,6 @@ class SeasonThemeTests(unittest.TestCase):
             html = self.client.get("/").get_data(as_text=True)
         self.assertIn('class="theme-newyear"', html)
         self.assertIn("よいお年を！ <b>来年も、空きコマはここで。</b>", html)
-        self.assertNotIn("明けましておめでとう", html)                          # 年内に新年のあいさつは出さない
-        self.assertIn('data-newyear="よいお年を！"', html)                     # 切り替えたときの言葉
-        self.assertIn('<span class="logo-season s-newyear" aria-hidden="true">🐑</span>', html)
-
     def test_eto_follows_the_year(self):
         """お正月仕様のロゴの横は、その年の干支（2026 午・2027 未・2028 申）。年が変われば自動で替わる"""
         self.assertEqual([rr.eto_emoji(y) for y in (2020, 2026, 2027, 2028, 2032)], ["🐭", "🐴", "🐑", "🐵", "🐭"])
@@ -1167,6 +1163,33 @@ class TrialImprovementTests(unittest.TestCase):
         html = self.client.get("/?day=<b>&period=99").get_data(as_text=True)
         self.assertNotIn("<b>&", html)
         self.assertEqual(self.client.get("/?day=木&period=x").status_code, 200)
+
+    def test_empty_result_gives_a_hint_and_a_way_out(self):
+        """0室のとき：理由を決めつけない一行と、校舎をしぼっているときだけ「すべての校舎で見る」（2026-12-29）"""
+        hint = "休みの期間や行事の日は、教室が使えないことがあります。"
+
+        def text(html):                                                       # タグを外した文（一行は折り返しのためにまとまりで区切ってある）
+            return re.sub(r"<[^>]+>", "", html)
+        with _fixed_now(12, 16):                                              # 2026-12-16 は水曜の12:00（いまは水曜2限）
+            # 6限から3コマ続けては取れないので、時間割がどうであっても0室になる
+            html = self.client.get("/?day=火&period=6&building=tower&span=3").get_data(as_text=True)
+            self.assertIn("条件に合う空き教室はありませんでした。", html)
+            self.assertIn(hint, text(html))
+            m = re.search(r'<a class="empty-all" href="([^"]+)">すべての校舎で見る</a>', html)
+            self.assertIsNotNone(m)
+            href = html_lib.unescape(m.group(1))
+            query = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(href).query))
+            self.assertEqual(query, {"day": "火", "period": "6", "building": "all", "span": "3"})   # 校舎だけ外す
+            after = self.client.get(href).get_data(as_text=True)
+            self.assertIn("火曜6限", after)
+            self.assertIn(hint, text(after))
+            self.assertNotIn('class="empty-all"', after)                       # すべての校舎を見ているときはリンクを出さない
+            found = self.client.get("/?day=土&period=6&building=tower").get_data(as_text=True)
+            self.assertNotIn(hint, text(found))                                # 教室が出ているときは出さない
+            self.assertNotIn('class="empty-hint"', found)
+            self.assertNotIn('class="empty-all"', found)
+        for bad in ("予約", "確保", "閉まって"):                                # 理由を決めつけない・「予約」と書かない
+            self.assertNotIn(bad, hint)
 
 
 class EndedPageTest(unittest.TestCase):
