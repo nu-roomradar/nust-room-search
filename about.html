@@ -35,7 +35,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/lp/lp.css?v=20261118">
 <!-- このページだけの見た目（読み物の組み）。共有の lp.css は変えず、後ろで上書きする -->
-<link rel="stylesheet" href="assets/lp/about.css?v=20261229">
+<link rel="stylesheet" href="assets/lp/about.css?v=20261118">
 <script>
 // js: JS が動く（JS が無いと動かない部品はこれが無いとき隠す）。
 // ab-anim: スクロールで出す動きの準備。動きを減らす設定でもないときだけ隠し、
@@ -105,7 +105,7 @@ try { var rrLang = localStorage.getItem('rr_lp_lang'); if (rrLang === 'en' || rr
     <dl class="ab-meta">
       <div><dt><span class="ja">運営</span><span class="en">Run by</span><span class="zh">运营</span></dt><dd><span class="ja"><span class="ab-nb">学生6人の</span><span class="ab-nb">チーム</span></span><span class="en">A team of six students</span><span class="zh">6名学生组成的团队</span></dd></div>
       <div><dt><span class="ja">対象</span><span class="en">Where</span><span class="zh">范围</span></dt><dd><span class="ja"><span class="ab-nb">駿河台キャンパスの</span><span class="ab-nb">2校舎</span></span><span class="en">Two buildings, Surugadai campus</span><span class="zh"><span class="ab-nb">骏河台校区的</span><span class="ab-nb">2栋教学楼</span></span></dd></div>
-      <div><dt><span class="ja">テスト運用</span><span class="en">Trial</span><span class="zh">试运营</span></dt><dd><span class="ab-mono ab-nb">2026.10.13–12.19</span><span class="ja"><span class="ab-nb">（終了）</span></span><span class="en"> <span class="ab-nb">(ended)</span></span><span class="zh"><span class="ab-nb">（已结束）</span></span></dd></div>
+      <div><dt><span class="ja">テスト運用</span><span class="en">Trial</span><span class="zh">试运营</span></dt><dd><span class="ab-mono ab-nb">2026.10.13–12.19</span></dd></div>
       <div><dt><span class="ja">利用</span><span class="en">Cost</span><span class="zh">费用</span></dt><dd><span class="ja">無料・登録不要</span><span class="en">Free, no sign-up</span><span class="zh">免费・无需注册</span></dd></div>
     </dl>
   </div>
@@ -495,11 +495,11 @@ try { var rrLang = localStorage.getItem('rr_lp_lang'); if (rrLang === 'en' || rr
   ════════════════════════════════════════════ -->
   <section class="ab-ch" id="trial" aria-labelledby="trial-h">
     <p class="ab-ch-label"><span class="ab-ch-no" aria-hidden="true">05</span><span class="ab-ch-name"><span class="ja">テスト運用と校舎</span><span class="en">The trial &amp; buildings</span><span class="zh">试运营与教学楼</span></span></p>
-    <h2 class="ab-h2" id="trial-h"><span class="ja"><span class="ab-nb">駿河台の<span class="ab-jnum">2</span>つの校舎で、</span><span class="ab-nb">テスト運用をしました。</span></span><span class="en">We ran the trial in two buildings at Surugadai.</span><span class="zh"><span class="ab-nb">在骏河台校区的</span><span class="ab-nb">两栋教学楼</span><span class="ab-nb">进行了试运营。</span></span></h2>
+    <h2 class="ab-h2" id="trial-h"><span class="ja"><span class="ab-nb">いまは、</span><span class="ab-nb">駿河台の<span class="ab-jnum">2</span>つの校舎で</span><span class="ab-nb">試しています。</span></span><span class="en">For now, we're trying it in two buildings at Surugadai.</span><span class="zh"><span class="ab-nb">目前在骏河台校区的</span><span class="ab-nb">两栋教学楼</span><span class="ab-nb">试运营。</span></span></h2>
 
     <dl class="ab-trial reveal">
       <div><dt><span class="ja">期間</span><span class="en">Period</span><span class="zh">期间</span></dt>
-        <dd><span class="ja"><span class="ab-nb">2026年10月13日〜</span><span class="ab-nb">12月19日（終了）</span></span><span class="en">Oct 13 – Dec 19, 2026 (ended)</span><span class="zh"><span class="ab-nb">2026年10月13日〜</span><span class="ab-nb">12月19日（已结束）</span></span>
+        <dd><span class="ja"><span class="ab-nb">2026年10月13日〜</span><span class="ab-nb">12月19日</span></span><span class="en">Oct 13 – Dec 19, 2026</span><span class="zh"><span class="ab-nb">2026年10月13日〜</span><span class="ab-nb">12月19日</span></span>
           <span class="ab-span" id="trialSpan" aria-hidden="true" hidden>
             <span class="ab-span-track"><span class="ab-span-fill" id="trialFill"></span><span class="ab-span-now" id="trialNow" hidden><span class="ab-span-now-l"><span class="ja">今日</span><span class="en">Today</span><span class="zh">今天</span></span></span></span>
             <span class="ab-span-ends"><span>10.13</span><span>12.19</span></span>
@@ -507,8 +507,6 @@ try { var rrLang = localStorage.getItem('rr_lp_lang'); if (rrLang === 'en' || rr
         </dd></div>
       <div><dt><span class="ja">対象</span><span class="en">Where</span><span class="zh">范围</span></dt>
         <dd><span class="ja">駿河台キャンパス（<span class="ab-nb">タワー・スコラ</span>／<span class="ab-nb">駿河台校舎1号館</span>）</span><span class="en">Surugadai campus (Tower Schola / Surugadai Building 1)</span><span class="zh">骏河台校区（<span class="ab-nb">Tower Schola</span>／<span class="ab-nb">骏河台校舍1号馆）</span></span></dd></div>
-      <div><dt><span class="ja">これから</span><span class="en">Next</span><span class="zh">今后</span></dt>
-        <dd><span class="ja">これからのことは、理工学部学生課と相談しているところです。決まったら、<a href="https://www.instagram.com/roomradar_nust/" target="_blank" rel="noopener">Instagram</a> でお知らせします。</span><span class="en">We are talking with the Student Affairs Office of the College of Science and Technology about what comes next. Once it is decided, we will announce it on <a href="https://www.instagram.com/roomradar_nust/" target="_blank" rel="noopener">Instagram</a>.</span><span class="zh">今后的安排，正在与理工学部学生课商量。决定后，将在 <a href="https://www.instagram.com/roomradar_nust/" target="_blank" rel="noopener">Instagram</a> 上<span class="ab-nb">通知大家。</span></span></dd></div>
       <div><dt><span class="ja">運営</span><span class="en">Run by</span><span class="zh">运营</span></dt>
         <dd class="ab-req"><span class="ja">本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。大学が公式に提供するサービスではありません。</span><span class="en">This service is developed and run by students as part of Nihon University's student project program and is currently in trial operation. It is not an official service provided by the university.</span><span class="zh">本服务是学生作为日本大学“自主创造项目”的一环开发和运营的、正在试运营中的服务，并非大学官方提供的服务。</span></dd></div>
       <div><dt><span class="ja">お願い</span><span class="en">Please</span><span class="zh">请注意</span></dt>
@@ -752,7 +750,7 @@ try { var rrLang = localStorage.getItem('rr_lp_lang'); if (rrLang === 'en' || rr
 
     <h3 class="ab-h3"><span class="ja">これまでの歩み</span><span class="en">The story so far</span><span class="zh">一路走来</span></h3>
     <ol class="ab-tl ab-vl reveal">
-      <li class="is-key"><span class="ab-vl-k"><span class="ab-vl-v">v2.11.3</span><time datetime="2026-12-29">2026.12.29</time></span><p><span class="ja"><span class="ab-nb">お正月のあいさつと、</span><span class="ab-nb">テスト運用のあとの</span><span class="ab-nb">案内を直しました</span></span><span class="en">Updated the New Year greeting and the notes for after the trial</span><span class="zh">修改了新年问候语和试运营结束后的说明</span></p></li>
+      <li class="is-key"><span class="ab-vl-k"><span class="ab-vl-v">v2.11.3</span><time datetime="2026-12-29">2026.12.29</time></span><p><span class="ja"><span class="ab-nb">0室のときの案内と、</span><span class="ab-nb">紹介ページの古い案内を</span><span class="ab-nb">直しました</span></span><span class="en">Added a note for when no rooms are free; updated outdated notes on the intro pages</span><span class="zh">新增无空教室时的提示，并更新了介绍页面的过期说明</span></p></li>
       <li class="is-z"><span class="ab-vl-k"><span class="ab-vl-v">v2.11.2</span><time datetime="2026-12-20">2026.12.20</time></span><p><span class="ja"><span class="ab-nb">ホーム画面のアイコンを</span><span class="ab-nb">黒い背景に</span></span><span class="en">Home-screen icon now on a dark background</span><span class="zh">主屏幕图标改为深色背景</span></p></li>
       <li class="is-mile"><span class="ab-vl-k"><time datetime="2026-12-19">2026.12.19</time></span><p><span class="ja">テスト運用の期間が終了</span><span class="en">The trial period ended</span><span class="zh">试运营期间结束</span></p></li>
       <li class="is-z"><span class="ab-vl-k"><span class="ab-vl-v">v2.11.1</span><time datetime="2026-12-09">2026.12.09</time></span><p><span class="ja"><span class="ab-nb">教室の1週間の表示も、</span><span class="ab-nb">より実際に近く</span></span><span class="en">The weekly room view is now closer to reality too</span><span class="zh">教室一周的显示也更接近实际情况</span></p></li>

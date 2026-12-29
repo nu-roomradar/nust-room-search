@@ -155,7 +155,6 @@
 .in-trial > div { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .in-trial dt { font-size: 0.84rem; font-weight: 700; color: var(--muted); line-height: 1.7; }
 .in-trial dd { font-size: 0.96rem; font-weight: 700; color: var(--ink); line-height: 1.7; }
-.in-trial dd a { color: #1d4ed8; text-underline-offset: 3px; }   /* 「これから」の行の Instagram へのリンク（2026-12-29）。小さな字なので濃いほうの青 */
 
 /* ── 問い3：メンバー（about.html の名簿と同じ見た目。丸は lp.css の .member-avatar） ── */
 .in-team { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 14px; margin: 22px 0 0; border-top: 1px solid var(--ink); }
