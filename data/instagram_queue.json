@@ -190,8 +190,10 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/2d7acbf1aa1bc40eae3719163a013a366795c322/assets/instagram/cm/reel30-snow-cover.jpg",
       "caption_file": "assets/instagram/cm/reel30-snow-caption.txt",
       "approved": "2026-12-21 動画（v2）・表紙（動画の 7.4 秒のコマ）・キャプション全文・日時 1/15（金）18:00 を一式で見せ、運営者「ALLOK」。2026-12-28 日時を 01-15 から 01-10 18:00 に変更（週3回の日程表を見せ、運営者「この日程でALLOK」）。2026-12-29 年賀の前に1本出すため 12/29 18:00 に前倒し（運営者「その前に一個出していいよ」→ 案を見せて「ALLOK」）",
-      "status": "posting",
-      "started_at": "2026-12-29T18:22+09:00"
+      "status": "posted",
+      "started_at": "2026-12-29T18:22+09:00",
+      "media_id": "18133027558863798",
+      "posted_at": "2026-12-29T18:22+09:00"
     },
     {
       "id": "reel27-newyear-v2",
