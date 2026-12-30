@@ -192,3 +192,4 @@ if args[0] == "sun":                                                            
     for F in range(F1 + 1): sc.frame_set(F); bpy.context.view_layer.update(); u = world_to_camera_view(sc, cam, Vector(SUNP)); p = world_to_camera_view(sc, cam, peak); J.append([round(u.x, 4), round(1 - u.y, 4), round(p.x, 4), round(1 - p.y, 4)])
     open(os.path.join(OUT, "sun.js"), "w").write("window.SUNJ=" + json.dumps(J)); print("sun", J[0], J[60], J[-1], flush=True); os._exit(0)
 render(sc, args[0], OUT, F1, args)
+os._exit(0)                                                                      # 描き終えたあとの片づけで固まる（2時間止まったことがある）ので、すぐ終わる
