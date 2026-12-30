@@ -190,5 +190,5 @@ bpy.app.handlers.frame_change_pre.append(on_frame); print("組み立て終わり
 if args[0] == "sun":                                                              # 日の画面の位置（0〜1）を書き出す
     os.makedirs(OUT, exist_ok=True); J = []
     for F in range(F1 + 1): sc.frame_set(F); bpy.context.view_layer.update(); u = world_to_camera_view(sc, cam, Vector(SUNP)); p = world_to_camera_view(sc, cam, peak); J.append([round(u.x, 4), round(1 - u.y, 4), round(p.x, 4), round(1 - p.y, 4)])
-    open(os.path.join(OUT, "sun.js"), "w").write("window.SUNJ=" + json.dumps(J)); print("sun", J[0], J[60], J[-1]); sys.exit(0)
+    open(os.path.join(OUT, "sun.js"), "w").write("window.SUNJ=" + json.dumps(J)); print("sun", J[0], J[60], J[-1], flush=True); os._exit(0)
 render(sc, args[0], OUT, F1, args)
