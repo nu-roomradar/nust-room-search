@@ -1315,22 +1315,23 @@ def r38():
 
 
 def r39():
-    """「今年一年、ありがとう。」（9秒）。黒板に書く「こつこつ」とゆったりした木琴（0.4〜4.2秒）→ 下線 → 5.2秒でおじぎの和音と鈴 → 7.0秒「よいお年を！」で上がる3音 → やさしく終わる"""
-    m = Mix(9.0)
-    seq = ["G4", "B4", "D5", "B4", "C5", "E5", "G5", "E5", "A4", "C5", "E5", "D5", "B4", "D5", "G5", "D5"]
-    i = 0; t = 0.4
-    while t < 4.2:
-        m.add(tick(1700 + 180 * (i % 3)), t, 0.07, 0.2)
-        if i % 2 == 0: m.add(mallet(note(seq[(i // 2) % len(seq)]), 0.3), t, 0.15, (-0.2, 0.2)[(i // 2) % 2])
-        if i % 8 == 0: m.add(pluck(note(("G2", "C3", "A2", "D3")[(i // 8) % 4]), 0.6, 0.6), t, 0.28)
-        i += 1; t += 0.12
-    m.add(mallet(note("D5"), 0.4), 4.3, 0.16); m.add(mallet(note("G5"), 0.5), 4.5, 0.18)
-    for n in ("G2", "D3", "G3", "B3", "D4", "G4"): m.add(soft(note(n), 1.6, 1.2), 5.2, 0.15)
-    m.add(bell(note("D6")), 5.25, 0.09); m.add(bell(note("G6")), 5.6, 0.06)
-    m.add(pluck(note("C3"), 0.8, 0.5), 7.0, 0.3); m.add(mallet(note("E4"), 0.5), 7.05, 0.2)
-    for k, n in enumerate(("B4", "D5", "G5")): m.add(mallet(note(n), 0.5), 7.5 + k * 0.16, 0.24)
-    for n in ("G2", "D3", "B3", "D4", "G4"): m.add(soft(note(n), 1.5, 1.0), 7.5, 0.13)
-    for k in range(6): m.add(bell(note(("D6", "B5", "G5")[k % 3])), 7.6 + k * 0.2, 0.035, (-0.4, 0.4)[k % 2])
+    """「今年一年、ありがとう。」3D版（10.5秒）。0〜3.5秒 みんなが手をふる（あたたかい弦と木琴）→ 3.5秒 先生「じろり…」（低い太鼓）→ 4.75秒「…にこっ。」（木琴が上がる）
+    → 6.0秒 おじぎ（やわらかい和音）→ 8.5秒 ばんざいと紙ふぶき（明るい和音と鈴）→ やさしく終わる"""
+    m = Mix(10.5)
+    m.add(strings(("G2", "D3", "B3", "D4"), 3.4, att=.4, rel=.5, cutoff=1500), 0.0, 0.13)
+    seq = ["G4", "B4", "D5", "G5", "E5", "D5", "B4", "D5", "C5", "E5", "G5", "E5", "D5", "B4"]
+    for k, n in enumerate(seq): m.add(mallet(note(n), 0.35), 0.15 + k * 0.235, 0.16, (-0.25, 0.25)[k % 2])
+    for k, n in enumerate(("G2", "C3", "G2", "D3")): m.add(pluck(note(n), 0.7, 0.6), 0.15 + k * 0.94, 0.28)
+    m.add(thud(), 3.5, 0.5); m.add(pluck(note("E2"), 0.9, 0.4), 3.5, 0.34); m.add(pluck(note("F2"), 0.9, 0.4), 4.1, 0.3)
+    for k, n in enumerate(("C5", "E5", "G5", "C6")): m.add(mallet(note(n), 0.4), 4.75 + k * 0.1, 0.22)
+    m.add(bell(note("G6")), 5.15, 0.05)
+    for n in ("C3", "G3", "C4", "E4", "G4"): m.add(soft(note(n), 2.2, 1.3), 6.0, 0.15)
+    for k, n in enumerate(("E5", "D5", "C5")): m.add(mallet(note(n), 0.5), 6.5 + k * 0.4, 0.14)
+    for k, n in enumerate(("D5", "G5", "B5")): m.add(mallet(note(n), 0.3), 8.2 + k * 0.1, 0.2)
+    for n in ("G2", "D3", "G3", "B3", "D4", "G4", "B4"): m.add(pluck(note(n), 1.6, 1.1), 8.5, 0.17)
+    m.add(kick(), 8.5, 0.6)
+    for k in range(9): m.add(bell(note(("D6", "B5", "G6", "D6", "G5")[k % 5])), 8.6 + k * 0.17, 0.045, (-0.5, 0.5)[k % 2])
+    m.add(strings(("G2", "D3", "B3"), 1.8, att=.2, rel=.7, cutoff=1600), 8.5, 0.12)
     master(m, "r39", fade_out=0.7)
 
 
