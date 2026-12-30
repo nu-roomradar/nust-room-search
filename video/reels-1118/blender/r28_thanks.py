@@ -23,9 +23,12 @@ for o in bpy.data.objects:
     else: o.data.energy = 95; o.data.color = (0.62, 0.74, 1.0)
 emit_key(M["panel"], 0.05, 0); emit_key(M["sky"], 0.5, 0); M["sky"].node_tree.nodes["Principled BSDF"].inputs["Emission Color"].default_value = (*srgb("#4a66b0"), 1)
 FNT = bpy.data.fonts.load(FONT); TXT = "今年もありがとう"; CH0, CHD = 5.0, 0.3; CHARS = []
+# 黒板の字：2行にして大きく、白く光らせる（2026-12-30 運営「黒板の字が見ずらい」）
+CHK = mat("chalkw", srgb("#ffffff"), rough=0.8, emit=srgb("#ffffff"), strength=1.3)
+CPOS = [(CX - 0.75 + (k - 1) * 0.8, 1.86) for k in range(3)] + [(CX - 0.75 + (k - 2) * 0.74, 1.2) for k in range(5)]
 for k, c in enumerate(TXT):
-    bpy.ops.object.text_add(location=(CX - 1.96 + k * 0.56, RD - 0.03, 1.6), rotation=(Rd(90), 0, 0)); t = bpy.context.object
-    t.data.body = c; t.data.font = FNT; t.data.size = 0.6; t.data.align_x = "CENTER"; t.data.align_y = "CENTER"; t.data.extrude = 0.002; t.data.materials.append(M["chalk"]); CHARS.append(t)
+    bpy.ops.object.text_add(location=(CPOS[k][0], RD - 0.035, CPOS[k][1]), rotation=(Rd(90), 0, 0)); t = bpy.context.object
+    t.data.body = c; t.data.font = FNT; t.data.size = 0.7; t.data.align_x = "CENTER"; t.data.align_y = "CENTER"; t.data.extrude = 0.004; t.data.materials.append(CHK); CHARS.append(t)
 N = 6; AX = CX + 1.3
 TG = [(CX - 2.0, 9.75)] + [(CX - 1.5 + i * 0.75, 8.5 + 0.25 * (i % 2)) for i in range(1, N)]
 CAST = []
@@ -42,13 +45,13 @@ def path(n, t):
         k = (d - L[0]) / L[1]; return P[1][0] + (tx - P[1][0]) * k, P[1][1] + (ty - P[1][1]) * k, math.degrees(math.atan2(-(tx - AX), ty - 6.3))
     if t < 9.8 + n * 0.04:
         u = (t - s) / T; x, y, a = along(u)
-        if n == 0 and t >= CH0: x = TG[0][0] + (CX + 2.0 - TG[0][0]) * ez((t - CH0) / (CHD * len(TXT))); a = 0.0
+        if n == 0 and t >= CH0: q = min(len(TXT) - 1.001, max(0.0, (t - CH0) / CHD)); i = int(q); x = CPOS[i][0] + (CPOS[i + 1][0] - CPOS[i][0]) * ez(q - i) - 0.35; a = 0.0
         return x, y, (a if u < 1 else 0.0), 0.0 < u < 1.0
     u = 1 - (t - 9.8 - n * 0.04) / 0.95; x, y, a = along(u)                   # 逃げる：来た道を速くもどる
-    if n == 0 and u > L[0] / tot: x0 = CX + 2.0; k = (max(0.0, min(1.0, u)) * tot - L[0]) / L[1]; x = P[1][0] + (x0 - P[1][0]) * k
+    if n == 0 and u > L[0] / tot: x0 = CPOS[-1][0] - 0.35; k = (max(0.0, min(1.0, u)) * tot - L[0]) / L[1]; x = P[1][0] + (x0 - P[1][0]) * k
     return x, y, 180.0, True
 def kf(o, p, F): o.keyframe_insert(p, frame=F)
-CAMP = (CX + 3.3, 4.3, 2.75)
+CAMP = (CX + 2.7, 5.6, 2.7)
 for F in range(0, F1 + 1):
     t = F / FPS
     for k, c in enumerate(CHARS): c.hide_render = t < CH0 + (k + 0.6) * CHD; c.keyframe_insert("hide_render", frame=F)
@@ -69,5 +72,5 @@ for F in range(0, F1 + 1):
         if n == 3 and 7.55 <= t < 8.1 and not walk: hy = 0.0
         st["head"].rotation_euler = (Rd(-10 * (look if not walk and not run else 0)), 0, Rd((25 * math.sin(t * 2.2 + ph)) if walk and not run else 0)); kf(st["head"], "rotation_euler", F)
 cam, focus = camera(sc, lens=19, fstop=11)
-for F in (0, F1): key_cam(cam, focus, F, CAMP, (CX + 0.15, 8.5, 0.1), 19)
+for F in (0, F1): key_cam(cam, focus, F, CAMP, (CX - 0.35, 9.3, 0.55), 19)
 render(sc, args[0], OUT, F1, args)
