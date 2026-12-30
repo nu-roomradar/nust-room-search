@@ -11,8 +11,8 @@
 #rr{position:absolute;left:0;right:0;top:160px;text-align:center;opacity:0}#rr img{height:160px;filter:drop-shadow(0 6px 26px rgba(20,14,50,.6))}#rr b{display:block;font-family:'Syne';font-weight:800;font-size:74px;margin-top:8px;text-shadow:0 0 26px rgba(20,14,50,.8)}#rr i{display:block;font-style:normal;font-family:'Mincho';font-weight:900;font-size:42px;color:#ffe9b8;margin-top:4px;text-shadow:0 0 18px rgba(20,14,50,.9)}
 </style></head><body><canvas id="c" width="1080" height="1920"></canvas><div id="top"></div><div id="bot"></div>
 <div class="t" id="t0" style="top:190px;font-size:210px;font-family:'Syne';font-weight:800;letter-spacing:.02em">2027</div>
-<div class="t" id="t1" style="top:172px;font-size:92px">あけまして<br><em>おめでとう</em>ございます！</div>
-<div class="t" id="t2" style="top:180px;font-size:84px">ことしも、<br><em>よろしくお願いします！</em></div>
+<div class="t" id="t1" style="top:178px;font-size:82px">あけまして<br><em>おめでとう</em>ございます！</div>
+<div class="t" id="t2" style="top:178px;font-size:82px">ことしも、<br><em>よろしくお願いします！</em></div>
 <div id="rr"><img src="../reels-1118/assets/logo.png"><b>RoomRadar</b><i>2027年 元旦</i></div>
 <div id="note">本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している<br>試験運用中のサービスです。大学が公式に提供するサービスではありません。</div>
 <script src="../reels-1118/frames29/sun.js"></script>
@@ -23,7 +23,7 @@ const cl = v => Math.min(1, Math.max(0, v)), pr = (t, a, b) => cl((t - a) / (b -
 const im = f => CH[f] || (CH[f] = new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error('なし ' + f)); i.src = `../reels-1118/frames29/f${String(f).padStart(4, '0')}.png`; }));
 const txt = (id, t, a, b, s = 1.18) => { const e = $(id), q = out(pr(t, a, a + .45)); e.style.opacity = t < a || t >= b ? 0 : Math.min(q, 1 - pr(t, b - .2, b)); e.style.transform = `scale(${s - (s - 1) * q})`; };
 const glow = (x, y, r, col, a) => { if (a <= .003) return; const g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(.25, `rgba(${col},${a * .42})`); g.addColorStop(.6, `rgba(${col},${a * .1})`); g.addColorStop(1, `rgba(${col},0)`); X.fillStyle = g; X.fillRect(0, 0, 1080, 1920); };
-window.renderAt = async t => { await window.READY; const F = Math.min(287, Math.round(t * 24)); X.globalCompositeOperation = 'source-over'; X.drawImage(await im(F), 0, 0, 1080, 1920);
+window.renderAt = async t => { await window.READY; const F = Math.min(287, Math.round(t * 24)); X.globalCompositeOperation = 'source-over'; const img = await im(F); X.drawImage(img, 0, 0, 1080, 1920); soft(img, t);
   const [sx, sy] = SUN[F], x = sx * 1080, y = sy * 1920, on = pr(t, 1.95, 2.6), burst = t > 2.0 ? Math.exp(-Math.pow((t - 2.5) / .55, 2)) : 0, k = Math.pow(on, 1.5);
   X.globalCompositeOperation = 'screen'; glow(x, y, 1500, '255,150,90', .34 * pr(t, .6, 2.6)); glow(x, y, 620, '255,196,120', .62 * k + .35 * burst); glow(x, y, 210, '255,240,205', .95 * k);
   X.save(); X.translate(x, y); const R = 14; for (let i = 0; i < R; i++) { const a = i / R * Math.PI * 2 + t * .05 + rnd(i) * .3, w = .018 + .03 * rnd(i + 9), L = (520 + 620 * rnd(i + 3)) * (.55 + .75 * burst), al = (.10 + .30 * burst) * k * (.6 + .4 * Math.sin(t * 1.7 + i * 2)); if (al < .004) continue; const g = X.createLinearGradient(0, 0, Math.cos(a) * L, Math.sin(a) * L); g.addColorStop(0, `rgba(255,232,190,${al})`); g.addColorStop(1, 'rgba(255,200,140,0)'); X.fillStyle = g; X.beginPath(); X.moveTo(0, 0); X.lineTo(Math.cos(a - w) * L, Math.sin(a - w) * L); X.lineTo(Math.cos(a + w) * L, Math.sin(a + w) * L); X.fill(); }      // 光のすじ
@@ -32,5 +32,11 @@ window.renderAt = async t => { await window.READY; const F = Math.min(287, Math.
   for (let i = 0; i < 46; i++) { const sp = 26 + 40 * rnd(i + 5), life = pr(t, 2.4, 3.4), px = (rnd(i) * 1080 + Math.sin(t * .8 + i) * 26 + 1080) % 1080, py = 1500 - ((rnd(i + 20) * 1500 + (t - 2) * sp) % 1500), tw = .35 + .65 * Math.pow(Math.max(0, Math.sin(t * (1.6 + rnd(i + 7) * 2) + i * 2.1)), 3), r = 5 + 9 * rnd(i + 33); glowDot(px, py, r, life * tw * .75); }                                                          // 金の粉
   X.globalCompositeOperation = 'source-over';
   txt('t0', t, .15, 2.3, 1.3); txt('t1', t, 2.45, 6.8); txt('t2', t, 7.15, 9.7); const q = out(pr(t, 9.9, 10.5)); $('rr').style.opacity = q; $('rr').style.transform = `translateY(${(1 - q) * 26}px)`; };
+// はじめの雲海だけ、手前の雲をやわらかくぼかす（縁の角ばりと、小さなすき間を目立たせない）。校舎が出てくる前に消す
+const OFF = document.createElement('canvas'); OFF.width = 1080; OFF.height = 1920; const O = OFF.getContext('2d');
+function soft(img, t) { const a = 1 - pr(t, 3.35, 4.0); if (a <= 0) return; const y0 = 1215 - 200 * Math.pow(pr(t, 2.7, 3.7), 1.3);
+  O.globalCompositeOperation = 'source-over'; O.clearRect(0, 0, 1080, 1920); O.filter = 'blur(9px)'; O.drawImage(img, 0, 0, 1080, 1920); O.filter = 'none'; O.globalCompositeOperation = 'destination-in';
+  const g = O.createLinearGradient(0, y0, 0, y0 + 110); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)'); O.fillStyle = g; O.fillRect(0, 0, 1080, 1920); X.globalAlpha = a; X.drawImage(OFF, 0, 0);
+  const m = X.createLinearGradient(0, y0 + 20, 0, y0 + 330); m.addColorStop(0, 'rgba(226,196,206,0)'); m.addColorStop(.35, 'rgba(226,196,206,.42)'); m.addColorStop(1, 'rgba(226,196,206,0)'); X.fillStyle = m; X.fillRect(0, 0, 1080, 1920); X.globalAlpha = 1; }
 function glowDot(x, y, r, a) { if (a < .01) return; const g = X.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,238,190,${a})`); g.addColorStop(.35, `rgba(255,214,130,${a * .5})`); g.addColorStop(1, 'rgba(255,200,110,0)'); X.fillStyle = g; X.fillRect(x - r, y - r, r * 2, r * 2); }
 </script></body></html>
