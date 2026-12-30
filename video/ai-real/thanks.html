@@ -1,26 +1,41 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>リール39 今年一年、ありがとう。（3D）</title>
-<!-- 2026-12-30 運営「今年はとりあえず3Dの方で行こう 作り込んで」。絵は 3D（../reels-1118/blender/r28_thanks.py → ../reels-1118/frames28/ の 0〜251、24コマ/秒）。10.5秒。
-     書き出し（video/cast で）： python3 render.py ../ai-real/thanks.html 出力.mp4 ../reels-1118/r39.wav -->
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>リール39 今年一年、ありがとう。（防犯カメラ風）</title>
+<!-- 2026-12-30 運営「Aで見せて」＝防犯カメラ風。絵は 3D（../reels-1118/blender/r28_thanks.py → ../reels-1118/frames28/ の 0〜143、12コマ/秒）。12.0秒。
+     画面の日時は 23:59:50 から進み、9.8秒目で 2027/01/01 00:00:00 になる。書き出し（video/cast で）： python3 render.py ../ai-real/thanks.html 出力.mp4 ../reels-1118/r39.wav -->
 <style>
 @font-face{font-family:'NotoJP';font-weight:500;src:url(../reels-1118/fonts/NotoSansCJKjp-Medium.otf)}@font-face{font-family:'NotoJP';font-weight:900;src:url(../reels-1118/fonts/NotoSansCJKjp-Black.otf)}@font-face{font-family:'Syne';font-weight:400 800;src:url(../reels-1118/fonts/Syne-wght.ttf)}
-*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#cfc6b8;position:relative;font-family:'NotoJP';color:#fff;word-break:keep-all}canvas{position:absolute;left:0;top:0}
-#top{position:absolute;left:0;right:0;top:0;height:620px;background:linear-gradient(to bottom,rgba(20,24,44,.62) 35%,rgba(20,24,44,0))}
-#bot{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(to top,rgba(20,24,44,.8) 40%,rgba(20,24,44,0))}
-.t{position:absolute;left:0;right:0;top:200px;text-align:center;font-weight:900;line-height:1.3;letter-spacing:.02em;text-shadow:0 0 26px rgba(10,14,30,.8),0 3px 0 rgba(10,14,30,.35);opacity:0}.t em{font-style:normal;color:#ffd166}.t small{display:block;font-size:46px;font-weight:900;color:#ffe9b8;margin-bottom:10px}
-#note{position:absolute;left:0;right:0;top:1500px;text-align:center;font-size:24px;line-height:1.6;font-weight:500;color:#eef1f8;text-shadow:0 1px 8px rgba(10,14,30,.9)}
-#rr{position:absolute;left:0;right:0;top:1400px;display:flex;justify-content:center;align-items:center;gap:16px;font-family:'Syne';font-weight:800;font-size:44px;opacity:0;text-shadow:0 2px 14px rgba(10,14,30,.8)}#rr img{height:60px}
-</style></head><body><canvas id="c" width="1080" height="1920"></canvas><div id="top"></div><div id="bot"></div>
-<div class="t" id="t1" style="font-size:78px"><small>2026年</small>今年一年、<br><em>ありがとう</em>ございました。</div>
-<div class="t" id="t2" style="font-size:124px;top:240px">じろり…</div><div class="t" id="t3" style="font-size:124px;top:240px">…にこっ。</div>
-<div class="t" id="t4" style="font-size:84px">たくさん使ってくれて、<br><em>ありがとう。</em></div>
-<div class="t" id="t5" style="font-size:132px;top:215px"><em>よいお年を！</em></div>
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#0a0d12;position:relative;font-family:'NotoJP';color:#fff;word-break:keep-all}canvas{position:absolute;left:0;top:0}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.16) 0 2px,rgba(0,0,0,0) 2px 5px);mix-blend-mode:multiply}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 52%,rgba(0,0,0,.55) 100%)}
+.osd{position:absolute;font-family:ui-monospace,'DejaVu Sans Mono',monospace;font-weight:700;font-size:40px;letter-spacing:.04em;color:#f2f6f2;text-shadow:0 0 6px rgba(0,0,0,.9),2px 2px 0 rgba(0,0,0,.6)}
+#cam{left:54px;top:150px}#rec{right:54px;top:150px}#rec i{display:inline-block;width:26px;height:26px;border-radius:50%;background:#ff3b30;margin-right:14px;vertical-align:-2px}
+#ts{left:54px;top:206px;font-size:46px}
+.t{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.32;letter-spacing:.02em;text-shadow:0 0 22px rgba(0,0,0,.95),0 3px 0 rgba(0,0,0,.5);opacity:0}.t em{font-style:normal;color:#ffd166}
+#bot{position:absolute;left:0;right:0;bottom:0;height:620px;background:linear-gradient(to top,rgba(4,6,10,.88) 40%,rgba(4,6,10,0))}
+#note{position:absolute;left:0;right:0;top:1500px;text-align:center;font-size:24px;line-height:1.6;font-weight:500;color:#eef1f8;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#rr{position:absolute;left:0;right:0;top:1400px;display:flex;justify-content:center;align-items:center;gap:16px;font-family:'Syne';font-weight:800;font-size:44px;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.8)}#rr img{height:60px}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><div id="scan"></div><div id="vig"></div><div id="flash"></div>
+<div class="osd" id="cam">CAM 03　教室</div><div class="osd" id="rec"><i></i>REC</div><div class="osd" id="ts"></div><div id="bot"></div>
+<div class="t" id="t1" style="top:330px;font-size:76px">大みそかの夜。<br>だれもいない教室。</div>
+<div class="t" id="t2" style="top:330px;font-size:84px">……だれか、来た。</div>
+<div class="t" id="t3" style="top:330px;font-size:84px">あ、カメラ。</div>
+<div class="t" id="t4" style="top:320px;font-size:78px">今年一年、<br><em>ありがとう</em>ございました。</div>
+<div class="t" id="t5" style="top:330px;font-size:124px"><em>よいお年を。</em></div>
 <div id="rr"><img src="../reels-1118/assets/logo.png">RoomRadar</div>
 <div id="note">本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している<br>試験運用中のサービスです。大学が公式に提供するサービスではありません。</div>
 <script>
-const X = document.getElementById('c').getContext('2d'), $ = id => document.getElementById(id), CH = {}; window.DURATION = 10.5; window.READY = document.fonts.ready; X.imageSmoothingQuality = 'high';
-const cl = v => Math.min(1, Math.max(0, v)), pr = (t, a, b) => cl((t - a) / (b - a)), out = k => 1 - Math.pow(1 - k, 3);
+const C = document.getElementById('c'), X = C.getContext('2d'), $ = id => document.getElementById(id), CH = {}; window.DURATION = 12; window.READY = document.fonts.ready;
+const cl = v => Math.min(1, Math.max(0, v)), pr = (t, a, b) => cl((t - a) / (b - a)), out = k => 1 - Math.pow(1 - k, 3), p2 = n => String(n).padStart(2, '0');
 const im = f => CH[f] || (CH[f] = new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error('なし ' + f)); i.src = `../reels-1118/frames28/f${String(f).padStart(4, '0')}.png`; }));
-const txt = (id, t, a, b, pop) => { const e = $(id), q = out(pr(t, a, a + (pop ? .18 : .3))); e.style.opacity = t < a || t >= b ? 0 : Math.min(q, 1 - pr(t, b - .15, b)); e.style.transform = pop ? `scale(${1.25 - .25 * q})` : `translateY(${(1 - q) * 22}px)`; };
-window.renderAt = async t => { await window.READY; X.drawImage(await im(Math.min(251, Math.round(t * 24))), 0, 0, 1080, 1920);
-  txt('t1', t, -.4, 3.5); txt('t2', t, 3.6, 4.7, 1); txt('t3', t, 4.78, 6.0, 1); txt('t4', t, 6.1, 8.45); txt('t5', t, 8.55, 99, 1); $('rr').style.opacity = pr(t, 9.0, 9.3); };
+const rnd = s => { let a = s >>> 0; return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+const nz = document.createElement('canvas'); nz.width = 270; nz.height = 480; const NX = nz.getContext('2d');
+const txt = (id, t, a, b) => { const e = $(id), q = out(pr(t, a, a + .25)); e.style.opacity = t < a || t >= b ? 0 : Math.min(q, 1 - pr(t, b - .15, b)); e.style.transform = `translateY(${(1 - q) * 18}px)`; };
+window.renderAt = async t => { await window.READY; const f = Math.min(143, Math.floor(t * 12 + 1e-6));
+  X.filter = 'saturate(.42) contrast(1.12) brightness(1.06)'; X.drawImage(await im(f), 0, 0, 1080, 1920); X.filter = 'none';
+  X.fillStyle = 'rgba(70,110,95,.10)'; X.fillRect(0, 0, 1080, 1920);                                   // 防犯カメラの青みどり
+  const r = rnd(f * 7919 + 3), d = NX.createImageData(270, 480); for (let i = 0; i < d.data.length; i += 4) { const v = r() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 26; } NX.putImageData(d, 0, 0); X.drawImage(nz, 0, 0, 1080, 1920);
+  if (f % 37 === 5) { X.fillStyle = 'rgba(255,255,255,.07)'; X.fillRect(0, 300 + (f * 53) % 1200, 1080, 14); }       // たまに走るノイズの帯
+  const s = 50.2 + t, ny = s >= 60; $('ts').textContent = ny ? `2027/01/01 00:00:${p2(Math.floor(s - 60))}` : `2026/12/31 23:59:${p2(Math.floor(s))}`; $('ts').style.color = ny && t < 10.5 ? '#ffd166' : '#f2f6f2';
+  $('rec').querySelector('i').style.opacity = Math.floor(t * 2) % 2 ? .25 : 1; $('flash').style.opacity = .5 * (1 - pr(t, 9.8, 10.05)) * (t >= 9.8 ? 1 : 0);
+  txt('t1', t, -.3, 1.5); txt('t2', t, 1.7, 4.6); txt('t3', t, 7.6, 8.4); txt('t4', t, 8.5, 9.75); txt('t5', t, 10.6, 99); $('rr').style.opacity = pr(t, 10.9, 11.2); };
 </script></body></html>
