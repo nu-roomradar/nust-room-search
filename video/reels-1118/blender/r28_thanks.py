@@ -40,9 +40,13 @@ TXT = "今年もありがとう"; CH0, CHD = 5.0, 0.3; CHARS = []; CHK = chalk_m
 def flat(txt, x, y, z, size, m, font=None, rot=(90, 0, 0), bold=0.0):
     bpy.ops.object.text_add(location=(x, y, z), rotation=tuple(Rd(v) for v in rot)); t = bpy.context.object
     t.data.body = txt; t.data.font = font or FNT; t.data.size = size; t.data.align_x = "CENTER"; t.data.align_y = "CENTER"; t.data.offset = bold; t.data.materials.append(m); return t
-CPOS = [(CX - 0.95 + (k - 1) * 0.66, 1.87) for k in range(3)] + [(CX - 0.7 + (k - 2) * 0.63, 1.28) for k in range(5)]; JR = random.Random(5)
-for k, c in enumerate(TXT): CHARS.append(flat(c, CPOS[k][0], BY, CPOS[k][1] + JR.uniform(-.02, .02), 0.68, CHK, rot=(90, JR.uniform(-4, 4), 0), bold=0.012))
-for k in range(5): box(f"smear{k}", (JR.uniform(.5, 1.1), .0004, JR.uniform(.05, .1)), (CX + 1.3 + JR.uniform(-.5, .5), BY, 1.3 + k * .16), chalk_mat(f"sm{k}", "#7f9a8d", .55, .8), rot=(0, Rd(JR.uniform(-8, 8)), 0))   # 消しのこし
+CPOS = [(CX - 0.95 + (k - 1) * 0.66, 1.9) for k in range(3)] + [(CX - 0.7 + (k - 2) * 0.62, 1.25) for k in range(5)]; JR = random.Random(5)
+# 字と消しあとは、チョークの質感の画像（blender/r28_chalk.py → assets/chalk/）を板の面にはる。3Dの文字だと線の重なりが抜けて「今」「年」「あ」「が」の形がくずれた（2026-12-31）
+def decal(img, x, z, w, h, deg=0.0, y=BY):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z), rotation=(Rd(90), Rd(deg), 0)); o = bpy.context.object; o.scale = (w, h, 1); m = mat("dc_" + img, (.96, .96, .93), rough=1.0); N, L, P = nodes(m)
+    t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(HERE, "..", "assets", "chalk", img + ".png")); t.extension = "CLIP"; L(t.outputs["Color"], P.inputs["Base Color"]); L(t.outputs["Alpha"], P.inputs["Alpha"]); o.data.materials.append(m); return o
+for k in range(len(TXT)): CHARS.append(decal(f"c{k}", CPOS[k][0], CPOS[k][1] + JR.uniform(-.02, .02), .8, .8, JR.uniform(-4, 4), BY - .0004 * k))
+decal("smear", CX + 1.45, 1.42, 1.7, 1.0, y=RD - .0204)
 flat("12/31", CX + 1.1, BY, 2.05, .17, CHP); flat("日直：みんな", CX + 1.35, BY, 1.86, .13, CHK)
 
 # ── 教室の作り込み（2026-12-30 運営「もっと教室のディティールあげてもいいかも」） ──

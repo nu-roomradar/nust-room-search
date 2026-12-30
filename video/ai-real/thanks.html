@@ -10,7 +10,7 @@
 #cam{left:54px;top:150px}#rec{right:54px;top:150px}#rec i{display:inline-block;width:26px;height:26px;border-radius:50%;background:#ff3b30;margin-right:14px;vertical-align:-2px}
 #ts{left:54px;top:206px;font-size:46px}
 .t{position:absolute;left:0;right:0;text-align:center;font-weight:900;line-height:1.32;letter-spacing:.02em;text-shadow:0 0 22px rgba(0,0,0,.95),0 3px 0 rgba(0,0,0,.5);opacity:0}.t em{font-style:normal;color:#ffd166}
-#bot{position:absolute;left:0;right:0;bottom:0;height:620px;background:linear-gradient(to top,rgba(4,6,10,.88) 40%,rgba(4,6,10,0))}
+#bot{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(to top,rgba(4,6,10,.8) 34%,rgba(4,6,10,0))}
 #note{position:absolute;left:0;right:0;top:1500px;text-align:center;font-size:24px;line-height:1.6;font-weight:500;color:#eef1f8;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 #rr{position:absolute;left:0;right:0;top:1400px;display:flex;justify-content:center;align-items:center;gap:16px;font-family:'Syne';font-weight:800;font-size:44px;opacity:0;text-shadow:0 2px 14px rgba(0,0,0,.8)}#rr img{height:60px}
 #flash{position:absolute;inset:0;background:#fff;opacity:0}
@@ -19,8 +19,8 @@
 <div class="t" id="t1" style="top:330px;font-size:76px">大みそかの夜。<br>だれもいない教室。</div>
 <div class="t" id="t2" style="top:330px;font-size:84px">……だれか、来た。</div>
 <div class="t" id="t3" style="top:330px;font-size:84px">あ、カメラ。</div>
-<div class="t" id="t4" style="top:320px;font-size:78px">今年一年、<br><em>ありがとう</em>ございました。</div>
-<div class="t" id="t5" style="top:330px;font-size:124px"><em>よいお年を。</em></div>
+<div class="t" id="t4" style="top:320px;font-size:86px">今年一年、<em>ありがとう！</em><br>よいお年を！</div>
+<div class="t" id="t5" style="top:330px;font-size:84px">……あ、<em>年が明けた。</em></div>
 <div id="rr"><img src="../reels-1118/assets/logo.png">RoomRadar</div>
 <div id="note">本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している<br>試験運用中のサービスです。大学が公式に提供するサービスではありません。</div>
 <script>
@@ -38,5 +38,5 @@ window.renderAt = async t => { await window.READY; const f = Math.min(143, Math.
   if (f % 37 === 5) { X.fillStyle = 'rgba(255,255,255,.07)'; X.fillRect(0, 300 + (f * 53) % 1200, 1080, 14); }       // たまに走るノイズの帯
   const s = 50.2 + t, ny = s >= 60; $('ts').textContent = ny ? `2027/01/01 00:00:${p2(Math.floor(s - 60))}` : `2026/12/31 23:59:${p2(Math.floor(s))}`; $('ts').style.color = ny && t < 10.5 ? '#ffd166' : '#f2f6f2';
   $('rec').querySelector('i').style.opacity = Math.floor(t * 2) % 2 ? .25 : 1; $('flash').style.opacity = .5 * (1 - pr(t, 9.8, 10.05)) * (t >= 9.8 ? 1 : 0);
-  txt('t1', t, -.3, 1.5); txt('t2', t, 1.7, 4.6); txt('t3', t, 7.6, 8.4); txt('t4', t, 8.5, 9.75); txt('t5', t, 10.6, 99); $('rr').style.opacity = pr(t, 10.9, 11.2); };
+  txt('t1', t, -.3, 1.5); txt('t2', t, 1.7, 4.6); txt('t3', t, 7.55, 8.2); txt('t4', t, 8.2, 9.8); txt('t5', t, 10.5, 99); $('rr').style.opacity = pr(t, 10.9, 11.2); };
 </script></body></html>
