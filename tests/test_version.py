@@ -109,6 +109,19 @@ class AppPagesTest(unittest.TestCase):
         os.chdir(cls._cwd)
         shutil.rmtree(cls._tmp, ignore_errors=True)
 
+    def test_footer_years_follow_the_calendar(self):
+        """検索アプリの足元の年は、年が変わると自動でのびる（2027-01-01）。静的なページは年のはじめに手で直す"""
+        import datetime as real_datetime
+        from unittest import mock
+        real = real_datetime.datetime
+        for year, want in ((2026, "© 2026 RoomRadar"), (2027, "© 2026–2027 RoomRadar"), (2029, "© 2026–2029 RoomRadar")):
+            class Fixed(real):
+                @classmethod
+                def now(cls, tz=None):
+                    return real(year, 1, 20, 12, 0, tzinfo=tz)
+            with mock.patch.object(self.rr.datetime, "datetime", Fixed), self.subTest(year=year):
+                self.assertIn(want, self.client.get("/").get_data(as_text=True))
+
     def test_app_reads_version_file(self):
         self.assertEqual(self.rr.SERVICE_VERSION, VERSION)
 

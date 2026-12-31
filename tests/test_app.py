@@ -1028,6 +1028,41 @@ class SeasonThemeTests(unittest.TestCase):
             self.assertIn('["halloween", "christmas", "newyear"]', html)
             self.assertIn("大学が公式に提供するサービスではありません", html)
 
+    def test_new_academic_year_without_its_timetable(self):
+        """4月になっても新しい年度の時間割が入っていないあいだ：いちばん新しい年度を「いま」として出し、そのことを一行で知らせる。
+        「年度と学期を戻してください」（戻す先が無い）は出さない（2027-01-01）"""
+        real = datetime.datetime
+        newest = rr.get_available_years()[0]
+
+        def at(y, m, d):
+            class Fixed(real):
+                @classmethod
+                def now(cls, tz=None):
+                    return real(y, m, d, 13, 40, tzinfo=rr.JST)
+            return mock.patch.object(rr.datetime, "datetime", Fixed)
+        with at(newest + 1, 4, 7):                                           # 新しい年度の 4/7（水）3限
+            self.assertEqual((rr.get_current_year(), rr.effective_year(), rr.missing_year()), (newest + 1, newest, newest + 1))
+            self.assertTrue(rr.is_current_view(None, "前期"))
+            self.assertTrue(rr.is_current_view(newest, "前期"))
+            self.assertFalse(rr.is_current_view(newest, "後期"))
+            html = self.client.get("/").get_data(as_text=True)
+            week = self.client.get("/room/S303").get_data(as_text=True)
+            old = self.client.post("/", data={"year": str(newest), "term": "後期", "day": "水", "period": "3",
+                                              "building": "all", "span": "1"}).get_data(as_text=True)
+        gap = "（%d年度の時間割は入っていません）" % (newest + 1)
+        self.assertIn("<strong>%d年度 前期</strong>の時間割で表示しています%s" % (newest, gap), html)
+        self.assertNotIn("年度と学期を戻してください", html)
+        self.assertIn('class="slot-chips"', html)                             # いま・次・明日の切り替えは出たまま
+        self.assertIn("<strong>%d年度 前期</strong>の時間割です%s" % (newest, gap), week)
+        self.assertIn("年度と学期を戻してください", old)                       # 自分でほかの学期を選んだときは、これまでどおり
+        self.assertNotIn("時間割で表示しています（", old)
+        for page in (html, week):
+            self.assertIn("大学が公式に提供するサービスではありません", page)
+        with at(newest + 1, 1, 12):                                           # 1〜3月は前の年度のうち。何も出さない
+            self.assertEqual((rr.effective_year(), rr.missing_year()), (newest, None))
+            html = self.client.get("/").get_data(as_text=True)
+        self.assertNotIn("時間割は入っていません", html)
+
     def test_period_across_the_year_end(self):
         self.assertTrue(rr.in_period((12, 30), (12, 29), (1, 15)))
         self.assertTrue(rr.in_period((1, 15), (12, 29), (1, 15)))

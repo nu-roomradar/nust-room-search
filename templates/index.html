@@ -170,6 +170,13 @@
 
             <!-- 結果 -->
             {% if empty_rooms is not none and not error_message %}
+            {% if missing_year and is_current_view %}
+            {# 4月になっても新しい年度の時間割が入っていないあいだ。先の約束に読めないよう「まだ」とは書かない #}
+            <div class="disclaimer past-view year-gap">
+                <span class="disclaimer-icon">🗓</span>
+                <span><strong>{{ selected_year }}年度 {{ selected_term }}</strong>の時間割で表示しています（{{ missing_year }}年度の時間割は入っていません）。授業や教室が変わっていることがあります。入る前に、ドア越しに確認してください。</span>
+            </div>
+            {% endif %}
             {% if not is_current_view %}
             <div class="disclaimer past-view">
                 <span class="disclaimer-icon">🗓</span>
@@ -332,7 +339,7 @@
     <!-- 公式サービスとの誤認防止のための常設表記 -->
     <div class="wrap">
         <div class="compliance-footer">
-            © 2026 RoomRadar — 本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。大学が公式に提供するサービスではありません。
+            © {{ rr_years }} RoomRadar — 本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している試験運用中のサービスです。大学が公式に提供するサービスではありません。
             <div class="app-ver-row">{% include "_version.html" %}</div>
         </div>
     </div>
