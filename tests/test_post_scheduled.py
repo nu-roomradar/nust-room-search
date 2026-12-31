@@ -63,7 +63,9 @@ class QueueFileTests(unittest.TestCase):
                 self.assertTrue(os.path.exists(path), path)
                 text = open(path, encoding="utf-8").read()
                 self.assertNotRegex(text, "予約|確保|船橋", item["id"])        # ルール3・周知物に船橋を出さない
-                self.assertIn("大学が公式に提供するサービスではありません", text, item["id"])
+                # 例外はこの1件だけ：2026-12-31 運営者「キャプションの注意書きも無し」「ALLOK」（注意書きは2〜6枚目の画像に入れてある）。増やすときは運営者の指示がいる
+                if item["id"] != "year2026-carousel":
+                    self.assertIn("大学が公式に提供するサービスではありません", text, item["id"])
             for k in ("image_url", "video_url"):
                 if item.get(k):
                     self.assertTrue(item[k].startswith("https://"), item[k])
