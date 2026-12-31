@@ -228,7 +228,8 @@
       "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/672944f380965de415482848818bae0f04ff71cd/assets/instagram/cm/reel27-newyear-v3-cover.jpg",
       "caption_file": "assets/instagram/cm/reel27-newyear-caption.txt",
       "approved": "2026-12-31 作り直した動画（v3・雲海の上のちいさな駿河台）・表紙・キャプション全文（前と同じ）・日時 1/1（金）0:00 を一式で見せ、運営者「それで差し替えてALLOK」。前の v2 は出さない",
-      "status": "pending"
+      "status": "posting",
+      "started_at": "2027-01-01T00:02+09:00"
     },
     {
       "id": "reel40-ring-v7",
