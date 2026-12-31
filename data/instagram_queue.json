@@ -206,6 +206,15 @@
       "status": "pending"
     },
     {
+      "id": "year2026-carousel",
+      "at": "2026-12-31T15:00:00+09:00",
+      "post_type": "carousel",
+      "image_url": "https://raw.githubusercontent.com/nu-roomradar/nust-room-search/1407ed50ed6c8b1c59ff37843bb6260f2e948711/assets/instagram/year2026/year2026-1.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/1407ed50ed6c8b1c59ff37843bb6260f2e948711/assets/instagram/year2026/year2026-2.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/1407ed50ed6c8b1c59ff37843bb6260f2e948711/assets/instagram/year2026/year2026-3.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/1407ed50ed6c8b1c59ff37843bb6260f2e948711/assets/instagram/year2026/year2026-4.jpg https://raw.githubusercontent.com/nu-roomradar/nust-room-search/1407ed50ed6c8b1c59ff37843bb6260f2e948711/assets/instagram/year2026/year2026-5.jpg",
+      "caption_file": "assets/instagram/year2026/year2026-caption.txt",
+      "approved": "2026-12-31 画像5枚・キャプション全文・日時 12/31（木）15:00 を一式で見せ、運営者「ALLOK」",
+      "status": "pending"
+    },
+    {
       "id": "reel27-newyear-v3",
       "at": "2027-01-01T00:00:00+09:00",
       "post_type": "reel",
