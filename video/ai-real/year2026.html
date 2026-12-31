@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>2026年のふりかえり（カルーセル5枚）</title>
+<!-- 2026-12-31 運営「リール動画じゃない投稿として今年の振り返り用のものを」。絵は 3D（../reels-1118/blender/r30_year.py → 引数のフォルダの s0.png〜s4.png）。横 5400×1350 の1枚に、空・文字を重ねて、5枚に切る（year2026.py）。
+     決まり：5枚とも必須の表記。公開してよい数字だけ（検索1,000回・週に512人）。続ける・再開は書かない。 -->
+<style>
+@font-face{font-family:'R';font-weight:900;src:url(../reels-1118/fonts/MPLUSRounded1c-Black.ttf)}@font-face{font-family:'R';font-weight:800;src:url(../reels-1118/fonts/MPLUSRounded1c-ExtraBold.ttf)}@font-face{font-family:'R';font-weight:700;src:url(../reels-1118/fonts/MPLUSRounded1c-Bold.ttf)}@font-face{font-family:'NotoJP';font-weight:500;src:url(../reels-1118/fonts/NotoSansCJKjp-Medium.otf)}@font-face{font-family:'Syne';font-weight:400 800;src:url(../reels-1118/fonts/Syne-wght.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}body{width:5400px;height:1350px;overflow:hidden;position:relative;font-family:'R';color:#22315c;word-break:keep-all}canvas{position:absolute;left:0;top:0}
+.p{position:absolute;top:0;width:1080px;height:1350px}.c{position:absolute;left:0;right:0;text-align:center;white-space:nowrap}
+h1{font-weight:900;font-size:92px;line-height:1.24;letter-spacing:.01em}h1 em{font-style:normal;color:#e8493a}
+.chip{display:inline-block;font-weight:900;font-size:40px;line-height:1;color:#fff;background:#22315c;border-radius:40px;padding:13px 28px 15px;vertical-align:middle}.chip.o{background:#e8493a}
+.s{font-weight:800;font-size:38px;line-height:1.5}
+.brand{position:absolute;left:54px;top:48px;display:flex;align-items:center;gap:14px}.brand img{height:62px}.brand b{font-family:'Syne';font-weight:800;font-size:36px}
+.sw{position:absolute;right:54px;top:58px;font-weight:900;font-size:32px;color:#fff;background:#e8493a;border-radius:40px;padding:10px 26px 12px}
+#line{position:absolute;left:0;top:1162px;width:5400px;height:60px}.m{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-weight:900;font-size:27px;color:#22315c}.m i{display:block;width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #22315c;margin:0 auto 6px}.m.on i{background:#e8493a;border-color:#e8493a;width:28px;height:28px;margin:-4px auto 2px}.m.on{color:#d23a2c}
+.note{position:absolute;left:40px;right:40px;top:1262px;text-align:center;font-family:'NotoJP';font-weight:500;font-size:22px;line-height:1.55;color:#33406a}
+</style></head><body><canvas id="c" width="5400" height="1350"></canvas>
+<div class="p" style="left:0"><div class="brand"><img src="../reels-1118/assets/logo.png"><b>RoomRadar</b></div><div class="sw">スワイプで1年 →</div><h1 class="c" style="top:150px">2026年を、<br>歩いて<em>ふりかえる</em>。</h1><div class="c s" style="top:404px"><span class="chip">1月</span>　まずは、試作から。</div></div>
+<div class="p" style="left:1080px"><div class="c s" style="top:66px"><span class="chip o">5月</span></div><h1 class="c" style="top:142px">はじめまして！</h1><div class="c s" style="top:266px">紹介ページと、このInstagramをスタート</div><div class="c s" style="top:342px"><span class="chip">6月</span>　ロゴが、いまの形に</div></div>
+<div class="p" style="left:2160px"><div class="c s" style="top:54px"><span class="chip o">10月</span></div><h1 class="c" style="top:122px;font-size:84px">駿河台で、<br><em>テスト運用スタート！</em></h1><div class="c s" style="top:344px">月の終わりには、週に512人！</div></div>
+<div class="p" style="left:3240px"><div class="c s" style="top:66px"><span class="chip o">11月</span></div><h1 class="c" style="top:142px">検索、<em>1,000回</em>！</h1><div class="c s" style="top:276px"><span class="chip">12月</span>　みんなの声で、<br>空き教室の出し方を見直しました</div></div>
+<div class="p" style="left:4320px"><h1 class="c" style="top:96px;font-size:78px">1年間、<br><em>ありがとうございました！</em></h1><div class="c s" style="top:322px;font-size:46px">よいお年を。</div></div>
+<div id="line"></div>
+<script>
+const X=document.getElementById('c').getContext('2d'),D=new URLSearchParams(location.search).get('d')||'../../../tmp',N='本サービスは、学生が「自主創造プロジェクト」の一環として開発・運営している<br>試験運用中のサービスです。大学が公式に提供するサービスではありません。';
+document.querySelectorAll('.p').forEach(p=>p.insertAdjacentHTML('beforeend',`<div class="note">${N}</div>`));
+// 月のものさし（5枚を通して1本の線）
+const L=document.getElementById('line'),MS=[['1月',250],['2月',500],['3月',750],['4月',960],['5月',1300,1],['6月',1640,1],['7月',1890],['8月',2090],['9月',2380],['10月',2700,1],['11月',3560,1],['12月',4060,1],['2027年',4860,1]];
+L.innerHTML='<div style="position:absolute;left:250px;width:4610px;top:7px;height:6px;border-radius:3px;background:#22315c;opacity:.55"></div>'+MS.map(([t,x,o])=>`<div class="m ${o?'on':''}" style="left:${x}px"><i></i>${t}</div>`).join('');
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k),css=c=>`rgb(${c.map(Math.round)})`;
+const SK=[[0,'#bcd8f3','#f3f7fc'],[1000,'#c3dff7','#fbf3f5'],[1500,'#b9e2ff','#ffeef3'],[2150,'#a9dcff','#eef9ea'],[2700,'#a9d6f7','#fff0d8'],[3250,'#bfd0f2','#ffeadb'],[3800,'#b9c9ef','#eceafa'],[4400,'#b8c6f0','#ffe6da'],[4860,'#bcc8f2','#ffdcbc'],[5400,'#c0c8f0','#ffe4cf']];
+const at=(x,j)=>{for(let i=1;i<SK.length;i++)if(x<=SK[i][0]){const k=(x-SK[i-1][0])/(SK[i][0]-SK[i-1][0]);return mix(hx(SK[i-1][j]),hx(SK[i][j]),k)}return hx(SK.at(-1)[j])};
+const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)},img=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error(s));i.src=s});
+window.READY=(async()=>{await document.fonts.ready;
+ for(let x=0;x<5400;x+=2){const g=X.createLinearGradient(0,0,0,860);g.addColorStop(0,css(at(x,1)));g.addColorStop(1,css(at(x,2)));X.fillStyle=g;X.fillRect(x,0,2,1350)}
+ let g=X.createRadialGradient(4860,540,0,4860,540,760);g.addColorStop(0,'rgba(255,214,150,.95)');g.addColorStop(.25,'rgba(255,206,150,.5)');g.addColorStop(1,'rgba(255,200,150,0)');X.fillStyle=g;X.fillRect(3900,0,1500,1350);
+ g=X.createRadialGradient(4860,520,0,4860,520,88);g.addColorStop(0,'#fffdf0');g.addColorStop(.86,'#fff0c4');g.addColorStop(1,'rgba(255,236,180,0)');X.fillStyle=g;X.fillRect(4760,420,200,200);
+ X.filter='blur(5px)';for(const [cx,cy,s] of [[90,560,1],[820,520,.8],[1160,470,1.1],[2060,420,.9],[2240,520,.8],[3120,470,1.1],[3330,430,.9],[4240,470,1],[4420,520,.8],[5330,500,1]])for(let k=0;k<7;k++){X.fillStyle='rgba(255,255,255,.62)';X.beginPath();X.ellipse(cx+(k-3)*38*s,cy-rnd(k+cx)*26*s,(34+30*rnd(k*3+cx))*s,(22+22*rnd(k*5+cx))*s,0,0,7);X.fill()}X.filter='none';
+ for(let n=0;n<5;n++){const i=await img(`${D}/s${n}.png`),p=20*i.width/1120;X.drawImage(i,p,0,i.width-2*p,i.height,n*1080,0,1080,1350)}
+ g=X.createLinearGradient(0,1090,0,1350);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.35,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,.62)');X.fillStyle=g;X.fillRect(0,1090,5400,260)})();
+</script></body></html>
