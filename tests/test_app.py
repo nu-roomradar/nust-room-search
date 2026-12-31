@@ -994,18 +994,39 @@ class SeasonThemeTests(unittest.TestCase):
         self.assertIn('["halloween", "christmas"]', html)                       # 描画前の反映で選べる見た目
 
     def test_newyear_period_and_choices(self):
-        """お正月：12/29〜1/15（年をまたぐ）、期間中は既定で。切り替えは 通常｜🎍 だけ（2026-11-13 運営「正月は 12/29 から」）"""
+        """お正月：12/29〜1/15（年をまたぐ）、期間中は既定で。切り替えは 通常｜🎃｜🎄｜🎍（2026-11-13・2026-12-31 運営）"""
         for m, d in ((12, 26), (12, 28), (1, 16), (9, 15)):
             self.assertIsNone(rr.season_theme(self.at(m, d)), (m, d))
         for m, d in ((12, 29), (12, 31), (1, 1), (1, 15)):
             self.assertEqual(rr.season_theme(self.at(m, d)), "newyear", (m, d))
             self.assertEqual(rr.current_season(self.at(m, d)), ("newyear", True), (m, d))
-            self.assertEqual(rr.season_choices(self.at(m, d)), ["newyear"], (m, d))
+            self.assertEqual(rr.season_choices(self.at(m, d)), ["halloween", "christmas", "newyear"], (m, d))
         self.assertEqual(rr.season_theme(self.at(12, 25)), "christmas")          # クリスマスは 12/25 までのまま
         self.assertEqual(rr.season_choices(self.at(1, 16)), [])
         self.assertEqual(rr.season_choices(self.at(12, 27)), [])
         for m, d in ((9, 20), (10, 20), (11, 20), (12, 20)):                  # 秋・冬に 🎍 は出ない
             self.assertNotIn("newyear", rr.season_choices(self.at(m, d)))
+
+    def test_newyear_picker_offers_all_three(self):
+        """お正月の期間は、ハロウィーンとクリスマスの見た目も選べる（2026-12-31 運営）。既定はお正月のまま"""
+        real = datetime.datetime
+
+        class Jan5(real):
+            @classmethod
+            def now(cls, tz=None):
+                return real(2027, 1, 5, 12, 0, tzinfo=rr.JST)
+        with mock.patch.object(rr.datetime, "datetime", Jan5):
+            pages = [self.client.get(u).get_data(as_text=True) for u in ("/", "/room")]
+        html = pages[0]
+        self.assertIn('class="theme-newyear"', html)
+        self.assertIn('data-theme="newyear" aria-checked="true"', html)
+        for t in ("halloween", "christmas"):
+            self.assertIn('data-theme="%s" aria-checked="false"' % t, html)
+            self.assertIn('class="season-deco s-%s"' % t, html)
+            self.assertIn('class="season-ribbon s-%s"' % t, html)
+        for html in pages:                                                     # 描画前の反映は、どの画面でも同じ3つから
+            self.assertIn('["halloween", "christmas", "newyear"]', html)
+            self.assertIn("大学が公式に提供するサービスではありません", html)
 
     def test_period_across_the_year_end(self):
         self.assertTrue(rr.in_period((12, 30), (12, 29), (1, 15)))
@@ -1041,9 +1062,8 @@ class SeasonThemeTests(unittest.TestCase):
         self.assertIn('<span class="logo-season s-newyear" aria-hidden="true">%s</span>' % rr.eto_emoji(year), html)
 
     def test_seasons_fall_back_only_inside_their_group(self):
-        """「前の季節を選べるように残す」のは同じ組（秋〜冬）の中だけ。お正月まではさかのぼらない"""
-        self.assertEqual(rr.season_group("christmas"), ["halloween", "christmas"])
-        self.assertEqual(rr.season_group("newyear"), ["newyear"])
+        """「前の季節を選べるように残す」のは、もう始まったものだけ。先の季節（10月のお正月など）は出さない"""
+        self.assertEqual(rr.season_group("newyear"), ["halloween", "christmas", "newyear"])
         with mock.patch.object(rr, "SEASON_READY", {"newyear"}):
             self.assertEqual(rr.current_season(self.at(10, 20)), (None, False))
             self.assertEqual(rr.season_choices(self.at(10, 20)), [])

@@ -753,9 +753,12 @@ html:has(> body.theme-christmas) { background-color: #081633; }
 header { margin: 36px 0 38px; }
 .subtitle { margin-top: 14px; }
 /* 時計と見た目の切り替えを、同じ高さ・同じ位置にそろえる（前は上下にずれていた） */
-.now-badge, .theme-picker { margin-top: 26px; vertical-align: middle; height: 36px; box-sizing: border-box; }
+/* 1行に入らない幅では、切り替えが時計の下に左そろえで折り返す（2026-12-31。お正月に 🎃🎄 も選べるようにして4つになった） */
+.now-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px; }
+.now-badge, .theme-picker { margin: 0; height: 36px; box-sizing: border-box; }
 .now-badge { padding: 0 14px; }
 .theme-picker { padding: 3px; }
+@media (max-width: 420px) { .theme-picker button { min-width: 34px; } .theme-picker button:not([data-theme="off"]) { padding: 0 6px; } .theme-picker button[data-theme="off"] { padding: 0 8px; } }
 .theme-picker button { height: 28px; display: inline-flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0; }
 @media (max-width: 767px) { header { margin: 34px 0 34px !important; } }
 
@@ -797,6 +800,7 @@ body:not([class*="theme-"]) .season-ribbon.s-normal { display: flex; width: fit-
     header { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; margin: 20px 0 28px; }
     header .logo-link { order: 1; }
     header .logo-season { order: 2; }
+    header .now-row { display: contents; }
     header .now-badge { order: 3; margin-left: auto; margin-top: 0; }
     header .theme-picker { order: 4; margin-top: 0; }
     header .subtitle { order: 5; flex: 0 0 100%; margin-top: 10px; }

@@ -66,6 +66,7 @@
         {% endif %}
         <!-- 通常の見た目の帯（季節の帯と同じ位置）。「当たり前に」は時間割にない授業の注意と組で出す -->
         <div class="season-ribbon s-normal"><span aria-hidden="true">📡</span> <b>「開けたら、空いてる」</b>を当たり前に。 <span class="season-ribbon-sub">開ける前に、ドア越しにチラッと確認を🚪</span></div>
+        <div class="now-row">
         <div class="now-badge">
             <span class="dot"></span>
             <span id="clock">--:--</span>
@@ -73,7 +74,7 @@
             <span id="now-period">現在時限 検出中…</span>
         </div>
         {% if season_choices %}
-        <!-- 見た目の切り替え（通常・ハロウィーン・クリスマス。始まった季節だけ選べる。選んだものはこの端末に保存。2026-11-07 運営） -->
+        <!-- 見た目の切り替え（通常・ハロウィーン・クリスマス・お正月。始まった季節だけ選べる。選んだものはこの端末に保存。2026-11-07 運営） -->
         <div class="theme-picker" id="theme-picker" role="radiogroup" aria-label="見た目" data-current="{{ season }}" data-newyear="{{ newyear_words.greet }}">
             <button type="button" role="radio" data-theme="off" aria-checked="{{ 'false' if season_on else 'true' }}">通常</button>
             {%- for t in season_choices %}
@@ -81,6 +82,7 @@
             {%- endfor %}
         </div>
         {% endif %}
+        </div>
     </header>
 
     <!-- PC: 2カラム / スマホ・タブレット: 1カラム -->
