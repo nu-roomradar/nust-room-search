@@ -31,8 +31,8 @@ const at=(x,j)=>{for(let i=1;i<SK.length;i++)if(x<=SK[i][0]){const k=(x-SK[i-1][
 const rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)},img=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>j(new Error(s));i.src=s});
 window.READY=(async()=>{await document.fonts.ready;
  for(let x=0;x<5400;x+=2){const g=X.createLinearGradient(0,0,0,860);g.addColorStop(0,css(at(x,1)));g.addColorStop(1,css(at(x,2)));X.fillStyle=g;X.fillRect(x,0,2,1350)}
- let g=X.createRadialGradient(4860,540,0,4860,540,760);g.addColorStop(0,'rgba(255,214,150,.95)');g.addColorStop(.25,'rgba(255,206,150,.5)');g.addColorStop(1,'rgba(255,200,150,0)');X.fillStyle=g;X.fillRect(3900,0,1500,1350);
- g=X.createRadialGradient(4860,520,0,4860,520,88);g.addColorStop(0,'#fffdf0');g.addColorStop(.86,'#fff0c4');g.addColorStop(1,'rgba(255,236,180,0)');X.fillStyle=g;X.fillRect(4760,420,200,200);
+ let g=X.createRadialGradient(4600,470,0,4600,470,780);g.addColorStop(0,'rgba(255,214,150,.95)');g.addColorStop(.25,'rgba(255,206,150,.5)');g.addColorStop(1,'rgba(255,200,150,0)');X.fillStyle=g;X.fillRect(3700,0,1700,1350);
+ g=X.createRadialGradient(4590,462,0,4590,462,84);g.addColorStop(0,'#fffdf0');g.addColorStop(.86,'#fff0c4');g.addColorStop(1,'rgba(255,236,180,0)');X.fillStyle=g;X.fillRect(4490,362,200,200);
  X.filter='blur(5px)';for(const [cx,cy,s] of [[90,560,1],[820,520,.8],[1160,470,1.1],[2060,420,.9],[2240,520,.8],[3120,470,1.1],[3330,430,.9],[4240,470,1],[4420,520,.8],[5330,500,1]])for(let k=0;k<7;k++){X.fillStyle='rgba(255,255,255,.62)';X.beginPath();X.ellipse(cx+(k-3)*38*s,cy-rnd(k+cx)*26*s,(34+30*rnd(k*3+cx))*s,(22+22*rnd(k*5+cx))*s,0,0,7);X.fill()}X.filter='none';
  for(let n=0;n<5;n++){const i=await img(`${D}/s${n}.png`),p=20*i.width/1120;X.drawImage(i,p,0,i.width-2*p,i.height,n*1080,0,1080,1350)}
  g=X.createLinearGradient(0,1090,0,1350);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.35,'rgba(255,255,255,.34)');g.addColorStop(1,'rgba(255,255,255,.62)');X.fillStyle=g;X.fillRect(0,1090,5400,260)})();

@@ -155,7 +155,7 @@ if LH > .66: LW *= .66 / LH; LH = .66
 bpy.ops.mesh.primitive_plane_add(size=1, location=(0, .082, 1.12), rotation=(Rd(90), 0, Rd(180))); o = bpy.context.object; o.scale = (LW, LH, 1); o.data.materials.append(lm); o.parent = sg
 kid("g", 5.42, .30, rz=-38, a0=UP(1, 140), a1=UP(-1, 30), tilt=5); kid("p", 7.28, .42, rz=30, a0=UP(1, 25), a1=UP(-1, 145), tilt=-6); kid("b", 4.55, .85, rz=62, walk=1.0); horse(6.35, 1.0, .80, rz=74, walk=1.0, hz=-34)
 for k in range(150):                                                              # 花びら（地面と空中）
-    u = R.gauss(4.9, .75); up = R.random() < .35; y = R.uniform(-1.6, -.5) if up else R.uniform(-1.6, 2.6); z = hill(u, y) + (R.uniform(.3, 2.3) if up else .012); o = ball("pt", (.034, .024, .006), (-u, y, z), bpy.data.materials["leafm" + R.choice(SK)]); o.rotation_euler = (R.uniform(-1, 1) if up else 0, R.uniform(-1, 1) if up else 0, R.uniform(0, 6))
+    u = R.gauss(4.9, .75); up = R.random() < .35; y = R.uniform(-1.6, -.5) if up else R.uniform(-1.6, 2.6); z = hill(u, y) + (R.uniform(.3, 1.75) if up else .012); o = ball("pt", (.034, .024, .006), (-u, y, z), bpy.data.materials["leafm" + R.choice(SK)]); o.rotation_euler = (R.uniform(-1, 1) if up else 0, R.uniform(-1, 1) if up else 0, R.uniform(0, 6))
 def sunflower(u, y, s):
     h = empty(at_(u, y)); h.scale = (s,) * 3; h.rotation_euler = (0, 0, Rd(R.uniform(-15, 15))); cyl(.022, .8, (0, 0, .4), fg, h); f = empty((0, .03, .86), h); f.rotation_euler = (Rd(-8), 0, 0); ball("fc", (.10, .035, .10), (0, .03, 0), fb, f)
     for k in range(14): a = k * 6.2832 / 14; o = ball("fp", (.075, .012, .032), (.15 * math.cos(a), .01, .15 * math.sin(a)), fy, f); o.rotation_euler = (0, -a, 0)
@@ -178,7 +178,8 @@ for k in range(130):
     u = R.uniform(8.7, 12.5); up = R.random() < .22; y = R.uniform(-1.0, -.3) if up else R.uniform(-1.4, 2.6); z = hill(u, y) + (R.uniform(.4, 2.0) if up else .012); o = ball("pt", (.045, .03, .006), (-u, y, z), bpy.data.materials["leafm" + R.choice(AK + AR)]); o.rotation_euler = (R.uniform(-1, 1) if up else 0, R.uniform(-1, 1) if up else 0, R.uniform(0, 6))
 NTOP = .672                                                                      # 「1,000」の 0 の上の高さ
 # ════ 4枚目（u 12〜16）：1,000回と、雪とツリー ════
-text3d("1,000", 1.22, (-13.6, -.55, hill(13.6, -.55) - .02), mat("num1k", srgb("#f0503f"), rough=.35, coat=.5), rz=2, depth=.11)
+n1k = mat("num1k", srgb("#f0503f"), rough=.35, coat=.5); GZ1 = hill(13.6, -.55) - .02
+for ch, u, dy, up in (("1", 12.57, 0, 0), (",", 12.99, .10, .20), ("000", 14.03, 0, 0)): text3d(ch, 1.22, (-u, -.55 + dy, GZ1 + up), n1k, rz=2 if ch != "," else 0, depth=.11)     # コンマは少し上げる（しっぽが雪にうもれると 1.000 に見える）
 xg = mat("xg", srgb("#3f8f5c"), rough=.9); T = empty(at_(15.48, -1.0)); T.scale = (.92,) * 3; cyl(.09, .3, (0, 0, .15), trunk, T)
 for k, (r, z) in enumerate(((.66, .62), (.54, .98), (.41, 1.31), (.27, 1.60))): cone(r, .04, .56, (0, 0, z), xg, T); [ball("sn", (.10, .10, .035), ((r - .06) * math.cos(a), (r - .06) * math.sin(a), z - .245), snow, T) for a in (q * 6.2832 / (9 - k) + k for q in range(9 - k))]
 ORN = [mat("orn" + c, srgb(c), rough=.2, coat=.6) for c in ("#e0392f", "#f1c453", "#5fb8f0", "#ffffff")]
