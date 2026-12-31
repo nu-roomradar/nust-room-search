@@ -1,0 +1,26 @@
+@@ -81,0 +82,2 @@
++const veilT=drawTex('veil',8,512,(g,w,h)=>{const k=g.createLinearGradient(0,0,0,h);k.addColorStop(0,'rgba(3,6,18,.96)');k.addColorStop(.66,'rgba(3,6,18,.93)');k.addColorStop(.8,'rgba(3,6,18,.62)');k.addColorStop(.92,'rgba(3,6,18,.16)');k.addColorStop(1,'rgba(3,6,18,0)');g.fillStyle=k;g.fillRect(0,0,w,h)});
++const veil=quad(veilT);veil.renderOrder=-2;S2.add(veil);const veilPut=a=>{const top=3.95,bot=1.12;veil.position.set(0,(top+bot)/2,0);veil.scale.set(5,top-bot,1);veil.material.uniforms.a.value=a;veil.visible=a>.003};
+@@ -127 +129 @@
+-float g=(p.x*.9+p.y*.45)-gl;c+=ic*vec3(.75,.95,1.)*(.20*exp(-g*g*26.)+.16*exp(-pow(g-.33,2.)*220.));
++float g=(p.x*.9+p.y*.45)-gl;c+=(ic+mo*.45)*vec3(.75,.95,1.)*(.20*exp(-g*g*26.)+.16*exp(-pow(g-.33,2.)*220.));
+@@ -186 +188 @@
+- const on=t>=13&&t<23;fg.visible=fr.visible=on;phL.visible=phR.visible=false;flk.visible=false;if(!on)return;
++ const on=t>=13&&t<23;veilPut(on?mix(seg(t,13.1,13.5),mix(.62,0,io(seg(t,18.86,19.2))),io(seg(t,16.9,17.25))):0);fg.visible=fr.visible=on;phL.visible=phR.visible=false;flk.visible=false;if(!on)return;
+@@ -204,0 +207 @@
++ if(S<3){const b=[13,15,17][S];p.s*=1+.016*(t-b);U.gl.value=mix(-2.6,2.6,ioQ(seg(t,b+.5,b+1.5)))}else U.gl.value=mix(-2.6,2.6,ioQ(seg(t,B3[si]+.25,B3[si]+.98)));
+@@ -225,0 +229 @@
++const dust=t=>{if(t<13||t>=19)return;flk.visible=true;flk.material.uniforms.k.value=.42*seg(t,13.1,13.6)*(1-seg(t,18.8,19));flk.material.uniforms.a.value.set('#7fa8ff');flk.material.uniforms.b.value.set('#74ffd2');for(let i=0;i<FN;i++){const z=-3+rnd(i+5)*4.2,sp=.18+rnd(i+9)*.4,H=9;const y=((rnd(i+17)*H+(t-13)*sp)%H+H)%H-H/2,x=(rnd(i+31)-.5)*5.6+Math.sin(t*.9+i)*.10,s=.022+.045*rnd(i+3);m4.compose(v3.set(x,y,z),qq.identity(),new T.Vector3(s,s,1));flk.setMatrixAt(i,m4)}flk.instanceMatrix.needsUpdate=true};
+@@ -280 +284 @@
+- F.a1.show(t,.12,1.08,{st:.05,dout:.2,out:'up',y:.05});F.a2.show(t,1.0,2.0,{st:.045,dout:.24,out:'zoom',y:.05});
++ F.a1.show(t,-.34,1.08,{st:.05,dout:.2,out:'up',y:.05});F.a2.show(t,1.0,2.0,{st:.045,dout:.24,out:'zoom',y:.05});
+@@ -282 +286 @@
+- F.wm.show(t,2.3,3.95,{y:-1.95,st:.03,dout:.32,from:1.7});
++ F.wm.show(t,2.3,3.95,{y:-1.95,s:.92,st:.03,dout:.32,from:1.7});
+@@ -334,2 +338,2 @@
+- F.wm2.show(t,17.0,99,{y:-1.11,st:.025,from:1.6});L.sl.show(t,17.5,99,{y:-1.57});L.x1.show(t,17.9,99,{y:-2.03,s:.95});L.x2.show(t,17.96,99,{y:-2.225,s:.95});L.x3.show(t,18.02,99,{y:-2.42,s:.95});
+- feat(RT);heads(RT);
++ F.wm2.show(t,17.0,99,{y:-1.11,s:.90,st:.025,from:1.6});L.sl.show(t,17.5,99,{y:-1.57});L.x1.show(t,17.9,99,{y:-2.03,s:.95});L.x2.show(t,17.96,99,{y:-2.225,s:.95});L.x3.show(t,18.02,99,{y:-2.42,s:.95});
++ feat(RT);dust(RT);heads(RT);if(window.COV)coverPut();
+@@ -336,0 +341 @@
++const coverPut=()=>{F.wm.g.visible=false;wave.forEach(r=>r.visible=false);F.a1.show(5,0,99,{y:-1.72,s:.74});F.a2.show(5,0,99,{y:-2.38,s:.74});L.x1.show(9,0,99,{y:-2.92,s:.92});L.x2.show(9,0,99,{y:-3.11,s:.92});L.x3.show(9,0,99,{y:-3.30,s:.92})};
