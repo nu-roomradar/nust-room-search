@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>ノートに手書き風の手紙（2026年のふりかえりの表紙の、紙の絵）</title>
+<!-- 2026-12-31 運営「15時の投稿の表紙を手書きペン筆風の文章のやつに」「こうゆうのがいい」（ノートの罫線に手書きのお礼の写真）。ここは紙と字の絵だけ（1200×1500 を2倍で書き出す）。写真らしい光と紙の曲がりは ../reels-1118/blender/r31_letter.py。
+     書体は Yuji Boku、英数字は Zen Kurenaido（どちらも SIL OFL。Yuji Boku の 1 は 7、R は A に見えるため）。1字ずつ大きさ・傾き・位置を変え、線の太さにむらを付ける。 -->
+<style>
+@font-face{font-family:'Kure';src:url(../reels-1118/fonts/ZenKurenaido-Regular.ttf)}@font-face{font-family:'Boku';src:url(../reels-1118/fonts/YujiBoku-Regular.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}body{width:1200px;height:1500px;overflow:hidden;position:relative;background:#f3e6cd}canvas{position:absolute;left:0;top:0}
+#t{position:absolute;inset:0;filter:url(#pen)}.l{position:absolute;white-space:nowrap;color:#1b1418;transform-origin:0 100%}.l span{display:inline-block;transform-origin:50% 80%}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="pen" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="5" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feMorphology in="d" operator="dilate" radius=".85" result="fat"/><feTurbulence type="fractalNoise" baseFrequency=".055 .04" numOctaves="2" seed="12" result="w"/><feColorMatrix in="w" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 9 -4.3" result="m"/><feComposite in="fat" in2="m" operator="in" result="press"/><feMerge result="ink"><feMergeNode in="d"/><feMergeNode in="press"/></feMerge><feGaussianBlur in="ink" stdDeviation=".45"/></filter></svg>
+<canvas id="c" width="2400" height="3000" style="width:1200px;height:1500px"></canvas><div id="t"></div>
+<script>
+const B=true,X=document.getElementById('c').getContext('2d'),rnd=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const LH=80,Y0=220,TX=[
+ ['空いている教室を、すぐに見つけたい。',168],['そう思って作りはじめた、一年でした。',160],['十月からは、駿河台のみなさんに',172],['使ってもらえるようになりました。',163],['使われていたよ、と知らせてくれた人。',166],['友だちに教えてくれた人。',158],['空きコマに開いてくれた、みなさん。',170],['ひとつひとつが、力になりました。',161],['本当に、ありがとうございました。',168],['みなさんの来年が、いい年に',160],['なりますように。',166],
+ null,['2026年12月31日',500,.80],['RoomRadar 一同',640,.95]];
+window.READY=(async()=>{await Promise.all([document.fonts.load('60px Kure','R'),document.fonts.load('60px Boku','空')]);
+ X.scale(2,2);const I=X.createImageData(2400,3000);for(let p=0,i=0;p<I.data.length;p+=4,i++){const x=i%2400,y=i/2400|0,n=(rnd(x*1.37+y*911.3)-.5)*8+Math.sin(x*.006+Math.sin(y*.004)*2)*1.5;I.data[p]=247+n;I.data[p+1]=238+n;I.data[p+2]=220+n;I.data[p+3]=255}X.putImageData(I,0,0);
+ for(let y=60;y<1500;y+=LH){X.strokeStyle='rgba(112,98,92,.50)';X.lineWidth=1.5;X.beginPath();X.moveTo(0,y);X.lineTo(1200,y);X.stroke()}
+ let n=0,h='';TX.forEach((q,r)=>{if(!q)return;const [s,x,k=1]=q,base=Y0+r*LH;let drift=0;const fs=62*k;
+  h+=`<div class="l" style="left:${x}px;top:${base-fs*1.02}px;font:${fs}px/1 Boku;letter-spacing:${-.145}em;transform:rotate(${((rnd(r+7)-.55)*.9).toFixed(2)}deg)">`+[...s].map(c=>{const i=++n,kana=/[ぁ-ん]/.test(c),pu=/[、。]/.test(c),la=/[A-Za-z0-9]/.test(c);drift=drift*.7+(rnd(i+11)-.5)*3.2;
+   const z=(kana?.88:pu?.9:la?1:1.05)*(1+(rnd(i+40)-.5)*.13),ro=(rnd(i+80)-.5)*7-1.5,sk=-5+(rnd(i+120)-.5)*7,sy=1+(rnd(i+160)-.5)*.10;return c==' '?'<span style="width:.35em"></span>':`<span style="transform:translate(${((rnd(i+200)-.5)*4).toFixed(1)}px,${(drift+(kana?1.5:0)).toFixed(1)}px) rotate(${ro.toFixed(1)}deg) skewX(${sk.toFixed(1)}deg) scale(${z.toFixed(3)},${(z*sy).toFixed(3)});-webkit-text-stroke:${(rnd(i+240)*.8).toFixed(2)}px #1b1418${la?';-webkit-text-stroke:1.7px #1b1418':''}${kana?';margin:0 -.035em':''}${la?';font-family:Kure;margin:0 .085em':''}">${c}</span>`}).join('')+'</div>'});
+ document.getElementById('t').innerHTML=h})();
+</script></body></html>
