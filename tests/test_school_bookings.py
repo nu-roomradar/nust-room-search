@@ -204,6 +204,17 @@ class SourceTests(unittest.TestCase):
                 sb.refresh(PERIODS, force=True)
         self.assertNotIn("SECRET123", "\n".join(logs.output))
         self.assertNotIn("TOKEN456", "\n".join(logs.output))
+        # HTTP の番号だけはログに残す（鍵の問題か、相手が休みかを見分けるため。2027-01-01）。場所・鍵は出さない
+        gone = urllib.error.HTTPError(secret_url, 503, f"down {secret_url}", None, None)
+        with mock.patch.dict(os.environ, {sb.URL_ENV: secret_url, sb.TOKEN_ENV: "TOKEN456"}, clear=True), \
+             mock.patch.object(sb._OPENER, "open", side_effect=gone):
+            with self.assertLogs(level="WARNING") as logs:
+                sb.refresh(PERIODS, force=True)
+        out = "\n".join(logs.output)
+        self.assertIn("読み取りに失敗（HTTPError 503）", out)
+        self.assertNotIn("SECRET123", out)
+        self.assertNotIn("TOKEN456", out)
+        self.assertEqual(sb.status()["error"], "HTTPError")     # 外から見える状態は、種類だけのまま
 
     def test_bad_interval_does_not_break_startup(self):
         for raw, want in (("5m", 300), ("0", 60), ("999999", sb.MAX_STALE // 2), ("", 300)):
