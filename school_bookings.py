@@ -34,6 +34,7 @@ import threading
 import time
 import unicodedata
 import http.cookiejar
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -488,9 +489,12 @@ def refresh(periods, known_keys=None, force=False, gen=None):
     except Exception as e:   # 何が起きても検索は止めない。前回の内容を使い続ける
         if gen is not None and gen != _worker["gen"]:
             return None
-        # 例外の文面には読み取り先の URL や中身が入りうるので、種類だけ残す
+        # 例外の文面には読み取り先の URL や中身が入りうるので、種類だけ残す。HTTP の番号（302・403・503 など）は
+        # 場所も中身も含まないので、ログにだけ足す（2027-01-01。年末に止まったとき、鍵の問題か相手の休みかを見分けられなかった）
         _state["error"] = type(e).__name__
-        logging.warning(f"school_bookings: 読み取りに失敗（{type(e).__name__}）。前回の内容を使います")
+        code = getattr(e, "code", None) if isinstance(e, urllib.error.HTTPError) else None
+        kind = type(e).__name__ + (f" {code}" if isinstance(code, int) else "")
+        logging.warning(f"school_bookings: 読み取りに失敗（{kind}）。前回の内容を使います")
         return False
     finally:
         lock.release()
