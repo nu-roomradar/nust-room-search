@@ -500,11 +500,13 @@ def refresh(periods, known_keys=None, force=False, gen=None):
         lock.release()
 
 
-def next_delay(ok, failures):
+def next_delay(ok, failures, bad_slots=0):
     """次に読み直すまでの秒数。失敗したら短い間隔から倍にしていく"""
     if site_mode():
-        # 決まった時刻（1日6回）にだけ読む。失敗したら少し待って数回だけやり直し、それでもだめなら次の時刻まで待つ
-        if ok or failures > SITE_MAX_RETRIES:
+        # 決まった時刻（1日6回）にだけ読む。失敗したら少し待って数回だけやり直し、それでもだめなら次の時刻まで待つ。
+        # 前の時刻もやり直して読めなかったとき（bad_slots）は、やり直さずに次の時刻まで待つ。相手が休みで止まっている
+        # あいだ、断られる通信を1日 24回から6回に減らす（2027-01-01。年末年始の休止で、断られ続けていた）
+        if ok or failures > SITE_MAX_RETRIES or bad_slots:
             return seconds_until_next_site_read()
         return min(RETRY_SECONDS * 2 ** max(failures - 1, 0), seconds_until_next_site_read())
     if ok:
@@ -514,14 +516,23 @@ def next_delay(ok, failures):
 
 def _loop(periods, known_keys, ready, gen):
     failures = 0
+    bad_slots = 0                                # やり直しても読めなかった時刻が、いくつ続いているか
     while _worker["gen"] == gen:
         ok = refresh(periods, known_keys, force=True, gen=gen) is True
         ready.set()
-        failures = 0 if ok else failures + 1
-        delay = next_delay(ok, failures)
-        if site_mode() and failures > SITE_MAX_RETRIES:
-            failures = 0                         # 次の時刻からは、また数え直す
+        failures, bad_slots, delay = _after_read(ok, failures, bad_slots)
         time.sleep(delay)
+
+
+def _after_read(ok, failures, bad_slots):
+    """1回読んだあとの、数え直しと待ち時間。返すのは（失敗の回数, 読めなかった時刻の続き, 次までの秒数）"""
+    failures = 0 if ok else failures + 1
+    if ok:
+        bad_slots = 0
+    delay = next_delay(ok, failures, bad_slots)
+    if site_mode() and not ok and (failures > SITE_MAX_RETRIES or bad_slots):
+        failures, bad_slots = 0, bad_slots + 1   # この時刻はあきらめた。次の時刻からは、また数え直す
+    return failures, bad_slots, delay
 
 
 def _ensure_worker(periods, known_keys):
