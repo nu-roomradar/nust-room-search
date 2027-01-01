@@ -393,7 +393,9 @@ def show_ended_page():
 
 @app.context_processor
 def inject_service_version():
-    return {"rr_version": SERVICE_VERSION}
+    # 足元の「© 2026–2027」の年は、年が変わったら自動でのびる（紹介ページなどの静的なページは、年のはじめに手で直す）
+    year = datetime.datetime.now(JST).year
+    return {"rr_version": SERVICE_VERSION, "rr_years": "2026" if year <= 2026 else f"2026–{year}"}
 
 
 @app.context_processor
@@ -807,9 +809,26 @@ def find_rooms(query, rooms):
     return [r for r in rooms if q in normalize_room(r["name"])]
 
 
+def effective_year():
+    """「いま」として扱う年度。4月になっても新しい年度の時間割が入っていないあいだは、入っているいちばん新しい年度
+    （2027-01-01。それまでは、その時期に開くと「年度と学期を戻してください」と出て、戻す先が無かった）"""
+    return resolve_year(None, get_available_years()) or get_current_year()
+
+
+def missing_year():
+    """カレンダーの上のいまの年度の時間割が入っていないとき、その年度。入っていれば None"""
+    years, current = get_available_years(), get_current_year()
+    return current if years and current not in years else None
+
+
 def is_current_view(year, term):
-    """いま（実時間）の年度・学期を見ているか"""
-    return year in (None, get_current_year()) and term == get_current_term_label()
+    """いま（実時間）の年度・学期を見ているか。年度は effective_year で比べる"""
+    return year in (None, effective_year()) and term == get_current_term_label()
+
+
+@app.context_processor
+def inject_missing_year():
+    return {"missing_year": missing_year()}
 
 
 def group_by_building(rooms):

@@ -589,6 +589,17 @@ class SiteReadingTests(unittest.TestCase):
             self.assertGreater(sb.next_delay(False, sb.SITE_MAX_RETRIES + 1), sb.RETRY_SECONDS * 4)   # やり直しが尽きたら次の時刻まで待つ
             self.assertGreaterEqual(sb.next_delay(False, sb.SITE_MAX_RETRIES + 1), 1)
             self.assertEqual(sb.max_stale(), sb.SITE_MAX_STALE)
+            # 相手が休みで断られ続けているあいだ：最初の時刻だけやり直し（4回）、次の時刻からは1回ずつ。読めたら元に戻る（2027-01-01）
+            f = b = 0
+            delays = []
+            for ok in [False] * 4 + [False, False] + [True] + [False, False]:
+                f, b, d = sb._after_read(ok, f, b)
+                delays.append(d)
+            self.assertEqual(delays, [60, 120, 240, 3600.0,        # 1つ目の時刻：3回やり直して、あきらめる
+                                      3600.0, 3600.0,             # 2つ目・3つ目の時刻：やり直さない
+                                      3600.0,                     # 読めた
+                                      60, 120])                   # そのあとの失敗は、またやり直す
+            self.assertEqual((f, b), (2, 0))
         with mock.patch.dict(os.environ, {sb.URL_ENV: "https://example.invalid/x"}):
             os.environ.pop(sb.SITE_ID_ENV, None)
             self.assertFalse(sb.site_mode())                                     # ID が無ければ、これまでの形のまま

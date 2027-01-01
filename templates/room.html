@@ -49,6 +49,12 @@
         </select>
         <noscript><button type="submit">切り替え</button></noscript>
     </form>
+    {% if missing_year and year == available_years[0] %}
+    <div class="disclaimer past-view year-gap">
+        <span class="disclaimer-icon">🗓</span>
+        <span><strong>{{ year }}年度 {{ term }}</strong>の時間割です（{{ missing_year }}年度の時間割は入っていません）。授業や教室が変わっていることがあります。</span>
+    </div>
+    {% endif %}
 
     <div class="week-wrap">
     <table class="week">
